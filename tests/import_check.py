@@ -30,7 +30,7 @@ def main():
     provision("importcheck")
     with connect("importcheck","owner") as admin, connect("importcheck","loader") as db:
         assert admin.info.dbname == db.info.dbname == "douban_importcheck"
-        admin.execute("TRUNCATE works, directors, tags RESTART IDENTITY CASCADE")
+        admin.execute("TRUNCATE works, tags RESTART IDENTITY CASCADE")
         original = movie(9002,"original")
         load_batch(db,[original])
         baseline = state(db)
@@ -42,7 +42,7 @@ def main():
             except ImportMismatch as exc:
                 assert "9002" in str(exc) and reason in str(exc), exc
                 assert state(db) == baseline
-                print("ROLLBACK",case,exc,"all 9 tables unchanged")
+                print("ROLLBACK",case,exc,"all 7 tables unchanged")
             else:
                 raise AssertionError(case)
 
@@ -74,8 +74,8 @@ def main():
         second["rating"]["value"] = Decimal("8.5")
         second["comments"][0]["text"] = "new version"
         load_batch(db,[second])
-        versions = db.execute("""SELECT work_id,version_no,title,value,body FROM source_snapshots
-            JOIN source_ratings USING(snapshot_id) JOIN source_comments USING(snapshot_id)
+        versions = db.execute("""SELECT work_id,version_no,title,source_rating,body FROM source_snapshots
+            JOIN source_comments USING(snapshot_id)
             WHERE position=1 ORDER BY version_no""").fetchall()
         assert versions==[(1,1,"original",Decimal("7.5"),"测试来源短评1"),(1,2,"second",Decimal("8.5"),"new version")]
         saved = state(db)

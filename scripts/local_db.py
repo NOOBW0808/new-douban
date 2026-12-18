@@ -66,8 +66,8 @@ def provision(profile):
         with connect(profile,"owner") as owner:
             if not owner.execute("SELECT to_regclass('public.works')").fetchone()[0]:
                 owner.execute((ROOT/"db/schema.sql").read_text(encoding="utf8"))
-            if owner.execute("SELECT count(*) FROM pg_tables WHERE schemaname='public'").fetchone() != (20,):
-                raise RuntimeError("Expected 20 application tables")
+            if owner.execute("SELECT count(*) FROM pg_tables WHERE schemaname='public'").fetchone() != (16,):
+                raise RuntimeError("Expected 16 tables. For older databases see docs/upgrade-p17.md")
             with owner.transaction():
                 owner.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
                 for line in (ROOT/"db/grants.sql").read_text(encoding="utf8").splitlines():

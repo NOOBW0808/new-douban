@@ -24,8 +24,13 @@ def run(out, scratch):
         with (out/"upgrade.log").open("x", encoding="utf8") as log, redirect_stdout(log):
             checks()
         print("PASS migration, SQL, HTTP")
+        cluster.provision("real")
+        from scripts.import_data import main as load_movies
+        with (out/"import.log").open("x", encoding="utf8") as log, redirect_stdout(log):
+            load_movies()
+            load_movies()
         for profile, module in [
-            ("p08","auth"), ("p07","catalog"), ("p10","community"), ("p11","social"),
+            (None,"import_check"), (None,"common_check"), ("p08","auth"), ("p07","catalog"), ("p10","community"), ("p11","social"),
             ("p09","ratings.write"), ("p09","ratings.ranking"), ("p09","ratings.reconcile"),
             (None,"m2_check"), (None,"m3_check"), ("p13a","acceptance"), (None,"sql.run")
         ]:
@@ -57,6 +62,6 @@ if __name__ == "__main__":
         raise SystemExit("Use a new simple directory name")
     target = base/name
     target.mkdir(parents=True)
-    with tempfile.TemporaryDirectory(prefix="newdouban-p16-") as folder:
+    with tempfile.TemporaryDirectory(prefix="newdouban-p17-") as folder:
         run(target, Path(folder))
-    print("PASS P16, temporary cluster removed")
+    print("PASS P17, temporary cluster removed")

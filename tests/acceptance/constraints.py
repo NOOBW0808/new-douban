@@ -16,7 +16,7 @@ def constraints():
         log.verify("API 非法输入 "+repr(body),["INVALID_INPUT",[]],
                    [err["error"]["code"],read("SELECT stars FROM ratings WHERE work_id=1")])
     seed = [INSERT+"(1,1,5)",INSERT+"(2,1,1)","INSERT INTO review_likes(user_id,review_id) VALUES(1,1)",
-            "INSERT INTO follow_periods(follower_id,followed_id) VALUES(1,2)"]
+            "INSERT INTO follows(follower_id,followed_id) VALUES(1,2)"]
     with connection() as db:
         for sql in seed:
             cur = db.execute(sql)
@@ -31,8 +31,8 @@ def constraints():
         ("ratings",INSERT+"(3,99,3)","23503","ratings_work_id_fkey","作品外键"),
         ("list_items","INSERT INTO list_items(playlist_id,work_id,recommendation) VALUES(1,2,'重复')","23505","list_items_pkey","同单同片组合键"),
         ("review_likes",seed[2],"23505","review_likes_pkey","同人同评组合键"),
-        ("follow_periods",seed[3],"23505","one_open_follow","开放段单向唯一"),
-        ("follow_periods","INSERT INTO follow_periods(follower_id,followed_id) VALUES(3,3)","23514","no_self_follow","自关注")
+        ("follows",seed[3],"23505","follows_pkey","关注关系单向唯一"),
+        ("follows","INSERT INTO follows(follower_id,followed_id) VALUES(3,3)","23514","no_self_follow","自关注")
     ]
     for table,sql,state,constraint,reason in cases:
         q = "SELECT "+("user_id,username,nickname" if table=="users" else "*")+" FROM "+table+" ORDER BY 1,2"

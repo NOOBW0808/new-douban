@@ -4,8 +4,8 @@
 # requires at least one row and no gaps. Never filter by search terms before latest.
 COMPLETE = """
 WITH complete AS (
-    SELECT s.*, sr.value, sr.worst, sr.best
-    FROM source_snapshots s JOIN source_ratings sr USING (snapshot_id)
+    SELECT s.*
+    FROM source_snapshots s
     WHERE (SELECT count(*) = max(position) FROM work_releases WHERE snapshot_id = s.snapshot_id)
       AND (SELECT count(*) = max(position) FROM work_directors WHERE snapshot_id = s.snapshot_id)
       AND (SELECT count(*) = max(position) FROM work_tags WHERE snapshot_id = s.snapshot_id)
@@ -55,8 +55,8 @@ DETAIL = LATEST + """
 SELECT w.work_id, w.site, w.subject_id, s.version_no, s.title, s.year, s.summary,
        ARRAY(SELECT jsonb_build_object('release_date', release_date, 'label', label, 'kind', kind)
              FROM work_releases WHERE snapshot_id = s.snapshot_id ORDER BY position) AS releases,
-       ARRAY(SELECT jsonb_build_object('director_id', director_id, 'name', name)
-             FROM work_directors JOIN directors USING (director_id)
+       ARRAY(SELECT jsonb_build_object('name', name)
+             FROM work_directors
              WHERE snapshot_id = s.snapshot_id ORDER BY position) AS directors,
        ARRAY(SELECT jsonb_build_object('tag_id', tag_id, 'name', name)
              FROM work_tags JOIN tags USING (tag_id)
@@ -67,7 +67,7 @@ WHERE w.work_id = %s
 
 SOURCES = COMPLETE + """
 SELECT snapshot_id, version_no, url, retrieved_at, time_source, method,
-       jsonb_build_object('value', value, 'worst', worst, 'best', best) AS reference_rating,
+       jsonb_build_object('value', source_rating, 'worst', 2, 'best', 10) AS reference_rating,
        ARRAY(SELECT jsonb_build_object('source_id', source_id, 'body', body)
              FROM source_comments WHERE snapshot_id = s.snapshot_id ORDER BY position) AS comments
 FROM complete s WHERE work_id = %s ORDER BY version_no
@@ -81,7 +81,7 @@ FROM work_rating_stats WHERE work_id = %s
 
 REVIEWS = """
 SELECT r.review_id, r.user_id, r.work_id, r.body, r.publication_seq, r.created_at,
-       r.version_seq, r.updated_at, u.nickname, u.is_demo,
+       r.updated_at, u.nickname, u.is_demo,
        (SELECT count(*) FROM review_likes l WHERE l.review_id = r.review_id) AS like_count
 FROM reviews r JOIN users u USING (user_id)
 WHERE r.work_id = %s ORDER BY r.created_at DESC, r.review_id

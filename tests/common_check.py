@@ -38,11 +38,7 @@ def main():
             print("PASS",path,response.status_code,response.json())
     with connect("real") as db:
         assert counts(db)==BASELINE
-        for table in ("rating_history","review_history"):
-            db.execute("SELECT * FROM "+table)
-            for privilege in ("INSERT","DELETE","UPDATE","TRUNCATE","TRIGGER"):
-                assert not db.execute("SELECT has_table_privilege(%s,%s)",(table,privilege)).fetchone()[0]
-        for sql in ("DELETE FROM rating_history","UPDATE review_history SET body='test' WHERE false",
+        for sql in ("UPDATE follows SET followed_id=1 WHERE false",
                     "SELECT setval('activity_seq',1)", "INSERT INTO works DEFAULT VALUES"):
             try:
                 with db.transaction(force_rollback=True):
@@ -51,8 +47,7 @@ def main():
                 print("EXPECTED",db.info.user,e.sqlstate,sql.split()[0])
             else:
                 raise AssertionError(sql)
-        for table in ("auth_sessions","work_statuses","rating_history",
-                      "review_history","playlists","list_items","review_likes","follow_periods"):
+        for table in ("auth_sessions","work_statuses","playlists","list_items","review_likes","follows"):
             assert db.execute("SELECT count(*) FROM "+table).fetchone()==(0,)
         accounts = db.execute("SELECT username,nickname,is_demo FROM users ORDER BY username").fetchall()
         if accounts:

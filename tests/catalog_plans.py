@@ -39,11 +39,11 @@ def experiment(env, database):
         db.execute("""CREATE INDEX bench_chars ON source_snapshots USING gin
                       (string_to_array(normalize(title, NFC), NULL))""")
         # Candidate work IDs only. The latest complete snapshot still decides the match.
-        candidate = PAGE.replace("FROM source_snapshots s JOIN source_ratings", """
+        candidate = PAGE.replace("FROM source_snapshots s", """
             FROM source_snapshots s JOIN (
                 SELECT DISTINCT work_id FROM source_snapshots
                 WHERE string_to_array(normalize(title, NFC), NULL) @> %(han)s::text[]
-            ) candidates USING (work_id) JOIN source_ratings""")
+            ) candidates USING (work_id)""")
         assert candidate != PAGE
 
         def search(word, tags, title):
@@ -57,16 +57,15 @@ def experiment(env, database):
             INSERT INTO works(site,subject_id)
             SELECT 'douban_movie', (9000000000+i)::text FROM generate_series(1,10000) i;
             INSERT INTO source_snapshots(work_id,version_no,url,retrieved_at,time_source,
-                                         method,sha256,byte_count,title,year,summary)
+                                         method,sha256,byte_count,title,year,summary,source_rating,source_rating_locator)
             SELECT work_id,v,'sample',now(),'synthetic','test',repeat(v::text,64),10,
                    CASE WHEN v=2 THEN '新版'
                         WHEN work_id%100=0 THEN '银河' WHEN work_id%101=0 THEN '河银'
-                        WHEN work_id%103=0 THEN '银银河%_É' ELSE '普通电影' END || work_id,2026,'测试'
+                        WHEN work_id%103=0 THEN '银银河%_É' ELSE '普通电影' END || work_id,2026,'测试',8,'test'
             FROM works CROSS JOIN generate_series(1,2) v
             WHERE work_id>40 AND (v=1 OR work_id%200=0);
-            INSERT INTO source_ratings SELECT snapshot_id,8,2,10,'test' FROM source_snapshots WHERE work_id>40;
             INSERT INTO work_releases SELECT snapshot_id,1,current_date,'中国','地区' FROM source_snapshots WHERE work_id>40;
-            INSERT INTO work_directors SELECT snapshot_id,1,1 FROM source_snapshots WHERE work_id>40;
+            INSERT INTO work_directors SELECT snapshot_id,1,'导演' FROM source_snapshots WHERE work_id>40;
             INSERT INTO work_tags SELECT snapshot_id,1,1 FROM source_snapshots WHERE work_id>40;
             INSERT INTO work_tags SELECT snapshot_id,2,2 FROM source_snapshots WHERE work_id>40 AND work_id%2=0;
             INSERT INTO source_comments SELECT snapshot_id,'1',1,'测试' FROM source_snapshots WHERE work_id>40;

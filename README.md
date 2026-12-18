@@ -23,7 +23,7 @@ python -m venv .venv
 
 在浏览器打开 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)。搜索“比尔”可找到《杀死比尔》。注册后另行登录，即可给影片评分和写短评。按 Ctrl+C 停止网站，再用 `.\scripts\local.ps1 stop` 关闭数据库。
 
-[启动脚本](scripts/local.ps1)会创建本项目专用的本地集群与 `douban_real` 数据库，执行建表、授权和两次导入，再启动网站。重复运行会复用已有数据。已有 P15 库先阅读[升级说明](docs/upgrade-p16.md)。脚本支持 `-PgBin 'D:\PostgreSQL\14\bin'` 指定工具目录，`-WebPort 8080` 更换网站端口。
+[启动脚本](scripts/local.ps1)会创建本项目专用的本地集群与 `douban_real` 数据库，执行建表、授权和两次导入，再启动网站。重复运行会复用已有数据。现行 P17 使用 16 张表。已有 P15 或 P16 库先阅读[升级说明](docs/upgrade-p17.md)。脚本支持 `-PgBin 'D:\PostgreSQL\14\bin'` 指定工具目录，`-WebPort 8080` 更换网站端口。
 
 | 命令 | 作用 |
 |---|---|

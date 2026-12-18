@@ -11,8 +11,8 @@ from tests.fixtures import check, reset
 from . import client, X, VOTES, COMMENTS
 
 STATUS = X + "/status"
-TABLES = ("work_statuses", "ratings", "reviews", "rating_history", "review_history",
-          "review_likes", "works", "source_ratings", "source_comments", "list_items")
+TABLES = ("work_statuses", "ratings", "reviews",
+          "review_likes", "works", "source_snapshots", "source_comments", "list_items")
 ERRORS = {401: "AUTH_REQUIRED", 403: "FORBIDDEN", 404: "NOT_FOUND",
           409: "RATING_EXISTS", 422: "INVALID_INPUT"}
 
@@ -163,16 +163,11 @@ def writes(db, guest, a, b):
     assert changed["old_stars"] == 5 and changed["rating"]["stars"] == 1
     edited = accepted(a.patch(review, json={"body": "新正文"}), 200)
     assert edited["body"] == "新正文" and edited["like_count"] == 1
-    for table, old, new, history, key in (
-        ("ratings", rating, changed["rating"], "rating_history", "stars"),
-        ("reviews", r1, edited, "review_history", "body"),
-    ):
+    for table, old, new in (("ratings", rating, changed["rating"]), ("reviews", r1, edited)):
         compare(db, table, new)
-        assert new["publication_seq"] == old["publication_seq"] == old["version_seq"]
-        assert new["created_at"] == old["created_at"] and new["version_seq"] > old["version_seq"]
-        assert state(db)[history] == [(old["publication_seq"], old["version_seq"], old[key],
-                                       datetime.fromisoformat(old["updated_at"]))]
-        print(history, state(db)[history])
+        assert new["publication_seq"] == old["publication_seq"]
+        assert new["created_at"] == old["created_at"]
+        assert datetime.fromisoformat(new["updated_at"]) >= datetime.fromisoformat(old["updated_at"])
     assert db.execute("SELECT stars FROM ratings WHERE work_id=1 ORDER BY user_id").fetchall() == [(1,), (3,)]
     assert edited in b.get(X).json()["reviews"]
 
@@ -182,7 +177,6 @@ def writes(db, guest, a, b):
     assert db.execute("SELECT count(*) FROM reviews WHERE user_id=1 AND work_id=1").fetchone() == (2,)
     assert deleted["work_id"] == 1 and deleted["publication_seq"] == rating["publication_seq"]
     before["ratings"] = [r for r in before["ratings"] if r[:2] != (1, 1)]
-    before["rating_history"] = []
     assert state(db) == before
     new = accepted(a.post(VOTES, json={"stars": 4}), 201)["rating"]
     assert new["publication_seq"] > rating["publication_seq"]
@@ -191,7 +185,6 @@ def writes(db, guest, a, b):
     before = state(db)
     accepted(a.delete(review), 204)
     before["reviews"] = [r for r in before["reviews"] if r[0] != r1["review_id"]]
-    before["review_history"] = []
     before["review_likes"] = [r for r in before["review_likes"] if r[1] != r1["review_id"]]
     assert state(db) == before and len(before["review_likes"]) == 1
     assert edited not in b.get(X).json()["reviews"]

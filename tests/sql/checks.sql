@@ -4,11 +4,11 @@ BEGIN
     IF ok IS DISTINCT FROM true THEN RAISE EXCEPTION 'FAILED %', label; END IF;
     RAISE NOTICE 'PASS %', label;
 END $$;
-SELECT pg_temp.verify('P16 20 tables 92 columns 24 FKs 1 view',
-    (SELECT count(*) = 20 FROM pg_tables WHERE schemaname='public') AND
-    (SELECT count(*) = 92 FROM information_schema.columns WHERE table_schema='public'
+SELECT pg_temp.verify('P17 16 tables 74 columns 20 FKs 1 view',
+    (SELECT count(*) = 16 FROM pg_tables WHERE schemaname='public') AND
+    (SELECT count(*) = 74 FROM information_schema.columns WHERE table_schema='public'
         AND table_name <> 'work_rating_stats') AND
-    (SELECT count(*) = 24 FROM pg_constraint WHERE connamespace='public'::regnamespace AND contype='f') AND
+    (SELECT count(*) = 20 FROM pg_constraint WHERE connamespace='public'::regnamespace AND contype='f') AND
     (SELECT count(*) = 1 FROM pg_views WHERE schemaname='public'));
 
 -- Reusable failure check. A nested block rolls back its failed statement.
@@ -49,15 +49,15 @@ INSERT INTO users(username,password_hash,nickname)
 VALUES ('A','synthetic','甲'), ('B','synthetic','甲'), ('C','synthetic','丙');
 INSERT INTO works(site,subject_id) VALUES ('douban_movie','100'), ('douban_movie','101');
 INSERT INTO source_snapshots(work_id,version_no,url,retrieved_at,time_source,method,
-                             sha256,byte_count,title,year,summary)
+                             sha256,byte_count,title,year,summary,source_rating,source_rating_locator)
 SELECT work_id,1,'https://example.invalid/'||subject_id,now(),'file_mtime_utc','offline',
-       repeat(work_id::text,64),1,'synthetic',2000+work_id,'sample' FROM works ORDER BY work_id;
+       repeat(work_id::text,64),1,'synthetic',2000+work_id,'sample',7.5,'synthetic' FROM works ORDER BY work_id;
 INSERT INTO work_releases VALUES (1,1,'2001-01-01','test','首映');
-INSERT INTO directors(name) VALUES ('test'),('test');
-INSERT INTO work_directors VALUES (1,1,1),(1,2,2);
+INSERT INTO work_directors VALUES (1,1,'test'),(1,2,'test');
+
 INSERT INTO tags(name) VALUES ('a'),('b');
 INSERT INTO work_tags VALUES (1,1,1),(1,2,2);
-INSERT INTO source_ratings VALUES (1,7.5,2,10,'synthetic');
+
 INSERT INTO source_comments VALUES (1,'101',1,'source');
 INSERT INTO reviews(user_id,work_id,body) VALUES (1,1,'C1'),(1,1,'C2'),(2,1,'C3');
 INSERT INTO ratings(user_id,work_id,stars) VALUES (1,2,4);
@@ -66,7 +66,7 @@ SELECT pg_temp.verify('controls: 2 tags 3 site reviews 1 source review 7.5 sourc
     (SELECT count(*)=3 FROM reviews WHERE work_id=1) AND
     (SELECT count(*)=2 FROM reviews WHERE work_id=1 AND user_id=1) AND
     (SELECT count(*)=1 FROM source_comments WHERE snapshot_id=1) AND
-    (SELECT value=7.5 FROM source_ratings WHERE snapshot_id=1) AND
+    (SELECT source_rating=7.5 FROM source_snapshots WHERE snapshot_id=1) AND
     (SELECT stars=4 FROM ratings WHERE user_id=1 AND work_id=2));
 SELECT pg_temp.reject('T5 username','users',
     $$INSERT INTO users(username,password_hash,nickname) VALUES ('A','other','x')$$,
@@ -161,9 +161,9 @@ SELECT pg_temp.t6('4','{1}','{2,1}');
 DELETE FROM ratings WHERE user_id=1 AND work_id=1;
 SELECT pg_temp.t6('5','{}','{2}');
 SELECT pg_temp.verify('source, tags and reviews retained after last deletion',
-    (SELECT value=7.5 FROM source_ratings WHERE snapshot_id=1) AND
+    (SELECT source_rating=7.5 FROM source_snapshots WHERE snapshot_id=1) AND
     (SELECT count(*)=2 FROM work_tags WHERE snapshot_id=1) AND
-    (SELECT count(*)=3 FROM reviews WHERE work_id=1) AND NOT EXISTS (SELECT FROM rating_history));
+    (SELECT count(*)=3 FROM reviews WHERE work_id=1));
 
 INSERT INTO ratings(user_id,work_id,stars) VALUES (1,1,4),(2,1,4);
 SELECT pg_temp.t6('equal votes','{4,4}','{1,2}');
@@ -208,72 +208,70 @@ SELECT pg_temp.verify('T7b repeat unlike safe',count(*)=1 AND min(user_id)=2)
 FROM review_likes WHERE review_id=1;
 INSERT INTO ratings(user_id,work_id,stars) VALUES (1,1,5);
 UPDATE ratings SET stars=5 WHERE user_id=1 AND work_id=1;
-SELECT pg_temp.verify('same stars keep version', NOT EXISTS(SELECT FROM rating_history)
-    AND (SELECT publication_seq=version_seq FROM ratings));
+SELECT pg_temp.verify('same stars keep timestamp', (SELECT bool_and(created_at=updated_at) FROM ratings));
+
 SELECT pg_temp.reject('bad edit rolls back','ratings',
     'UPDATE ratings SET stars=6 WHERE user_id=1 AND work_id=1','23514','ratings_stars_check');
-SELECT pg_temp.verify('no archive left by failed edit',NOT EXISTS (SELECT FROM rating_history));
+SELECT pg_temp.verify('failed edit preserved value',(SELECT stars=5 FROM ratings WHERE work_id=1));
 UPDATE ratings SET stars=3 WHERE user_id=1 AND work_id=1;
-SELECT pg_temp.reject('history cannot be overwritten','rating_history',
-    'UPDATE rating_history SET stars=4','23514','protected_write');
+SELECT pg_temp.verify('edit persisted',(SELECT stars=3 FROM ratings WHERE work_id=1));
+
 DELETE FROM ratings WHERE work_id=1;
-SELECT pg_temp.verify('D04 rating removed only',NOT EXISTS (SELECT FROM rating_history)
+SELECT pg_temp.verify('D04 rating removed only',NOT EXISTS (SELECT FROM ratings WHERE work_id=1)
     AND (SELECT count(*)=3 FROM reviews) AND (SELECT count(*)=2 FROM review_likes)
+
     AND (SELECT status='看过' FROM work_statuses));
 UPDATE reviews SET body='edited C1' WHERE review_id=1;
 DELETE FROM reviews WHERE review_id=1;
-SELECT pg_temp.verify('D04 C1 history and its like gone, C2 like and status remain',
-    NOT EXISTS (SELECT FROM review_history) AND (SELECT count(*)=2 FROM reviews)
+SELECT pg_temp.verify('D04 C1 and its like gone, C2 like and status remain',
+    (SELECT count(*)=2 FROM reviews)
     AND (SELECT count(*)=1 AND min(review_id)=2 FROM review_likes)
     AND (SELECT status='看过' FROM work_statuses));
 
 -- Current follows expose all live publications exactly once.
 CREATE TEMP VIEW feed AS
 WITH live AS (
-    SELECT user_id,work_id,created_at,publication_seq,version_seq,stars::text AS val,'rating' AS kind
+    SELECT user_id,work_id,created_at,publication_seq,stars::text AS val,'rating' AS kind
     FROM ratings
     UNION ALL
-    SELECT user_id,work_id,created_at,publication_seq,version_seq,body,'review' FROM reviews
+    SELECT user_id,work_id,created_at,publication_seq,body,'review' FROM reviews
 )
-SELECT p.follower_id,l.* FROM live l JOIN follow_periods p ON p.followed_id=l.user_id
-WHERE p.end_seq IS NULL;
+SELECT p.follower_id,l.* FROM live l JOIN follows p ON p.followed_id=l.user_id;
 
-INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,2);
+INSERT INTO follows(follower_id,followed_id) VALUES (1,2);
 SELECT pg_temp.verify('A follows B, B does not follow A, backfill C3',
-    (SELECT count(*)=1 AND min(follower_id)=1 AND min(followed_id)=2 FROM follow_periods)
+    (SELECT count(*)=1 AND min(follower_id)=1 AND min(followed_id)=2 FROM follows)
     AND (SELECT array_agg(val) = ARRAY['C3'] FROM feed WHERE follower_id=1));
-SELECT pg_temp.reject('T5 duplicate follow','follow_periods',
-    'INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,2)','23505','one_open_follow');
-SELECT pg_temp.reject('T5 self follow','follow_periods',
-    'INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,1)','23514','no_self_follow');
-SELECT pg_temp.reject('D07 no delete','follow_periods',
-    'DELETE FROM follow_periods WHERE follower_id=1','23514','protected_write');
-SELECT pg_temp.reject('D07 no spurious close','follow_periods',
-    'UPDATE follow_periods SET followed_id=3 WHERE follower_id=1','23514','protected_write');
-INSERT INTO follow_periods(follower_id,followed_id) VALUES (2,1);
-SELECT pg_temp.verify('mutual follow',count(*)=2) FROM follow_periods WHERE end_seq IS NULL;
+SELECT pg_temp.reject('T5 duplicate follow','follows',
+    'INSERT INTO follows(follower_id,followed_id) VALUES (1,2)','23505','follows_pkey');
+SELECT pg_temp.reject('T5 self follow','follows',
+    'INSERT INTO follows(follower_id,followed_id) VALUES (1,1)','23514','no_self_follow');
+
+SELECT pg_temp.reject('D07 follow keys immutable','follows',
+    'UPDATE follows SET followed_id=3 WHERE follower_id=1','23514','protected_write');
+INSERT INTO follows(follower_id,followed_id) VALUES (2,1);
+SELECT pg_temp.verify('mutual follow',count(*)=2) FROM follows;
 
 INSERT INTO ratings(user_id,work_id,stars) VALUES (2,1,4);
 INSERT INTO reviews(user_id,work_id,body) VALUES (2,1,'first');
 CREATE TEMP TABLE original AS SELECT * FROM feed WHERE follower_id=1 AND val <> 'C3';
 UPDATE ratings SET stars=5 WHERE user_id=2 AND work_id=1;
 UPDATE reviews SET body='at close' WHERE body='first';
-SELECT pg_temp.verify('open period sees edits in original positions',count(*)=2
-    AND bool_and(o.created_at=f.created_at AND o.version_seq=o.publication_seq AND o.version_seq<f.version_seq)
+SELECT pg_temp.verify('follower sees edits in original positions',count(*)=2
+    AND bool_and(o.created_at=f.created_at AND o.val<>f.val)
     AND array_agg(f.val ORDER BY f.publication_seq)=ARRAY['5','at close'])
 FROM original o JOIN feed f USING(publication_seq);
-UPDATE follow_periods SET end_seq=DEFAULT WHERE follower_id=1 AND followed_id=2 AND end_seq IS NULL;
+DELETE FROM follows WHERE follower_id=1 AND followed_id=2;
 SELECT pg_temp.verify('B follows A after A unfollows B',count(*)=1 AND min(follower_id)=2)
-FROM follow_periods WHERE end_seq IS NULL;
-SELECT pg_temp.reject('D07 no reopen','follow_periods',
-    'UPDATE follow_periods SET end_seq=NULL WHERE follower_id=1','23514','generated_period');
+FROM follows;
+
 UPDATE ratings SET stars=3 WHERE user_id=2 AND work_id=1;
 UPDATE reviews SET body='gap edit' WHERE body='at close';
 INSERT INTO reviews(user_id,work_id,body) VALUES (2,1,'gap publication');
 SELECT pg_temp.verify('unfollow hides all',
     count(*)=0) FROM feed WHERE follower_id=1;
-INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,2);
-SELECT kind,publication_seq,version_seq,val AS visible,avg_stars AS live_average
+INSERT INTO follows(follower_id,followed_id) VALUES (1,2);
+SELECT kind,publication_seq,val AS visible,avg_stars AS live_average
 FROM feed JOIN work_rating_stats USING(work_id) WHERE follower_id=1 ORDER BY publication_seq;
 SELECT pg_temp.verify('D07 fresh 3, gap content included',
     (SELECT avg_stars=3 AND rating_count=1 FROM work_rating_stats WHERE work_id=1)
@@ -282,12 +280,12 @@ SELECT pg_temp.verify('D07 fresh 3, gap content included',
     AND (SELECT array_agg(val ORDER BY publication_seq)=ARRAY['C3','3','gap edit','gap publication'] FROM feed WHERE follower_id=1));
 DELETE FROM ratings WHERE user_id=2 AND work_id=1;
 DELETE FROM reviews WHERE body='gap edit';
-SELECT pg_temp.verify('D07 deleted publications gone even in closed period',
-    (SELECT array_agg(val ORDER BY publication_seq)=ARRAY['C3','gap publication'] FROM feed WHERE follower_id=1) AND NOT EXISTS (SELECT FROM rating_history)
-    AND NOT EXISTS (SELECT FROM review_history));
-UPDATE follow_periods SET end_seq=DEFAULT WHERE follower_id=1 AND followed_id=2 AND end_seq IS NULL;
+SELECT pg_temp.verify('D07 deleted publications gone',
+    (SELECT array_agg(val ORDER BY publication_seq)=ARRAY['C3','gap publication'] FROM feed WHERE follower_id=1)
+);
+DELETE FROM follows WHERE follower_id=1 AND followed_id=2;
 INSERT INTO ratings(user_id,work_id,stars) VALUES (2,1,2);
-INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,2);
+INSERT INTO follows(follower_id,followed_id) VALUES (1,2);
 SELECT pg_temp.verify('gap rerating visible after refollow',EXISTS (SELECT FROM feed WHERE follower_id=1 AND val='2'));
 DELETE FROM ratings WHERE user_id=2 AND work_id=1;
 INSERT INTO reviews(user_id,work_id,body) VALUES (2,1,'repost');

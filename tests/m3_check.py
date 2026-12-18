@@ -191,7 +191,6 @@ def t6(origin):
         a("DELETE", f"{RATINGS}/{first}")
         audit(actors, "5", [])
         assert a.get("/works/1")["stats"]["rating_count"] == 0
-        assert not sql("SELECT 1 FROM rating_history")
     with scenario(origin, "T6 same stars and extra review") as actors:
         a, b, _ = actors
         a.rate(4)
@@ -207,7 +206,6 @@ def t6(origin):
         b("DELETE", f"{RATINGS}/{first}", 403, "FORBIDDEN")
         a("PATCH", f"{RATINGS}/{first}", 422, "INVALID_INPUT", json={"stars": 3.5})
         audit(actors, "unchanged", [(1, 5)], follow=False)
-        assert not sql("SELECT 1 FROM rating_history")
     with scenario(origin, "T6 11/3") as actors:
         for actor, value in zip(actors, (5, 5, 1)):
             actor.rate(value)
@@ -293,7 +291,6 @@ def community(origin):
                 assert not matches and len(detail["reviews"]) == 3
                 a("GET", like, 404, "NOT_FOUND")
                 assert not sql("SELECT 1 FROM review_likes WHERE review_id=%s", (rid,))
-                assert not sql("SELECT 1 FROM review_history WHERE publication_seq=%s", (seq,))
             verify_feed(a, expected)
             print("PASS integrated X", stars, "rank", position["rank_no"], "review", review, "likes", len(matches))
 
@@ -415,7 +412,7 @@ def identity(origin):
         a("POST", "/reviews/1/likes", 401, "AUTH_REQUIRED")
         a("GET", "/me/feed", 401, "AUTH_REQUIRED")
         assert not sql("SELECT 1 FROM ratings WHERE work_id=1")
-        assert not sql("SELECT 1 FROM review_likes") and not sql("SELECT 1 FROM follow_periods")
+        assert not sql("SELECT 1 FROM review_likes") and not sql("SELECT 1 FROM follows")
         assert a.get("/works/1") == b.get("/works/1")
         assert b.get("/me")["user_id"] == 2
         a.client.cookies.clear()

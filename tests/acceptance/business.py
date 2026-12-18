@@ -70,23 +70,23 @@ def content():
     r = api(1,"POST",R,{"stars":5})["rating"]["publication_seq"]
     v = api(1,"POST",V,{"body":"甲初稿"})["review_id"]
     rp,vp = R+"/"+str(r),"/reviews/"+str(v)
-    sql = ("SELECT status,stars,body,(SELECT count(*) FROM rating_history),(SELECT count(*) FROM review_history) "
+    sql = ("SELECT status,stars,body "
            "FROM work_statuses LEFT JOIN ratings USING(user_id,work_id) LEFT JOIN reviews USING(user_id,work_id) WHERE user_id=1 AND work_id=1")
     log.verify("甲发表，乙读回",[(5,"甲初稿")],[(w["stats"]["star_sum"],next(t["body"] for t in w["reviews"] if t["review_id"]==v)) for w in [api(2,"GET",X)]])
     for path,body in [(rp,{"stars":2}),(vp,{"body":"代改"})]:
         for method in ["PATCH","DELETE"]:
             api(2,method,path,body if method=="PATCH" else None,403,"FORBIDDEN")
-            log.verify("乙越权 "+method+" "+path,[("看过",5,"甲初稿",0,0)],read(sql))
+            log.verify("乙越权 "+method+" "+path,[("看过",5,"甲初稿")],read(sql))
     api(2,"POST",vp+"/likes")
     api(1,"PATCH",rp,{"stars":1})
     api(1,"PATCH",vp,{"body":"定稿"})
-    log.verify("作者各改一次，归档",[("看过",1,"定稿",1,1)],read(sql))
+    log.verify("作者各改一次，只保留当前值",[("看过",1,"定稿")],read(sql))
     api(1,"DELETE",rp)
-    log.verify("删分保留标记、短评和赞",[[("看过",None,"定稿",0,1)],1],[read(sql),api(2,"GET",vp+"/likes")["like_count"]])
+    log.verify("删分保留标记、短评和赞",[[("看过",None,"定稿")],1],[read(sql),api(2,"GET",vp+"/likes")["like_count"]])
     new = api(1,"POST",R,{"stars":2})["rating"]
     api(1,"PATCH",rp,{"stars":3},404,"NOT_FOUND")
     api(1,"DELETE",vp,status=204)
-    log.verify("重评换号，旧号无效，删评清赞和历史，保留新分", [True,[("看过",2,None,0,0)],[(0,)]],
+    log.verify("重评换号，旧号无效，删评清赞，保留新分", [True,[("看过",2,None)],[(0,)]],
                [new["publication_seq"]!=r,read(sql),read("SELECT count(*) FROM review_likes")])
 
 

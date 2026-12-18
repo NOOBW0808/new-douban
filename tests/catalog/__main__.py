@@ -65,8 +65,8 @@ def baseline(client):
                                          (2, 2, "乙", "乙评 X 二", 0), (3, 3, "丙", "丙评 X", 0)]
     for r in reviews:
         assert set(r) == set("review_id user_id work_id nickname body publication_seq "
-                             "created_at version_seq updated_at is_demo like_count".split())
-        assert r["work_id"] == 1 and r["publication_seq"] == r["version_seq"] == r["review_id"] + 2
+                             "created_at updated_at is_demo like_count".split())
+        assert r["work_id"] == 1 and r["publication_seq"] == r["review_id"] + 2
         assert r["created_at"] == r["updated_at"]
         assert datetime.fromisoformat(r["created_at"]).utcoffset() == timedelta(0)
     ordering = [(datetime.fromisoformat(r["created_at"]), -r["review_id"]) for r in reviews]

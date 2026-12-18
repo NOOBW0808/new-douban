@@ -10,9 +10,9 @@ import psycopg
 
 ROOT = Path(__file__).resolve().parents[1]
 CLEAN = ROOT / "data/clean"
-SOURCE_TABLES = ("works", "source_snapshots", "work_releases", "directors",
-                 "work_directors", "tags", "work_tags", "source_ratings", "source_comments")
-BASELINE = (40, 40, 75, 50, 50, 18, 104, 40, 200)
+SOURCE_TABLES = ("works", "source_snapshots", "work_releases",
+                 "work_directors", "tags", "work_tags", "source_comments")
+BASELINE = (40, 40, 75, 50, 18, 104, 200)
 MOVIES_SHA = "abeb9359e4c6fce83a6831041a0c934030eb1a26ba26e121426d8a76789699f7"
 
 
@@ -53,25 +53,21 @@ def validate(m):
 def insert_snapshot(db, wid, version, m):
     s = m["source"]
     sid = db.execute("""INSERT INTO source_snapshots
-        (work_id,version_no,url,retrieved_at,time_source,method,sha256,byte_count,title,year,summary)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING snapshot_id""",
+        (work_id,version_no,url,retrieved_at,time_source,method,sha256,byte_count,title,year,summary,source_rating,source_rating_locator)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING snapshot_id""",
         (wid,version,s["url"],s["retrieved_at"],s["time_source"],s["method"],s["sha256"],
-         s["bytes"],m["title"],m["year"],m["summary"])).fetchone()[0]
+         s["bytes"],m["title"],m["year"],m["summary"],m["rating"]["value"],m["rating"]["source"])).fetchone()[0]
     for i, d in enumerate(m["releases"], 1):
         db.execute("INSERT INTO work_releases(snapshot_id,position,release_date,label,kind) VALUES (%s,%s,%s,%s,%s)",
                    (sid,i,d["date"],d["label"],d["kind"]))
     # A credit is local to this snapshot. A matching name alone cannot identify a person.
     for i, name in enumerate(m["directors"], 1):
-        did = db.execute("INSERT INTO directors(name) VALUES (%s) RETURNING director_id", (name,)).fetchone()[0]
-        db.execute("INSERT INTO work_directors(snapshot_id,director_id,position) VALUES (%s,%s,%s)", (sid,did,i))
+        db.execute("INSERT INTO work_directors(snapshot_id,position,name) VALUES (%s,%s,%s)", (sid,i,name))
     for i, name in enumerate(m["genres"], 1):
         db.execute("INSERT INTO tags(name) SELECT %s WHERE NOT EXISTS (SELECT 1 FROM tags WHERE name=%s) "
                    "ON CONFLICT (name) DO NOTHING", (name,name))
         db.execute("INSERT INTO work_tags(snapshot_id,tag_id,position) SELECT %s,tag_id,%s FROM tags WHERE name=%s",
                    (sid,i,name))
-    r = m["rating"]
-    db.execute("INSERT INTO source_ratings(snapshot_id,value,worst,best,locator) VALUES (%s,%s,%s,%s,%s)",
-               (sid,r["value"],r["worst"],r["best"],r["source"]))
     for i, c in enumerate(m["comments"], 1):
         db.execute("INSERT INTO source_comments(snapshot_id,source_id,position,body) VALUES (%s,%s,%s,%s)",
                    (sid,c["source_id"],i,c["text"]))
@@ -100,14 +96,14 @@ def reconcile(db, wid, sid, version, m):
 
     check("releases", "SELECT position,release_date,label,kind FROM work_releases",
           [(date.fromisoformat(x["date"]),x["label"],x["kind"]) for x in m["releases"]])
-    check("directors", "SELECT position,name FROM work_directors JOIN directors USING(director_id)",
+    check("directors", "SELECT position,name FROM work_directors",
           [(x,) for x in m["directors"]])
     check("genres", "SELECT position,name FROM work_tags JOIN tags USING(tag_id)", [(x,) for x in m["genres"]])
     check("comments", "SELECT position,source_id,body FROM source_comments",
           [(c["source_id"],c["text"]) for c in m["comments"]])
     r = m["rating"]
-    require(db.execute("SELECT value,worst,best,locator FROM source_ratings WHERE snapshot_id=%s",
-                       (sid,)).fetchall() == [(r["value"],r["worst"],r["best"],r["source"])], "rating mismatch")
+    require(db.execute("SELECT source_rating,source_rating_locator FROM source_snapshots WHERE snapshot_id=%s",
+                       (sid,)).fetchall() == [(r["value"],r["source"])], "rating mismatch")
 
 
 def counts(db):

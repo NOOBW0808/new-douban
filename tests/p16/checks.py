@@ -1,4 +1,4 @@
-"""Called only by the isolated P16 runner."""
+"""Called only by the isolated P17 runner."""
 from pathlib import Path
 from hashlib import sha256
 
@@ -26,7 +26,7 @@ def rejects(db, sql, code, name):
 
 def snapshot(db):
     return [db.execute(f"SELECT * FROM {table} ORDER BY 1,2").fetchall()
-            for table in ("ratings","rating_history","work_rating_stats","review_likes","playlists","list_items")]
+            for table in ("ratings","work_rating_stats","review_likes","playlists","list_items")]
 
 
 def check_sql(profile):
@@ -74,13 +74,32 @@ def checks():
     reset("m4")
     with connect("m4","owner") as db:
         db.execute("CREATE DATABASE douban_p15 TEMPLATE template0")
+    from scripts.local_db import provision
+    provision("p15")
     with connect("p15","owner") as db:
+        db.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public; GRANT USAGE ON SCHEMA public TO PUBLIC")
         db.execute(old.decode("utf8"))
-    reset("p15")
+        db.execute("""INSERT INTO users(username,nickname,password_hash) VALUES
+            ('jia','甲','x'),('yi','乙','x'),('bing','丙','x');
+            INSERT INTO works(site,subject_id) VALUES ('douban_movie','1'),('douban_movie','2');
+            INSERT INTO source_snapshots(work_id,version_no,url,retrieved_at,time_source,method,sha256,byte_count,title,year,summary)
+            VALUES(1,1,'url',now(),'test','test',repeat('a',64),1,'X',2026,'test');
+            INSERT INTO directors(name) VALUES ('甲'),('乙');
+            INSERT INTO work_directors VALUES (1,1,2),(1,2,1);
+            INSERT INTO tags(name) VALUES('a'),('b');
+            INSERT INTO work_tags VALUES (1,1,1),(1,2,2);
+            INSERT INTO ratings(user_id,work_id,stars) VALUES (1,2,5),(2,2,3);
+            INSERT INTO reviews(user_id,work_id,body) VALUES (2,1,'旧'),(2,1,'乙评 X 二'),(3,1,'丙评 X');
+            UPDATE reviews SET body='新' WHERE review_id=1;
+            INSERT INTO playlists(owner_id,name,description) VALUES(1,'甲片单','x');
+            INSERT INTO list_items VALUES(1,2,'x');
+            INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,2),(2,1);
+            UPDATE follow_periods SET end_seq=DEFAULT WHERE follower_id=2;
+        """)
     with connect("p15","owner") as db:
         print(db.execute("SHOW server_version").fetchone())
-        db.execute("REVOKE UPDATE(description) ON playlists FROM nd_p15_app")
-        db.execute("REVOKE UPDATE(recommendation) ON list_items FROM nd_p15_app")
+
+
         for x,expected in zip(("0.6","1.5","4.8","5.4"),(1,2,5,5)):
             value = db.execute(f"INSERT INTO ratings(user_id,work_id,stars) VALUES(1,1,{x}) RETURNING stars").fetchone()
             assert value==(expected,)
@@ -113,6 +132,22 @@ def checks():
             db.execute(upgrade)
             assert snapshot(db)==before
             print("PASS P15 upgrade",attempt,"preserved current, history, view and playlist data")
+        upgrade17 = Path("db/upgrade_p17.sql").read_text("utf8")
+        rejects(db, upgrade17, "23502", None)
+        assert db.execute("SELECT count(*) FROM review_history").fetchone() == (1,)
+        db.execute("INSERT INTO source_ratings VALUES(1,7.5,2,10,'sample')")
+        db.execute("INSERT INTO review_likes VALUES(1,1)")
+        current = snapshot(db)
+        start = db.execute("SELECT started_at FROM follow_periods WHERE follower_id=1").fetchone()[0]
+        db.execute(upgrade17)
+        assert db.execute("SELECT * FROM follows").fetchall() == [(1,2,start)]
+        assert db.execute("SELECT name FROM work_directors ORDER BY position").fetchall() == [('乙',),('甲',)]
+        assert db.execute("SELECT source_rating,source_rating_locator FROM source_snapshots").fetchone() == (7.5,'sample')
+        assert db.execute("SELECT body FROM reviews WHERE review_id=1").fetchone() == ('新',)
+        assert snapshot(db)[1:] == current[1:]
+        assert db.execute("SELECT user_id,work_id,stars,publication_seq,created_at,updated_at FROM ratings ORDER BY 1,2").fetchall() == [r[:5]+r[6:] for r in current[0]]
+        db.execute("DELETE FROM review_likes")
+    provision("p15")
     for profile in ("m4","p15"):
         check_sql(profile)
     check_http()
@@ -171,7 +206,7 @@ def check_seed():
     with connect("p13b","owner") as db, TestClient(create_app(profile="p13b")) as guest:
         load_batch(db,frozen_movies(),initial=True)
         def sources():
-            return (db.execute("SELECT * FROM source_ratings ORDER BY snapshot_id").fetchall(),
+            return (db.execute("SELECT snapshot_id,source_rating,source_rating_locator FROM source_snapshots ORDER BY snapshot_id").fetchall(),
                     db.execute("SELECT * FROM source_comments ORDER BY snapshot_id,position").fetchall())
         original = sources()
         assert tuple(map(len,original))==(40,200)

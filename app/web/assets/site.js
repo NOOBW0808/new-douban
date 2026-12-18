@@ -145,7 +145,7 @@ async function detail(key,account){
   const w=await api(`/works/${key}`);
   const records=account && await api("/me/records");
   return `<p><a href="#films">← 电影库</a></p><div class="split"><section><h1>${esc(w.title)} <small>${esc(w.year)}</small></h1>
-    <p>导演　${w.directors.map(d=>esc(d.name)).join(" / ")}</p>
+    <p>导演署名　${w.directors.map(d=>esc(d.name)).join(" / ")}</p>
     <p class="meta">发行　${w.releases.map(d=>esc(d.release_date)+" "+esc(d.label)).join(" / ")}</p>
     <p class="row">${w.tags.map(t=>`<a class="chip" href="#films?tag_id=${t.tag_id}">${esc(t.name)}</a>`).join("")}</p>
     <p class="body">${esc(w.summary)}</p></section>${stats(w.stats)}</div>
@@ -222,7 +222,7 @@ async function people(){
 async function feed(q){
   const {items,next_before}=await api(`/me/feed?${q}`);
   const link=await titles(items);
-  return `<h1>关注动态</h1><p class="meta">每页从早到晚 · 当前关注用户的全部现存评分与短评 · 取关后隐藏</p>
+  return `<h1>关注动态</h1><p class="meta">每页从早到晚 · 显示当前关注用户的最新评分和短评 · 取关后隐藏，重新关注后可见</p>
     <section id="events">${list(items,r=>`<article data-seq="${r.publication_seq}">${person(r.user_id)} ${r.kind==="rating"?"评分":"短评"} · ${link(r)}
     <p>${esc(r.body??r.stars+" 星")}</p><small>${date(r.created_at)}</small></article>`,"暂无动态")}</section>
     <div class="row">${next_before?`<a href="#feed?${esc(new URLSearchParams(next_before))}">更早动态</a>`:""}<a href="#feed">最新动态</a></div>`;

@@ -1,6 +1,6 @@
 # 新豆瓣本地接口契约 · M3-v1.0
 
-2026-12-18 · P16 · [现行模型](database-design.md)。演示用户只能通过初始化写入，登录返回 401 BAD_CREDENTIALS，既有会话也无法作为演示身份访问。
+2026-12-18 · P17 · [现行模型](database-design.md)。演示用户只能通过初始化写入，登录返回 401 BAD_CREDENTIALS，既有会话也无法作为演示身份访问。
 
 [需求与关系](database-design.md)按 R1–R8 编号。服务提供 33 个业务方法与路径组合，另有健康检查、首页与静态资源。[跨模块测试](../tests/m3_check.py)比对这份清单和应用实际挂载的路径。
 
@@ -31,7 +31,7 @@
 ### M3 接入细节
 
 - 注册、登录及有正文的业务写入均用 application/json。内容改删用本人身份和路径中的目标编号。评分改删须传原 publication_seq。点赞仅接受站内 review_id，来源短评编号与它没有映射。
-- 当前关注列表与历史动态分开读取。受限社交成功响应带 Cache-Control no-store。使用响应中的 UTC 游标原值，支持 Z 或 +00:00，保留微秒。查询字符串中的加号应编码为 %2B。
+- 当前关注列表与动态分开读取。受限社交成功响应带 Cache-Control no-store。使用响应中的 UTC 游标原值，支持 Z 或 +00:00，保留微秒。查询字符串中的加号应编码为 %2B。
 - 片单和榜单共用完整版本的作品卡。已有项异常缺少完整版本时按内部数据错误返回 500，该损坏数据分支未专项测试。
 
 ## 2. 脚本与路由索引
@@ -46,7 +46,7 @@
 | R1.2 | P01 inspect 与 P02 `scripts/clean.py` | 归档对 → 七类字段，按来源键去重，多导演、日期、类型、来源分与示例短评保留 | T1 对照 `data/clean/movies.json` 和 `exceptions.json`，缺项或摘要不符查异常，不编造评分明细 |
 | R1.3 | P06 `scripts/import_data.py` | 清洗全集 → works、source_snapshots 和第 3 节来源子项，一批一事务 | T1 首批预期 40 片、40 快照、75 日期、50 署名关联、104 类型关联、40 原分、200 示例短评。重放不增行，逐条缺失或冲突则整批回滚并报来源键和差异 |
 
-P06 按 `(site,subject_id)` 定位并锁定作品，同摘要复用并核对全部清洗值，新摘要追加版号。按[字段字典](database-design.md)核对 bytes → byte_count、rating.source → locator、评论 text → body、每条评论的站点和网址、位置连续性、必需子项及量表。导演无可靠跨片身份时按新快照的署名位置分配暂定身份。来源数据无 HTTP 改删入口，站内内容始终关联本地 work_id。
+P06 按 `(site,subject_id)` 定位并锁定作品，同摘要复用并核对全部清洗值，新摘要追加版号。按[字段字典](database-design.md)核对 bytes → byte_count、rating.source → source_rating_locator、评论 text → body、每条评论的站点和网址、位置连续性、必需子项及量表。导演无可靠跨片身份时按新快照的署名位置保存姓名。来源数据无 HTTP 改删入口，站内内容始终关联本地 work_id。
 
 ### R2–R3 · 账号、个人记录与浏览
 
@@ -68,11 +68,11 @@ P06 按 `(site,subject_id)` 定位并锁定作品，同摘要复用并核对全�
 | R4.1 | P09 ratings · `POST /api/works/{work_id}/ratings` | 登录，{stars} | 201 {rating:Rating,stats:Stats}，ratings 按用户和作品新增 | T4/T5 重复 409 不改旧值，换人或换片合法 |
 | R4.2 | P09 ratings · 同 R4.1 POST 与 R4.4 PATCH | 登录，stars 为 1–5 整数 | 成功随对应入口，写 ratings.stars | T4/T5 拒绝 0、6、3.5、true、"4"、null、缺项，422 且不改行 |
 | R4.3 | P09 ratings · `PUT /api/works/{work_id}/status` | 登录，{status} 仅想看、在看、看过 | 200 Status，work_statuses 首次新增、切换更新时间，同值保持 | T4 只标记不评分，游客 401 |
-| R4.4 | P09 ratings · `PATCH /api/works/{work_id}/ratings/{publication_seq}` | 本人，{stars} | 200 {old_stars,rating:Rating,stats:Stats}，变值才归档 rating_history | T4/T6 非作者 403，旧发表失效 404 |
-| R4.5 | P09 ratings · `DELETE /api/works/{work_id}/ratings/{publication_seq}` | 本人 | 200 {work_id,publication_seq,stats:Stats}，清 ratings 及对应历史 | T4/T6 不删标记、短评、赞，重删 404，越权 403 |
+| R4.4 | P09 ratings · `PATCH /api/works/{work_id}/ratings/{publication_seq}` | 本人，{stars} | 200 {old_stars,rating:Rating,stats:Stats}，变值才刷新更新时间 | T4/T6 非作者 403，旧发表失效 404 |
+| R4.5 | P09 ratings · `DELETE /api/works/{work_id}/ratings/{publication_seq}` | 本人 | 200 {work_id,publication_seq,stats:Stats}，清 ratings  | T4/T6 不删标记、短评、赞，重删 404，越权 403 |
 | R4.6 | P09 ratings · `POST /api/works/{work_id}/reviews` | 登录，{body} | 201 Review，新增 reviews | T4 可只写短评，重复发表产生不同 review_id |
-| R4.7 | P09 ratings · `PATCH /api/reviews/{review_id}` | 本人，{body} | 200 Review，变值才归档 review_history，保留赞 | T4 越权 403，空正文 422 |
-| R4.8 | P09 ratings · `DELETE /api/reviews/{review_id}` | 本人 | 204，清 reviews、对应历史及 review_likes | T4 其他短评与评分不变，越权 403，重删 404 |
+| R4.7 | P09 ratings · `PATCH /api/reviews/{review_id}` | 本人，{body} | 200 Review，变值才刷新更新时间，保留赞 | T4 越权 403，空正文 422 |
+| R4.8 | P09 ratings · `DELETE /api/reviews/{review_id}` | 本人 | 204，清 reviews及 review_likes | T4 其他短评与评分不变，越权 403，重删 404 |
 | R5.1 | P09 ratings · `GET /api/rankings` | 公开，可分页 | 200 Page（{work:Card,stats:Stats,rank_no}），按 work_rating_stats 排名 | T6 零人不上榜，跨页并列仍同名次 |
 | R5.2 | P09 ratings · `GET /api/works/{work_id}/stats` | 公开 | 200 Stats，work_rating_stats 只聚合当前 ratings | T6 两人各 4 星，人数 2，均分 4.0，缺片 404 |
 | R5.3 | P09 ratings · 同 R5.2 GET | 公开 | Stats 的 star_1 至 star_5，按档读取同一视图 | T6 无票档补 0，两人同星计两票 |
@@ -83,8 +83,8 @@ P06 按 `(site,subject_id)` 定位并锁定作品，同摘要复用并核对全�
 | 子项 | 模块与入口 | 权限与输入 | 成功结果和依赖 | 失败或边界用例 |
 |---|---|---|---|---|
 | R6.1 | P10 community · `POST /api/playlists` | 登录，{name,description?} | 201 Playlist，playlists.owner_id 为本人 | T7a 空单可查，同一主人重名返回 409 PLAYLIST_NAME_TAKEN |
-| R6.1 | P16 · `PATCH /api/playlists/{playlist_id}` | 主人，仅 {description} | 200 Playlist，空串清空 | 未登录 401，越权 403，缺字段 422 |
-| R6.2 | P16 · `PATCH /api/playlists/{playlist_id}/items/{work_id}` | 主人，仅 {recommendation} | 200 Item，空串清空 | 越权 403，条目不存在 404 |
+| R6.1 | P17 · `PATCH /api/playlists/{playlist_id}` | 主人，仅 {description} | 200 Playlist，空串清空 | 未登录 401，越权 403，缺字段 422 |
+| R6.2 | P17 · `PATCH /api/playlists/{playlist_id}/items/{work_id}` | 主人，仅 {recommendation} | 200 Item，空串清空 | 越权 403，条目不存在 404 |
 | R6.2 | P10 community · `POST /api/playlists/{playlist_id}/items` | 主人，{work_id,recommendation?} | 201 Item，list_items 一次加一片，多片分次提交 | T7a/T5 重复 409 提示“已在片单中”，原推荐语不变，跨单不同推荐语，越权 403 |
 | R6.3 | P10 community · `DELETE /api/playlists/{playlist_id}/items/{work_id}` | 主人 | 204，按组合键删 list_items 一行 | T7a 重删 404，保留其他项及影片，越权 403 |
 | R6.4 | P10 community · `DELETE /api/playlists/{playlist_id}` | 主人 | 204，删 playlists 及本单 list_items | T7a 重删 404，越权 403，保留其他片单和全部作品 |
@@ -92,11 +92,11 @@ P06 按 `(site,subject_id)` 定位并锁定作品，同摘要复用并核对全�
 | R7.1 | P10 community · `POST /api/reviews/{review_id}/likes` | 登录，目标限他人站内短评 | 201 LikeState，reviews 核作者，review_likes 写本人和目标 | T7b/T5 自赞 403，重复 409，多人可赞，来源示例无此操作 |
 | R7.2 | P10 community · `DELETE /api/reviews/{review_id}/likes/me` | 登录 | 200 LikeState，只删本人 review_likes | T7b 目标在而无本人赞时仍 200，目标已删 404，保留他人赞 |
 | R7.3 | P10 community · `GET /api/reviews/{review_id}/likes` | 公开 | 200 {review_id,like_count}，按 review_likes.review_id 计数，与 P07 Review 一致 | T7b 初始、赞、重复赞、撤赞依次 0、1、1、0，缺评 404 |
-| R8.1 | P11 social · `POST /api/me/following/{user_id}` | 登录，路径为目标 | 201 {followed_id,following:true}，follow_periods 新开一段 | T5/T7c 同向重复 409，互关独立，目标不存在 404 |
-| R8.2 | P11 social · 同 R8.1 POST | 登录，目标不得为本人 | 不同人按 R8.1 处理，核 follower_id 与 followed_id | T5/T7c 自关注 422，不留时段 |
-| R8.3 | P11 social · `DELETE /api/me/following/{user_id}` | 登录，目标限他人 | 200 {followed_id,following:false}，仅关闭自己发出的开放段 | T7c 无开放段仍 200，无额外变更，反向保留，自指 422，缺人 404 |
-| R8.4 | P11 social · `GET /api/me/following`、`GET /api/me/followers` | 登录 | 200 {items:[Person]}，仅取 end_seq 为空的行，分别筛 follower_id、followed_id 后取对端，按对端 user_id 升序 | T7c 甲关注乙则甲关注中有乙、乙粉丝中有甲，反向不自动出现 |
-| R8.5 | P11 social · `GET /api/me/feed` | 登录，可选 limit 与成对的 before_at、before_seq | 200 {items:[Event],next_before}，开放关注关系关联全部现存评分和短评，见第 5 节 | T7c 从未关注返回空，取关全部隐藏，重关后含空档内容，删除即移除 |
+| R8.1 | P11 social · `POST /api/me/following/{user_id}` | 登录，路径为目标 | 201 {followed_id,following:true}，follows 新增一行 | T5/T7c 同向重复 409，互关独立，目标不存在 404 |
+| R8.2 | P11 social · 同 R8.1 POST | 登录，目标不得为本人 | 不同人按 R8.1 处理，核 follower_id 与 followed_id | T5/T7c 自关注 422，不新增关系 |
+| R8.3 | P11 social · `DELETE /api/me/following/{user_id}` | 登录，目标限他人 | 200 {followed_id,following:false}，仅删除自己发出的关注关系 | T7c 未关注仍 200，无额外变更，反向保留，自指 422，缺人 404 |
+| R8.4 | P11 social · `GET /api/me/following`、`GET /api/me/followers` | 登录 | 200 {items:[Person]}，分别筛 follower_id、followed_id 后取对端，按对端 user_id 升序 | T7c 甲关注乙则甲关注中有乙、乙粉丝中有甲，反向不自动出现 |
+| R8.5 | P11 social · `GET /api/me/feed` | 登录，可选 limit 与成对的 before_at、before_seq | 200 {items:[Event],next_before}，当前关注关系关联全部现存评分和短评，见第 5 节 | T7c 从未关注返回空，取关全部隐藏，重关后含空档内容，删除即移除 |
 
 ## 3. 返回字段与数据来源
 
@@ -107,20 +107,20 @@ P06 按 `(site,subject_id)` 定位并锁定作品，同摘要复用并核对全�
 | Account / Person | users 的 user_id、username、nickname、registered_at。公开 Person 只取 user_id、nickname。注册输入 password 生成 users.password_hash。登录 expires_at 读 auth_sessions.expires_at，按 auth_sessions.user_id 关联 users.user_id |
 | Card / Tag | Card 为 works.work_id 加当前 source_snapshots.title、year。Tag 为 tags.tag_id、name |
 | Detail | Card 全部字段及当前版 summary、version_no、releases、directors、tags，另有 site、subject_id、sources、stats、reviews。site、subject_id 来自 works。stats 为 Stats，reviews 为全部现存站内 Review，按 created_at 降序、review_id 升序 |
-| releases / directors / tags | 当前 snapshot_id 内分别依 position 升序，返回 work_releases 的 {release_date,label,kind}、work_directors 经 director_id 关联 directors 的 {director_id,name}、work_tags 经 tag_id 关联 tags 的 Tag，各自成数组 |
-| sources | 按本片 version_no 升序，每版取 source_snapshots 的 snapshot_id、version_no、url、retrieved_at、time_source、method，附同 snapshot_id 的 reference_rating 和 comments。reference_rating 取 source_ratings 的 {value,worst,best}。comments 按 source_comments.position 升序取 {source_id,body}，站点和网址由所属作品与版本提供。页面标“豆瓣参考分”“豆瓣示例短评”“作者未提供”，不生成站内 author 或 review_id |
+| releases / directors / tags | 当前 snapshot_id 内分别依 position 升序，返回 work_releases 的 {release_date,label,kind}、work_directors 的 {name}、work_tags 经 tag_id 关联 tags 的 Tag，各自成数组 |
+| sources | 按本片 version_no 升序，每版取 source_snapshots 的 snapshot_id、version_no、url、retrieved_at、time_source、method，附同 snapshot_id 的 reference_rating 和 comments。reference_rating 返回 {value,worst,best}，value 取 source_snapshots.source_rating，量表固定为 2–10。comments 按 source_comments.position 升序取 {source_id,body}，站点和网址由所属作品与版本提供。页面标“豆瓣参考分”“豆瓣示例短评”“作者未提供”，不生成站内 author 或 review_id |
 | Status | work_statuses 的 user_id、work_id、status、updated_at，个人页按 updated_at 降序、work_id 升序 |
-| Rating | ratings 的 user_id、work_id、stars、publication_seq、created_at、version_seq、updated_at。old_stars 为锁定时的改前值。个人页按 created_at、publication_seq 均降序 |
-| Review | reviews 的 review_id、user_id、work_id、body、publication_seq、created_at、version_seq、updated_at，另加 users.nickname、users.is_demo 及 like_count。个人页与 Rating 同排序 |
+| Rating | ratings 的 user_id、work_id、stars、publication_seq、created_at、updated_at。old_stars 为锁定时的改前值。个人页按 created_at、publication_seq 均降序 |
+| Review | reviews 的 review_id、user_id、work_id、body、publication_seq、created_at、updated_at，另加 users.nickname、users.is_demo 及 like_count。个人页与 Rating 同排序 |
 | Playlist / Item | playlists 的 playlist_id、owner_id、name、description、created_at，按 created_at 降序、playlist_id 升序。Item 含 list_items 的 playlist_id、work_id、recommendation 及 work（Card），按 work_id 升序 |
 | LikeState | review_id、like_count、liked。按 review_id 独立统计有效 review_likes，缺赞为 0。liked 由本人和目标的组合是否存在得到 |
-| 关注结果 | followed_id 取目标用户号，following 表示当前方向是否存在开放段。响应不含他人的关注段或任意历史入口 |
+| 关注结果 | followed_id 取目标用户号，following 表示当前方向的关注关系是否存在 |
 
 **检索与分区（D03、D06）**　按 work_id 先取最大已提交完整 version_no 的快照，再做检索、筛选和分页。版号表示本地收录顺序，文件时间只估计保存时间。空词或仅空白不限制。非空词去首尾空白、NFC，英文忽略大小写，按完全相同、前缀、其他位置包含分档，同档按原片名、work_id 升序，空词也按后两项排。百分号、下划线、转义符均按字面。tag_id 去重后为空则不限，非空时最新完整快照必须包含全部所选标签，任一编号未知则返回空集，再与片名条件取交集。先按作品去重再算 total。只按匹配标签筛片，详情保留其全部标签。按版读取全部来源分与示例，不跨版拼接或填补站内统计。
 
-**P05E 的事务约定**　动态查询使用已认证读者，运行服务可读两张历史表，禁止直接写历史。账号锁在同一事务内先于业务写入取得，持有至提交或回滚，详见[数据库设计末节](database-design.md)。仅 `DELETE /api/me/following/{user_id}` 可执行 `UPDATE follow_periods SET end_seq = DEFAULT WHERE follower_id = $1 AND followed_id = $2 AND end_seq IS NULL`。参数分别为当前用户和目标。开放段赋 NULL 也会闭段，禁止其他操作回写该列。零行时沿用原接口约定。
+**取关事务**　按当前登录用户与目标编号删除 follows 中的对应行。没有匹配行时返回未关注状态。
 
-**写入边界（D01、D02、D04、D07）**　评分和短评发表、改删先锁作者账号，关注和取关先锁目标账号，多账号按编号升序锁定。数据库在锁内分配共享 activity_seq 和时间。改删评分同时限定本人 user_id、work_id、publication_seq，末项只防误命中另一轮重评，仍按前两项联合判重。短评限定作者与 review_id。编辑仅改 stars 或 body，实际变值在同一事务归档旧版，原 created_at 与 publication_seq 不变。删内容同时清其历史。片单操作先锁片单并核 owner_id，修改时仍限定主人。点赞只查站内 reviews 并校验作者，源短评的复合标识不能充当站内短评键。当前会话、目标和权限在写事务内核验，禁止以先查后无条件写入代替。
+**写入边界（D01、D02、D04、D07）**　评分和短评发表、改删先锁作者账号，关注和取关先锁目标账号，多账号按编号升序锁定。数据库在锁内分配共享 activity_seq 和时间。改删评分同时限定本人 user_id、work_id、publication_seq，末项只防误命中另一轮重评，仍按前两项联合判重。短评限定作者与 review_id。编辑仅改 stars 或 body，实际变值时更新 updated_at，原 created_at 与 publication_seq 不变。片单操作先锁片单并核 owner_id，修改时仍限定主人。点赞只查站内 reviews 并校验作者，源短评的复合标识不能充当站内短评键。当前会话、目标和权限在写事务内核验，禁止以先查后无条件写入代替。
 
 ## 4. P07、P09 共用统计（D05）
 
@@ -139,11 +139,11 @@ Stats 直接映射普通视图 `work_rating_stats` 的 work_id、rating_count、
 | 乙删分 | 1 | 1 | 1.0 | 1,0,0,0,0 | X 落后 |
 | 甲删分 | 0 | 0 | null | 0,0,0,0,0 | X 不上榜，仍有详情 |
 
-## 5. P16 动态与分页（D07）
+## 5. P17 动态与分页（D07）
 
-1. P16 按当前关注关系展示全部未删评分和短评，包含关注前和取关间隔期发表的内容。取关即全部隐藏，重关后恢复最新版。排序键是原始发表时间和发表号，编辑不重排。
-2. 用户和作者间只连接 end_seq IS NULL 的开放段，不联查历史版本。来源示例、点赞和关注操作不进入动态。
-3. Event 包含 kind、publication_seq、user_id、work_id、created_at、version_seq、updated_at。评分另含 stars，短评另含 review_id、body。
+1. P17 按当前关注关系展示全部未删评分和短评，包含关注前和取关间隔期发表的内容。取关即全部隐藏，重关后恢复最新版。排序键是原始发表时间和发表号，编辑不重排。
+2. 通过 follows 关联作者与读者。来源示例、点赞和关注操作不进入动态。
+3. Event 包含 kind、publication_seq、user_id、work_id、created_at、updated_at。评分另含 stars，短评另含 review_id、body。
 4. 在同一快照按 (created_at, publication_seq) 降序取最近 limit 项，再按同一对键升序显示，无类型优先。多取一项判断是否还有更早页。有则 next_before 返回本批最早项的 {before_at,before_seq}，否则为 null。将这两个值原样编码为下次查询参数，使用严格小于该二元组的条件，较早页插到前面。同刻事件靠发表号分界。游标只传一半、格式不合法或传 offset 返回 422。每次翻页重检身份和可见性，跨页期间发生删除可使下一页缩短，刷新从无游标开始。
 
 ## 6. 连贯请求与响应示例
@@ -166,7 +166,7 @@ Content-Type: application/json
 {
   "work_id":101,"title":"演示影片 X","year":2020,"summary":"两位朋友在雨天重逢。","version_no":1,
   "releases":[{"release_date":"2020-04-01","label":"中国大陆","kind":"地区"}],
-  "directors":[{"director_id":6,"name":"示例导演"}],
+  "directors":[{"name":"示例导演"}],
   "tags":[{"tag_id":7,"name":"剧情"},{"tag_id":8,"name":"喜剧"}],
   "site":"douban_movie","subject_id":"900101",
   "sources":[{
@@ -178,7 +178,7 @@ Content-Type: application/json
   "stats":{"work_id":101,"rating_count":1,"star_sum":5,"avg_stars":"5.0","display_stars":"5.0","star_1":0,"star_2":0,"star_3":0,"star_4":0,"star_5":1},
   "reviews":[{
     "review_id":91,"user_id":2,"work_id":101,"nickname":"乙","body":"雨声尤其动人。",
-    "publication_seq":12,"created_at":"2026-12-12T10:00:00Z","version_seq":17,
+    "publication_seq":12,"created_at":"2026-12-12T10:00:00Z",
     "updated_at":"2026-12-12T10:05:00Z","like_count":0
   }]
 }
@@ -222,7 +222,7 @@ Content-Type: application/json
 {"error":{"code":"RATING_EXISTS","message":"已有评分，请修改原评分","field":"work_id"}}
 ```
 
-两次失败后均用乙的 `GET /api/me/records` 查 X，预期仍仅一条 (2,101,13,5)，版本号 13。另查 `GET /api/works/101/stats` 与 6.1 的 stats 一致。T4/T5 还应直接查当前及历史行，确认未新增版本。
+两次失败后均用乙的 `GET /api/me/records` 查 X，预期仍仅一条 (2,101,13,5)，发表号 13。另查 `GET /api/works/101/stats` 与 6.1 的 stats 一致。T4/T5 还应直接查当前行，确认值和时间不变。
 
 取关空档中，乙先在序号 22 修改短评文字，再提交以下改分。身份来自 B 的有效会话，13 指定本次发表，旧分从锁定行读取。
 
@@ -241,7 +241,7 @@ Content-Type: application/json
 
 {
   "old_stars":5,
-  "rating":{"user_id":2,"work_id":101,"stars":3,"publication_seq":13,"created_at":"2026-12-12T10:00:00Z","version_seq":23,"updated_at":"2026-12-12T10:15:00Z"},
+  "rating":{"user_id":2,"work_id":101,"stars":3,"publication_seq":13,"created_at":"2026-12-12T10:00:00Z","updated_at":"2026-12-12T10:15:00Z"},
   "stats":{"work_id":101,"rating_count":1,"star_sum":3,"avg_stars":"3.0","display_stars":"3.0","star_1":0,"star_2":0,"star_3":1,"star_4":0,"star_5":0}
 }
 ```
@@ -268,10 +268,10 @@ Content-Type: application/json
 
 ### 6.4 甲重新关注后看动态
 
-乙在空档发短评 24。甲在 30 重新关注，乙再发短评 31。甲请求 `GET /api/me/feed?limit=2`，首批按先后返回 24、31。下一批使用服务器返回的 next_before 参数，得到 12、13。短评 12 是版本 22，评分 13 已改为 3 星，原发表时间不变。甲取关后再次请求得到空数组。
+乙在空档发短评 24。甲重新关注，乙再发短评 31。甲请求 `GET /api/me/feed?limit=2`，首批按先后返回 24、31。下一批使用服务器返回的 next_before 参数，得到 12、13。短评 12 显示最新正文，评分 13 已改为 3 星，原发表时间不变。甲取关后再次请求得到空数组。
 
 **删后重发预期**　乙删分后，甲在关注状态下只看到 12、24、31。重评产生新发表号 32，再次修改或删除旧号 13 返回 404，不影响新票。
 
 ## 7. M1 对照项
 
-核对视图列、版本归档、共享序号、关闭开放段的实际写法和删除规则。P06 接入公共配置，M2 已核实 P08 会话与公开浏览，M3 已跨模块实测失效会话、越权、T6 各步和 T7 的跨段动态。各阶段以实际输出另行记录。
+验收覆盖发表序号、同值更新、删除重发和重新关注后的动态分页。

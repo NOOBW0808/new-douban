@@ -1,4 +1,4 @@
--- P16 · PostgreSQL 14+ / UTF8 · apply once to an empty database.
+-- P17 · PostgreSQL 14+ / UTF8 · apply once to an empty database.
 BEGIN;
 SET LOCAL search_path = public, pg_catalog;
 
@@ -45,6 +45,8 @@ CREATE TABLE source_snapshots (
     title text NOT NULL CHECK (has_text(title)),
     year smallint NOT NULL CHECK (year BETWEEN 1 AND 9999),
     summary text NOT NULL CHECK (has_text(summary)),
+    source_rating numeric NOT NULL CHECK (source_rating BETWEEN 2 AND 10),
+    source_rating_locator text NOT NULL CHECK (has_text(source_rating_locator)),
     UNIQUE (work_id, sha256),
     UNIQUE (work_id, version_no)
 );
@@ -58,18 +60,12 @@ CREATE TABLE work_releases (
     PRIMARY KEY (snapshot_id, position),
     UNIQUE (snapshot_id, release_date, label)
 );
-CREATE TABLE directors (
-    director_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (director_id > 0),
-    name text NOT NULL CHECK (has_text(name))
-);
 CREATE TABLE work_directors (
     snapshot_id bigint NOT NULL REFERENCES source_snapshots ON DELETE RESTRICT,
-    director_id bigint NOT NULL REFERENCES directors ON DELETE RESTRICT,
     position integer NOT NULL CHECK (position > 0),
-    PRIMARY KEY (snapshot_id, director_id),
-    UNIQUE (snapshot_id, position)
+    name text NOT NULL CHECK (has_text(name)),
+    PRIMARY KEY (snapshot_id, position)
 );
-CREATE INDEX director_works ON work_directors (director_id, snapshot_id);
 CREATE TABLE tags (
     tag_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (tag_id > 0),
     name text NOT NULL UNIQUE CHECK (has_text(name))
@@ -82,13 +78,6 @@ CREATE TABLE work_tags (
     UNIQUE (snapshot_id, position)
 );
 CREATE INDEX tag_works ON work_tags (tag_id, snapshot_id);
-CREATE TABLE source_ratings (
-    snapshot_id bigint PRIMARY KEY REFERENCES source_snapshots ON DELETE RESTRICT,
-    value numeric NOT NULL CHECK (value BETWEEN worst AND best),
-    worst numeric NOT NULL CHECK (worst = 2),
-    best numeric NOT NULL CHECK (best = 10),
-    locator text NOT NULL CHECK (has_text(locator))
-);
 CREATE TABLE source_comments (
     snapshot_id bigint NOT NULL REFERENCES source_snapshots ON DELETE RESTRICT,
     source_id text NOT NULL CHECK (source_id ~ '^[0-9]+$'),
@@ -107,7 +96,6 @@ CREATE TABLE work_statuses (
 );
 
 -- The application locks the author (or follow target) first, in user_id order.
--- History is retained for audit only. Deny direct history writes/TRUNCATE/TRIGGER and sequence UPDATE.
 CREATE SEQUENCE activity_seq AS bigint START WITH 1 CACHE 1 NO CYCLE;
 CREATE TABLE ratings (
     user_id bigint NOT NULL REFERENCES users ON DELETE RESTRICT,
@@ -115,7 +103,6 @@ CREATE TABLE ratings (
     stars numeric NOT NULL CHECK (stars BETWEEN 1 AND 5 AND stars = trunc(stars)),
     publication_seq bigint NOT NULL UNIQUE CHECK (publication_seq > 0),
     created_at timestamptz NOT NULL,
-    version_seq bigint NOT NULL CHECK (version_seq >= publication_seq),
     updated_at timestamptz NOT NULL CHECK (updated_at >= created_at),
     PRIMARY KEY (user_id, work_id)
 );
@@ -128,25 +115,10 @@ CREATE TABLE reviews (
     body text NOT NULL CHECK (has_text(body)),
     publication_seq bigint NOT NULL UNIQUE CHECK (publication_seq > 0),
     created_at timestamptz NOT NULL,
-    version_seq bigint NOT NULL CHECK (version_seq >= publication_seq),
     updated_at timestamptz NOT NULL CHECK (updated_at >= created_at)
 );
 CREATE INDEX reviews_work_time ON reviews (work_id, created_at DESC, review_id);
 CREATE INDEX reviews_author_time ON reviews (user_id, created_at DESC, publication_seq DESC);
-CREATE TABLE rating_history (
-    publication_seq bigint NOT NULL REFERENCES ratings(publication_seq) ON DELETE CASCADE,
-    version_seq bigint NOT NULL CHECK (version_seq >= publication_seq),
-    stars numeric NOT NULL CHECK (stars BETWEEN 1 AND 5 AND stars = trunc(stars)),
-    changed_at timestamptz NOT NULL,
-    PRIMARY KEY (publication_seq, version_seq)
-);
-CREATE TABLE review_history (
-    publication_seq bigint NOT NULL REFERENCES reviews(publication_seq) ON DELETE CASCADE,
-    version_seq bigint NOT NULL CHECK (version_seq >= publication_seq),
-    body text NOT NULL CHECK (has_text(body)),
-    changed_at timestamptz NOT NULL,
-    PRIMARY KEY (publication_seq, version_seq)
-);
 CREATE TABLE playlists (
     playlist_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (playlist_id > 0),
     owner_id bigint NOT NULL REFERENCES users ON DELETE RESTRICT,
@@ -173,21 +145,14 @@ CREATE TABLE review_likes (
     PRIMARY KEY (user_id, review_id)
 );
 CREATE INDEX likes_by_review ON review_likes (review_id, user_id);
-CREATE TABLE follow_periods (
-    start_seq bigint PRIMARY KEY CHECK (start_seq > 0),
+CREATE TABLE follows (
     follower_id bigint NOT NULL REFERENCES users ON DELETE RESTRICT,
     followed_id bigint NOT NULL REFERENCES users ON DELETE RESTRICT,
-    started_at timestamptz NOT NULL,
-    end_seq bigint,
-    ended_at timestamptz,
-    CONSTRAINT no_self_follow CHECK (follower_id <> followed_id),
-    CHECK ((end_seq IS NULL) = (ended_at IS NULL)),
-    CHECK (end_seq > start_seq),
-    CHECK (ended_at >= started_at)
+    created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    PRIMARY KEY (follower_id, followed_id),
+    CONSTRAINT no_self_follow CHECK (follower_id <> followed_id)
 );
-CREATE UNIQUE INDEX one_open_follow ON follow_periods (follower_id, followed_id) WHERE end_seq IS NULL;
-CREATE INDEX current_fans ON follow_periods (followed_id, follower_id) WHERE end_seq IS NULL;
-CREATE INDEX periods_by_reader ON follow_periods (follower_id, followed_id, start_seq);
+CREATE INDEX current_fans ON follows (followed_id, follower_id);
 
 CREATE VIEW work_rating_stats AS
 WITH votes AS (
@@ -237,16 +202,16 @@ END $$;
 CREATE TRIGGER review_likes_no_self AFTER INSERT ON review_likes
 FOR EACH ROW EXECUTE FUNCTION check_review_like();
 CREATE TRIGGER fixed_rating BEFORE UPDATE OF user_id, work_id, created_at, updated_at,
-    publication_seq, version_seq ON ratings FOR EACH ROW EXECUTE FUNCTION reject_change();
+    publication_seq ON ratings FOR EACH ROW EXECUTE FUNCTION reject_change();
 CREATE TRIGGER fixed_review BEFORE UPDATE OF review_id, user_id, work_id, created_at, updated_at,
-    publication_seq, version_seq ON reviews FOR EACH ROW EXECUTE FUNCTION reject_change();
-CREATE TRIGGER fixed_period BEFORE DELETE OR UPDATE OF start_seq, follower_id, followed_id,
-    started_at, ended_at ON follow_periods FOR EACH ROW EXECUTE FUNCTION reject_change();
+    publication_seq ON reviews FOR EACH ROW EXECUTE FUNCTION reject_change();
+CREATE TRIGGER fixed_follow BEFORE UPDATE ON follows
+FOR EACH ROW EXECUTE FUNCTION reject_change();
 DO $$
 DECLARE rel text;
 BEGIN
-    FOREACH rel IN ARRAY ARRAY['works','source_snapshots','work_releases','directors',
-        'work_directors','tags','work_tags','source_ratings','source_comments'] LOOP
+    FOREACH rel IN ARRAY ARRAY['works','source_snapshots','work_releases',
+        'work_directors','tags','work_tags','source_comments'] LOOP
         EXECUTE format('CREATE TRIGGER fixed_source BEFORE UPDATE OR DELETE ON %I
                        FOR EACH ROW EXECUTE FUNCTION reject_change()', rel);
     END LOOP;
@@ -260,72 +225,26 @@ END $$;
 CREATE TRIGGER refresh_status BEFORE INSERT OR UPDATE OF status ON work_statuses
 FOR EACH ROW EXECUTE FUNCTION refresh_status();
 
--- Archive only when a live value actually changes. A rejected edit rolls back
--- both this insert and the subsequent row update. Sequence gaps are harmless.
-CREATE FUNCTION version_content() RETURNS trigger LANGUAGE plpgsql
+-- A publication keeps its identity and ordering across edits.
+CREATE FUNCTION stamp_content() RETURNS trigger LANGUAGE plpgsql
 SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
-        IF NEW.publication_seq IS NOT NULL OR NEW.version_seq IS NOT NULL OR
-           NEW.created_at IS NOT NULL OR NEW.updated_at IS NOT NULL THEN
+        IF NEW.publication_seq IS NOT NULL OR NEW.created_at IS NOT NULL OR NEW.updated_at IS NOT NULL THEN
             RAISE EXCEPTION 'publication metadata generated by database'
                 USING ERRCODE = '23514', CONSTRAINT = 'generated_publication';
         END IF;
         NEW.publication_seq := nextval('public.activity_seq');
-        NEW.version_seq := NEW.publication_seq;
         NEW.created_at := clock_timestamp();
         NEW.updated_at := NEW.created_at;
-        RETURN NEW;
-    END IF;
-    IF TG_TABLE_NAME = 'ratings' THEN
-        IF NEW.stars IS NOT DISTINCT FROM OLD.stars THEN RETURN NEW; END IF;
-        INSERT INTO public.rating_history (publication_seq, version_seq, stars, changed_at)
-        VALUES (OLD.publication_seq, OLD.version_seq, OLD.stars, OLD.updated_at);
-    ELSE
-        IF NEW.body IS NOT DISTINCT FROM OLD.body THEN RETURN NEW; END IF;
-        INSERT INTO public.review_history (publication_seq, version_seq, body, changed_at)
-        VALUES (OLD.publication_seq, OLD.version_seq, OLD.body, OLD.updated_at);
-    END IF;
-    NEW.version_seq := nextval('public.activity_seq');
-    NEW.updated_at := clock_timestamp();
-    RETURN NEW;
-END $$;
-REVOKE ALL ON FUNCTION version_content() FROM PUBLIC;
-CREATE TRIGGER version_content BEFORE INSERT OR UPDATE ON ratings
-FOR EACH ROW EXECUTE FUNCTION version_content();
-CREATE TRIGGER version_content BEFORE INSERT OR UPDATE ON reviews
-FOR EACH ROW EXECUTE FUNCTION version_content();
-
--- Nested archive inserts and FK cascades are the only writers. The runtime
--- role must also lack direct history DML, TRUNCATE and trigger privileges.
-CREATE TRIGGER archive_only BEFORE INSERT OR UPDATE OR DELETE ON rating_history
-FOR EACH ROW WHEN (pg_trigger_depth() = 0) EXECUTE FUNCTION reject_change();
-CREATE TRIGGER archive_only BEFORE INSERT OR UPDATE OR DELETE ON review_history
-FOR EACH ROW WHEN (pg_trigger_depth() = 0) EXECUTE FUNCTION reject_change();
-
--- To close a period explicitly SET end_seq = DEFAULT on its open row.
--- SET end_seq=NULL also closes an open row. Never include it in general updates.
-CREATE FUNCTION mark_period() RETURNS trigger LANGUAGE plpgsql
-SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
-BEGIN
-    IF NEW.end_seq IS NOT NULL OR NEW.ended_at IS NOT NULL THEN
-        RAISE EXCEPTION 'invalid or already closed follow period'
-            USING ERRCODE = '23514', CONSTRAINT = 'generated_period';
-    END IF;
-    IF TG_OP = 'INSERT' THEN
-        IF NEW.start_seq IS NOT NULL OR NEW.started_at IS NOT NULL THEN
-            RAISE EXCEPTION 'start generated by database'
-                USING ERRCODE = '23514', CONSTRAINT = 'generated_period';
-        END IF;
-        NEW.start_seq := nextval('public.activity_seq');
-        NEW.started_at := clock_timestamp();
-    ELSE
-        NEW.end_seq := nextval('public.activity_seq');
-        NEW.ended_at := clock_timestamp();
+    ELSIF NEW IS DISTINCT FROM OLD THEN
+        NEW.updated_at := clock_timestamp();
     END IF;
     RETURN NEW;
 END $$;
-REVOKE ALL ON FUNCTION mark_period() FROM PUBLIC;
-CREATE TRIGGER mark_period BEFORE INSERT OR UPDATE OF end_seq ON follow_periods
-FOR EACH ROW EXECUTE FUNCTION mark_period();
+REVOKE ALL ON FUNCTION stamp_content() FROM PUBLIC;
+CREATE TRIGGER stamp_content BEFORE INSERT OR UPDATE ON ratings
+FOR EACH ROW EXECUTE FUNCTION stamp_content();
+CREATE TRIGGER stamp_content BEFORE INSERT OR UPDATE ON reviews
+FOR EACH ROW EXECUTE FUNCTION stamp_content();
 COMMIT;

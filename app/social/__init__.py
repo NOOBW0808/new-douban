@@ -53,10 +53,10 @@ def follow(request: Request, user_id: str):
     with transaction(request, write=True) as db:
         actor, target = _participants(request, db, user_id)
         try:
-            db.execute("INSERT INTO follow_periods(follower_id, followed_id) VALUES (%s, %s)",
+            db.execute("INSERT INTO follows(follower_id, followed_id) VALUES (%s, %s)",
                        (actor, target))
         except UniqueViolation as exc:
-            if exc.diag.constraint_name != "one_open_follow":
+            if exc.diag.constraint_name != "follows_pkey":
                 raise
             raise ApiError(409, "FOLLOW_EXISTS", "已关注该用户", "user_id") from None
         return {"followed_id": target, "following": True}
@@ -66,8 +66,8 @@ def follow(request: Request, user_id: str):
 def unfollow(request: Request, user_id: str):
     with transaction(request, write=True) as db:
         actor, target = _participants(request, db, user_id)
-        db.execute("""UPDATE follow_periods SET end_seq = DEFAULT
-                      WHERE follower_id = %s AND followed_id = %s AND end_seq IS NULL""",
+        db.execute("""DELETE FROM follows
+                      WHERE follower_id = %s AND followed_id = %s""",
                    (actor, target))
         return {"followed_id": target, "following": False}
 

@@ -22,7 +22,7 @@ def reset(profile):
         if db.execute("SELECT current_database()").fetchone() != ("douban_" + profile,):
             raise RuntimeError("Refusing to reset another database")
         db.execute("SET LOCAL lock_timeout = '5s'")
-        db.execute("TRUNCATE users,works,directors,tags RESTART IDENTITY CASCADE")
+        db.execute("TRUNCATE users,works,tags RESTART IDENTITY CASCADE")
         db.execute("ALTER SEQUENCE activity_seq RESTART WITH 1")
         x, y = movie(9001,"测试 X"), movie(9002,"测试 Y")
         y["genres"] = ["乙类"]
@@ -55,7 +55,7 @@ def check(profile):
         assert db.execute("SELECT user_id,work_id,status FROM work_statuses").fetchall()==[(1,2,"看过")]
         assert db.execute("SELECT playlist_id,owner_id,work_id,recommendation FROM playlists JOIN list_items "
                           "USING(playlist_id)").fetchall()==[(1,1,2,"甲推荐 Y")]
-        for table in ("review_likes","auth_sessions","follow_periods","rating_history","review_history"):
+        for table in ("review_likes","auth_sessions","follows"):
             assert db.execute("SELECT count(*) FROM "+table).fetchone()==(0,)
         print("PASS",db.info.dbname,"3 credentials verified (correct/wrong), stats",stats,
               "X:2 tags,3 reviews; status,playlist,empty interactions OK")

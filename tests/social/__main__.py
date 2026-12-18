@@ -50,8 +50,8 @@ def people(client, following, followers):
         assert call(client, path) == {"items": [dict(user_id=i, nickname=NAMES[i]) for i in ids]}
 
 
-def periods(db):
-    return db.execute("SELECT * FROM follow_periods ORDER BY start_seq").fetchall()
+def relationships(db):
+    return db.execute("SELECT * FROM follows ORDER BY follower_id, followed_id").fetchall()
 
 
 def feed(client, *values, **params):
@@ -60,13 +60,12 @@ def feed(client, *values, **params):
     rows = page["items"]
     assert [r.get("stars", r.get("body")) for r in rows] == list(values), rows
     for r in rows:
-        common = {"kind", "publication_seq", "user_id", "work_id", "created_at", "version_seq", "updated_at"}
+        common = {"kind", "publication_seq", "user_id", "work_id", "created_at", "updated_at"}
         assert set(r) == common | {"rating": {"stars"}, "review": {"body", "review_id"}}[r["kind"]]
-        assert r["publication_seq"] <= r["version_seq"]
         assert datetime.fromisoformat(r["created_at"]) <= datetime.fromisoformat(r["updated_at"])
         assert datetime.fromisoformat(r["created_at"]).utcoffset() == timedelta(0)
     assert rows == sorted(rows, key=lambda r: (datetime.fromisoformat(r["created_at"]), r["publication_seq"]))
-    print("feed", params, [(r["publication_seq"], r["version_seq"], r.get("stars", r.get("body")))
+    print("feed", params, [(r["publication_seq"], r.get("stars", r.get("body")))
                            for r in rows], "next", page["next_before"])
     return page
 
@@ -90,7 +89,7 @@ def test_access(a, guest, db):
                f"before_at={utc}&before_seq=0", f"before_at={utc}&before_seq=9223372036854775808",
                f"before_at={utc}&before_seq=12&before_seq=12"]:
         call(a, "feed?" + qs, "GET", 422, "INVALID_INPUT")
-    assert periods(db) == []
+    assert relationships(db) == []
     people(a, [], [])
     assert feed(a) == {"items": [], "next_before": None}
     print("T2-08 / T5: six private routes, invalid inputs, cross-origin, self, missing, empty OK")
@@ -121,8 +120,8 @@ def test_records(a, b, db):
             for row in rows:
                 assert row["owner_id" if group == "playlists" else "user_id"] == uid
                 fields = {
-                    "ratings": "user_id work_id stars publication_seq created_at version_seq updated_at",
-                    "reviews": "user_id work_id body publication_seq created_at version_seq updated_at review_id nickname is_demo like_count",
+                    "ratings": "user_id work_id stars publication_seq created_at updated_at",
+                    "reviews": "user_id work_id body publication_seq created_at updated_at review_id nickname is_demo like_count",
                     "statuses": "user_id work_id status updated_at",
                     "playlists": "owner_id playlist_id name description created_at",
                 }
@@ -131,7 +130,7 @@ def test_records(a, b, db):
 
 
 def wait_on_target(client, db, following):
-    # A real request must wait at the target lock, before changing a period.
+    # A real request must wait at the target lock, before changing a follow.
     with ThreadPoolExecutor(max_workers=1) as pool, connect(PROFILE) as observer:
         with db.transaction():
             lock_accounts(db, 2)
@@ -154,19 +153,19 @@ def test_direction(a, b, c, db):
     people(a, [2], [])
     people(b, [], [1])
     feed(a, 3, "乙评 X 一", "乙评 X 二")
-    original = periods(db)
+    original = relationships(db)
     call(a, "following/2", "POST", 409, "FOLLOW_EXISTS")
-    for target, state, constraint in [(1, "23514", "no_self_follow"), (2, "23505", "one_open_follow")]:
+    for target, state, constraint in [(1, "23514", "no_self_follow"), (2, "23505", "follows_pkey")]:
         try:
             with db.transaction():
                 lock_accounts(db, target)
-                db.execute("INSERT INTO follow_periods(follower_id,followed_id) VALUES (1,%s)", (target,))
+                db.execute("INSERT INTO follows(follower_id,followed_id) VALUES (1,%s)", (target,))
         except psycopg.IntegrityError as exc:
             assert (exc.sqlstate, exc.diag.constraint_name) == (state, constraint)
             print("T5 SQL 1 ->", target, exc.sqlstate, exc.diag.constraint_name)
         else:
             raise AssertionError("expected database rejection")
-        assert periods(db) == original
+        assert relationships(db) == original
     change(b, 1, True)
     change(c, 2, True)
     people(b, [1], [1, 3])
@@ -205,12 +204,12 @@ def test_history(a, b, c, db):
     first = feed(a, *base, "甲版", 5)["items"][-2:]
     for old, new in zip(initial, first):
         assert old["created_at"] == new["created_at"]
-        assert old["publication_seq"] == new["publication_seq"] < new["version_seq"]
+        assert old["publication_seq"] == new["publication_seq"]
     wait_on_target(a, db, False)
-    closed = periods(db)
-    assert closed[0][4] is not None and closed[0][5] is not None
+    closed = relationships(db)
+    assert (1, 2) not in [row[:2] for row in closed]
     change(a, 2, False)
-    assert periods(db) == closed
+    assert relationships(db) == closed
     people(a, [], [2])
     people(b, [1], [3])
     edit_pair(db, review, 4, "丙版")
@@ -223,7 +222,7 @@ def test_history(a, b, c, db):
     feed(c)
     change(a, 2, True)
     change(c, 2, True)
-    assert periods(db)[0] == closed[0]
+    assert [r[:2] for r in relationships(db)] == [(1, 2)] + [r[:2] for r in closed]
     people(b, [1], [1, 3])
     post(db, 2, "新评")
     for reader in (a,c):
@@ -246,12 +245,12 @@ def test_history(a, b, c, db):
     older = feed(a, *both, "当前版", 3, "空档", limit=7, **cursor)
     assert older["next_before"] is None and older["items"] + latest["items"] == all_items
     # Only the projected clock is made equal here. Exercise the module SQL
-    # with actual IDs/periods/history, without modifying triggers or timestamps.
+    # with actual IDs and follows, without modifying triggers or timestamps.
     tied = """WITH ratings AS (
-        SELECT user_id, work_id, publication_seq, version_seq, updated_at, stars,
+        SELECT user_id, work_id, publication_seq, updated_at, stars,
                '2026-12-12 10:00:00.123456Z'::timestamptz AS created_at FROM public.ratings
     ), reviews AS (
-        SELECT user_id, work_id, publication_seq, version_seq, updated_at, review_id, body,
+        SELECT user_id, work_id, publication_seq, updated_at, review_id, body,
                '2026-12-12 10:00:00.123456Z'::timestamptz AS created_at FROM public.reviews
     ) SELECT * FROM (""" + queries.FEED + """) t ORDER BY created_at, publication_seq"""
     args = dict(reader=1, at=None, seq=None, size=6)
@@ -269,8 +268,6 @@ def test_history(a, b, c, db):
     assert feed(a, *both, "空档", "新评", "丙新评")["items"][-2:] == latest["items"]
     feed(a, *both, "空档", **cursor)
     feed(c, *base, "空档", "新评")
-    assert db.execute("SELECT (SELECT count(*) FROM rating_history), "
-                      "(SELECT count(*) FROM review_history)").fetchone() == (0, 0)
     change(c, 2, False)
     new_id = publish_pair(db, 1, "重发")
     change(c, 2, True)
@@ -278,11 +275,11 @@ def test_history(a, b, c, db):
     new = feed(a, *both, "空档", "新评", "丙新评", "重发", 1)["items"][-2:]
     assert new[0]["review_id"] == new_id != review
     assert new[1]["publication_seq"] > new[0]["publication_seq"] > initial[1]["publication_seq"]
-    print("T7c-4 deleted history counts 0/0, old cursor rechecked, repost restored on refollow")
+    print("T7c-4 deleted publications absent, old cursor rechecked, repost restored on refollow")
 
 
 def test_logout(a, b, db):
-    original = periods(db)
+    original = relationships(db)
     # Retain the original session in memory to prove server-side revocation.
     cookie = a.cookies.get("sid")
     assert a.delete("/api/sessions/current").status_code == 204
@@ -291,9 +288,9 @@ def test_logout(a, b, db):
     call(a, "records", "GET", 401, "AUTH_REQUIRED")
     call(a, "following/2", "DELETE", 401, "AUTH_REQUIRED")
     call(a, "following/2", "POST", 401, "AUTH_REQUIRED")
-    assert periods(db) == original
+    assert relationships(db) == original
     people(b, [1], [1, 3])
-    print("T2-10 revoked session: feed, records, unfollow, follow all 401; periods and 乙 session unchanged")
+    print("T2-10 revoked session: feed, records, unfollow, follow all 401; follows and 乙 session unchanged")
 
 
 def run():
