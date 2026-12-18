@@ -67,4 +67,4 @@ tests/     SQL 校验、接口、并发、升级和查询计划实验
 
 ## 测试
 
-运行 `.\scripts\local.ps1 test` 可执行隔离回归。测试代码包含导入、账号、检索、评分、约束、统计、社区互动、并发与升级检查。新生成的结果写入仓库同级的 `NewDouban-materials/test-runs/`，终端显示完整位置。
+运行 `.\scripts\local.ps1 test` 可执行隔离回归。测试代码包含离线来源解析与清洗、导入、账号、检索、评分、约束、统计、社区互动、并发与升级检查。来源解析也可单独执行 `python -B -X utf8 -m tests.source_check`，使用临时合成网页，不访问网络。新生成的结果写入仓库同级的 `NewDouban-materials/test-runs/`，终端显示完整位置。

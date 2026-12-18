@@ -11,4 +11,6 @@
 
 启动只读清洗结果。仓库附带每个条目的来源元数据，便于核对网址、时间和摘要。原始网页与浏览器资源留在本地。测试 T1-01M 逐片核对元数据，无法单独验证原始网页字节。
 
-仅复查原件时，使用独立副本，安装 beautifulsoup4 4.15.0，并把每份相同的原档放回 `data/raw/条目号/page.html`，保留配套的 `source.json`。运行 `python -X utf8 scripts/clean.py` 会重新生成清洗文件。导入程序固定校验本批文件摘要，其他样本不能直接替换。
+仅复查原件时，使用独立副本，先按 `requirements.txt` 安装依赖（已包含 beautifulsoup4 4.15.0），并把每份相同的原档放回 `data/raw/条目号/page.html`，保留配套的 `source.json`。运行 `python -X utf8 scripts/clean.py` 或 `python -X utf8 -m scripts.clean` 会重新生成清洗文件。导入程序固定校验本批文件摘要，其他样本不能直接替换。
+
+`python -B -X utf8 -m tests.source_check` 使用临时合成网页检查离线归档、解析、清洗、去重和摘要校验，不访问网络，也不改动现有数据。完整隔离回归已包含该检查。

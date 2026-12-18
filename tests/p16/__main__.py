@@ -30,7 +30,7 @@ def run(out, scratch):
             load_movies()
             load_movies()
         for profile, module in [
-            (None,"import_check"), (None,"common_check"), ("p08","auth"), ("p07","catalog"), ("p10","community"), ("p11","social"),
+            (None,"source_check"), (None,"import_check"), (None,"common_check"), ("p08","auth"), ("p07","catalog"), ("p10","community"), ("p11","social"),
             ("p09","ratings.write"), ("p09","ratings.ranking"), ("p09","ratings.reconcile"),
             (None,"m2_check"), (None,"m3_check"), ("p13a","acceptance"), (None,"sql.run")
         ]:

@@ -6,7 +6,10 @@ import re
 import sys
 import unicodedata
 
-import collect
+if __package__:
+    from . import collect
+else:
+    import collect
 
 OUT = collect.RAW.parent / 'clean'
 BASELINE = {'movies': 40, 'releases': 75, 'directors': 50, 'genres': 104, 'comments': 200}
