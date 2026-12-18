@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+# SHA-256 verified inputs must survive checkout byte for byte.
+data/clean/*.json -text
+tests/p16/p15.sql -text

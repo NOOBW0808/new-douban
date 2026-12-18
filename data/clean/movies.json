@@ -1,0 +1,2891 @@
+[
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291546",
+      "url": "https://movie.douban.com/subject/1291546/",
+      "retrieved_at": "2026-12-17T05:58:27.431529+00:00",
+      "method": "offline",
+      "sha256": "26a14af4d43d82a396a77ea83408a40917ce31ffdda01eda77de2cc64de7cfbc",
+      "bytes": 129844,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "霸王别姬",
+    "year": 1993,
+    "releases": [
+      {
+        "date": "1993-07-26",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "1993-01-01",
+        "label": "中国香港",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "陈凯歌"
+    ],
+    "genres": [
+      "剧情",
+      "爱情",
+      "同性"
+    ],
+    "summary": "段小楼（张丰毅）与程蝶衣（张国荣）是一对打小一起长大的师兄弟，两人一个演生，一个饰旦，一向配合天衣无缝，尤其一出《霸王别姬》，更是誉满京城，为此，两人约定合演一辈子《霸王别姬》。但两人对戏剧与人生关系的理解有本质不同，段小楼深知戏非人生，程蝶衣则是人戏不分。\n段小楼在认为该成家立业之时迎娶了名妓菊仙（巩俐），致使程蝶衣认定菊仙是可耻的第三者，使段小楼做了叛徒，自此，三人围绕一出《霸王别姬》生出的爱恨情仇战开始随着时代风云的变迁不断升级，终酿成悲剧。",
+    "rating": {
+      "value": 9.6,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "24303417",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291546/",
+        "text": "陈凯歌可以靠它吃两辈子饭了，现在看来江郎才尽也情有可原"
+      },
+      {
+        "source_id": "21969686",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291546/",
+        "text": "他竟当面一语点破：虞姬是真虞姬，霸王是假霸王。"
+      },
+      {
+        "source_id": "2049928",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291546/",
+        "text": "不解,拍出过霸王别姬的人怎能拍出无极来"
+      },
+      {
+        "source_id": "138721223",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291546/",
+        "text": "就凭这个，我愿意原谅陈凯歌一切的烂片 你只要伟大过一次就可以了 就凭这个 哥哥你是我心中永远不朽的传奇 你是全世界最大的角儿"
+      },
+      {
+        "source_id": "3664393",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291546/",
+        "text": "最优秀的中国电影"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291552",
+      "url": "https://movie.douban.com/subject/1291552/",
+      "retrieved_at": "2026-12-17T06:05:01.468526+00:00",
+      "method": "offline",
+      "sha256": "941e8b9e1af2112ca4a752c8912fc07d9dc95f0f838c4bee3d988626d1b26e66",
+      "bytes": 183868,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "指环王3：王者无敌 The Lord of the Rings: The Return of the King",
+    "year": 2003,
+    "releases": [
+      {
+        "date": "2004-03-12",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2021-05-14",
+        "label": "中国大陆重映",
+        "kind": "重映"
+      },
+      {
+        "date": "2003-12-17",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "彼得·杰克逊"
+    ],
+    "genres": [
+      "剧情",
+      "动作",
+      "奇幻",
+      "冒险"
+    ],
+    "summary": "魔幻战争逐渐进入高潮阶段。霍比特人佛罗多（伊利亚·伍德 Elijah Wood 饰）携带着魔戒，与伙伴山姆（西恩·奥斯汀 Sean Astin 饰）以及狡猾阴暗的咕噜等前往末日山，一路上艰难险阻不断，魔君索伦为阻止魔戒被销毁用尽全力阻挠。另一方面，白袍巫师甘道夫（伊恩·麦克莱恩 Ian McKellen 饰）率中土勇士们镇守刚铎首都——白城米那斯提里斯。魔兽大军压境，黑暗与光明的决战即将来临……\n本片是“指环王三部曲”的终结篇，根据英国作家J.R.R.托尔金（J.R.R. Tolkien）同名魔幻巨著《指环王》（The Lord of the Rings）改编，并荣获2004年第76届奥斯卡最佳影片、最佳导演、最佳改编剧本、最佳剪辑、最佳艺术指导、最佳服装设计、最佳化妆、最佳视觉效果、最佳音效、最佳配乐和最佳歌曲等11项大奖。",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "433973921",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291552/",
+        "text": "即使在一起喝过多少次酒，逛过多少次街，掏过多少次心窝，共度过多少时光，许多人还是没能拥有一个能背起你从地狱走向天堂的朋友——山姆。"
+      },
+      {
+        "source_id": "1134812412",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291552/",
+        "text": "最服的就是山姆了，走了那么长的路，路上吃得那么少，一点儿没瘦。"
+      },
+      {
+        "source_id": "263165662",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291552/",
+        "text": "我就不明白甘道夫升级为白袍巫师了怎么不爱使魔法，改成肉搏战士了。一直期待他使一招毁天灭地……"
+      },
+      {
+        "source_id": "447117803",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291552/",
+        "text": "骑白马的不一定是王子，是甘道夫；精灵战斗的时候，导演不会毁了他的美貌，别提莱戈拉斯了；裹着蜘蛛丝的弗罗多就像埃及艳后克娄巴特拉；胖子是重要的，他们可以背你；俩人被困在末日火山上，我说要有鹰，于是有鹰了；我差点以为阿拉贡要迎娶莱戈拉斯；弗罗多和山姆是真爱，绝逼的真爱。我要再看原著。"
+      },
+      {
+        "source_id": "1138414433",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291552/",
+        "text": "不知为何很不喜欢霍比特人那条线……拖沓啰嗦 但又不能不要 人皇那条线最喜欢了 真正的气势磅礴（P.S.从冰火追过来发现魔戒当真是真善美极了（P.P.S.甘道夫升级之后为什么还是用法杖打人 一直在等着他念咒语发大招荡平敌军来着"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291557",
+      "url": "https://movie.douban.com/subject/1291557/",
+      "retrieved_at": "2026-12-17T06:04:21.195974+00:00",
+      "method": "offline",
+      "sha256": "5acbb1d6d9e38250a96f60fd4f06ecd350a8b82e2174d9ce6dbb85dbf696c51f",
+      "bytes": 143321,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "花样年华 花樣年華",
+    "year": 2000,
+    "releases": [
+      {
+        "date": "2000-11-24",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2025-02-14",
+        "label": "中国大陆·导演特别版",
+        "kind": "特别版"
+      },
+      {
+        "date": "2000-09-29",
+        "label": "中国香港",
+        "kind": "地区"
+      },
+      {
+        "date": "2000-05-20",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      }
+    ],
+    "directors": [
+      "王家卫"
+    ],
+    "genres": [
+      "剧情",
+      "爱情"
+    ],
+    "summary": "1960年代的香港，报馆编辑周慕云（梁朝伟 饰）与太太搬进一间住户多是上海人的公寓，和某家日资公司的贸易代表陈先生与太太苏丽珍（张曼玉 饰）成了邻居。因为发现各自在外工作的配偶背着他们有了婚外情，周慕云和苏丽珍开始见面商讨未来可能发生的事情以及相应对策。\n起初两人是君子之交淡如水就事谈事，可是日子一日接一日过去后，在周围一帮上海邻居的闲言碎语中，他们发现配偶的事早空出了他们的脑袋，彼此眼里只剩下了对方，而刻意回避已生出的感情的结果，是更加刻骨的相思。",
+    "rating": {
+      "value": 8.8,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "242393534",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291557/",
+        "text": "张曼玉比梁朝伟高，但他们站在一起那么协调。想来，是穿了高跟鞋的她，懂得委婉地低头的缘故。"
+      },
+      {
+        "source_id": "973766",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291557/",
+        "text": "王家卫最强的,就是让人掉到一种情绪中去"
+      },
+      {
+        "source_id": "971592164",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291557/",
+        "text": "孙太太的暗示，何先生的摇头，同样的事情，总是对女性苛责过多。"
+      },
+      {
+        "source_id": "51547273",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291557/",
+        "text": "谁先感到了寂寞，谁就输了。"
+      },
+      {
+        "source_id": "461473566",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291557/",
+        "text": "张曼玉最致命的武器便是她的各种旗袍。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291561",
+      "url": "https://movie.douban.com/subject/1291561/",
+      "retrieved_at": "2026-12-17T06:04:36.730900+00:00",
+      "method": "offline",
+      "sha256": "2f17694616cadb44ce1450471d6f6201c32fde18f80cd499eb1a99cd3967cd8b",
+      "bytes": 139801,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "千与千寻 千と千尋の神隠し",
+    "year": 2001,
+    "releases": [
+      {
+        "date": "2019-06-21",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2001-07-20",
+        "label": "日本",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "宫崎骏"
+    ],
+    "genres": [
+      "剧情",
+      "动画",
+      "奇幻"
+    ],
+    "summary": "千寻和爸爸妈妈一同驱车前往新家，在郊外的小路上不慎进入了神秘的隧道——他们去到了另外一个诡异世界—一个中世纪的小镇。远处飘来食物的香味，爸爸妈妈大快朵颐，孰料之后变成了猪！这时小镇上渐渐来了许多样子古怪、半透明的人。\n千寻仓皇逃出，一个叫小白的人救了他，喂了她阻止身体消 失的药，并且告诉她怎样去找锅炉爷爷以及汤婆婆，而且必须获得一份工作才能不被魔法变成别的东西。\n千寻在小白的帮助下幸运地获得了一份在浴池打杂的工作。渐渐她不再被那些怪模怪样的人吓倒，并从小玲那儿知道了小白是凶恶的汤婆婆的弟子。\n一次，千寻发现小白被一群白色飞舞的纸人打伤，为了救受伤的小白，她用河神送给她的药丸驱出了小白身体内的封印以及守封印的小妖精，但小白还是没有醒过来。\n为了救小白，千寻又踏上了她的冒险之旅。",
+    "rating": {
+      "value": 9.4,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "6219240",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291561/",
+        "text": "不努力工作会变成猪"
+      },
+      {
+        "source_id": "33217331",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291561/",
+        "text": "每次看这些神作的时候想到这是动画片这是一群牛人一笔一笔画出来的,就觉得漏看掉一帧都实在是对不起他们啊"
+      },
+      {
+        "source_id": "24864325",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291561/",
+        "text": "曾发生过的事请不可能忘记 只不过是你想不起罢了"
+      },
+      {
+        "source_id": "9512114",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291561/",
+        "text": "十年后重看只想大哭，其实我们都明白这个结局。"
+      },
+      {
+        "source_id": "192187165",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291561/",
+        "text": "最好的宫崎骏，最好的久石让。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291573",
+      "url": "https://movie.douban.com/subject/1291573/",
+      "retrieved_at": "2026-12-17T06:11:49.522937+00:00",
+      "method": "offline",
+      "sha256": "9a6fd56ca599b84951d667de0cbabd094aa8c3e67f034c2e6f8b43a4bd8f58f4",
+      "bytes": 130003,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "虫虫危机 A Bug's Life",
+    "year": 1998,
+    "releases": [
+      {
+        "date": "1998-11-25",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "约翰·拉塞特",
+      "安德鲁·斯坦顿"
+    ],
+    "genres": [
+      "喜剧",
+      "动画",
+      "冒险"
+    ],
+    "summary": "菲力在蚂蚁王国里并不怎么受欢迎，尽管他发明了先进的收割机，然而阴差阳错，他竟然惹了大祸，公主妹妹小不点因此被蝗虫敌人捉去，而且蚂蚁的粮食也受到了蝗虫的威胁。即使菲力救出了小不点，但还是被赶出蚂蚁王国。只有他在外面的世界找到了对付蝗虫的办法，才有可能回到家园。\n菲力在城市中遇到了马戏团的一队昆虫。爬虫、蝴蝶、瓢虫、臭虫，他们都似乎身怀绝技，令菲力十分兴奋，于是菲力把他们请回蚂蚁王国对付蝗虫。一场恶战即将开始，昆虫们愈战愈勇，和菲力一同投入到斗争中。智勇双全的菲力也终于回到了蚂蚁王国中，受到大伙儿的赞赏。",
+    "rating": {
+      "value": 8.0,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1257011015",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291573/",
+        "text": "一部掩盖在动画外表下的非常美国的励志电影:以弱胜强,平民与公主的爱情及其期间的误会与复合,弱势群体的觉醒,终极大逆转等等.但某些小细节依然难掩皮克斯的创意光辉【尤其是片尾的伪NG镜头】。"
+      },
+      {
+        "source_id": "361346376",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291573/",
+        "text": "一定得看台湾配音的，可爱的要命。动物马戏团的每一个都很好玩，想起来就想再看一遍。还有片尾字幕后的拍摄花絮。想想看，一部动画片居然还有拍摄花絮。"
+      },
+      {
+        "source_id": "141453",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291573/",
+        "text": "那时候看根本不知道是皮克斯的，虽然不是他们最好的作品，但早期作品已能看出一些威力。ps：当时老把这个跟梦工厂的《蚁哥正传》分不清"
+      },
+      {
+        "source_id": "526765830",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291573/",
+        "text": "这就是七武士嘛。虽然讲技术并不差，不过不太对我胃口，一是本身讨厌虫子，二是故事太容易推测，片子比较合适小孩子，坏人总会受到报应，所有不受重视的小人物都是勇者，身边总有个负责搞笑担当的丑角，之类之类的"
+      },
+      {
+        "source_id": "1735966958",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291573/",
+        "text": "主角性格缺点明显，因此犯下错误，想办法修补团队关系，隐藏缺点掩饰尴尬，一派祥和欣欣向荣，本质问题暴露导致自我放逐，然后自我重塑自我救赎，勇敢面对自身缺点，被接纳变强大，大团圆合家欢。这部动画奠定了皮克斯未来一系列作品的故事框架，亦是迪士尼元素的集大成者。但你完全知道故事走向，却也无法想象怎样接二连三的冲突如何推动故事发展，这才是皮克斯强大的地方。\n只靠炫技的作品是很难经住时间的洗礼的，然而皮克斯的..."
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291580",
+      "url": "https://movie.douban.com/subject/1291580/",
+      "retrieved_at": "2026-12-17T06:17:19.179462+00:00",
+      "method": "offline",
+      "sha256": "b16bc8cb9e4219be9d02dee58922a0e6ae98bb4f5d3401309c00a10d9af1e954",
+      "bytes": 134733,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "杀死比尔 Kill Bill: Vol. 1",
+    "year": 2003,
+    "releases": [
+      {
+        "date": "2003-09-29",
+        "label": "好莱坞首映",
+        "kind": "首映"
+      },
+      {
+        "date": "2003-10-10",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "昆汀·塔伦蒂诺"
+    ],
+    "genres": [
+      "动作",
+      "惊悚",
+      "犯罪"
+    ],
+    "summary": "这是一部令人眼花缭乱，绝对能带给您感官刺激的动作电影。新娘（乌玛·瑟曼 饰）在自己的婚礼上遭到了暗杀，婚礼瞬间变成了一片狼籍的红色。幸运的是，新娘并没有就此消失，而是在四年后苏醒过来，并且接受了高强度的各种各样的武术训练，开始踏上了自己的复仇之路，在世界各地寻找给自己带来灾难的人。当然，她也遇到了许多阻碍。日本顶级杀手石井御莲（刘玉玲 饰）就是其中之一。\n这场红色的复仇之路究竟伸向何处，又有多曲折呢？",
+    "rating": {
+      "value": 8.4,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "941408858",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291580/",
+        "text": "超短裙学生装加迷你流星锤，李小龙同款装加金发武士剑，曝光过度的默片向黑白，抽水声中白衣白雪配血迹的片刻意境，蓝幕剪影，头皮怨念，还有对日漫、港片与脚の爱恋。每一次往任意部位砍掠刺划，都能邂逅动脉。无谓复仇的意义，只有绝美恶之花。宁死不愿错过一帧。"
+      },
+      {
+        "source_id": "2166439",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291580/",
+        "text": "做作的昆汀 这片子玩得最开心的只有他自己"
+      },
+      {
+        "source_id": "19457617",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291580/",
+        "text": "。杀个人比我切菜快N倍"
+      },
+      {
+        "source_id": "634290541",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291580/",
+        "text": "啊哈哈，没有剧情可言的血浆暴力好爽啊。音乐天马行空，看到了各种致敬。沉浸在自己世界里的昆汀真是个恶趣味顽童啊！"
+      },
+      {
+        "source_id": "888305357",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291580/",
+        "text": "昆汀真心是在玩电影啊！分屏、动画、黑白各种风格糅杂，血浆喷射一路爽到底，还有决斗前那个据说累晕摄像师的长镜头，加上画龙点睛的配乐，成就暴力美学的经典。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291818",
+      "url": "https://movie.douban.com/subject/1291818/",
+      "retrieved_at": "2026-12-17T06:03:30.377217+00:00",
+      "method": "offline",
+      "sha256": "5811c0b1b736abffd3bc94179cf823ba6bc5553d1b369e40aa5043aad9a42c5b",
+      "bytes": 124077,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "饮食男女 飲食男女",
+    "year": 1994,
+    "releases": [
+      {
+        "date": "1994-07-02",
+        "label": "中国台湾",
+        "kind": "地区"
+      },
+      {
+        "date": "1994-05-13",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "1994-08-03",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "李安"
+    ],
+    "genres": [
+      "剧情",
+      "家庭"
+    ],
+    "summary": "台湾中国菜硕果仅存的大师老朱（郎雄）退休后，渐尝老年生活的诸多尴尬：每周日费心做出的一桌丰盛菜肴，并无将三个女儿（杨贵媚、吴倩莲、王渝文）齐齐拉到饭桌的吸引力，已经长大成人的她们，心里藏了许多比陪父亲吃饭更重要的事；多年老友的突然离世，令他在友情这块也有了缺口；而对厨师来讲最重要的味觉的丧失，则将其彻底推到人生的低谷。\n三个女儿虽各忙各事，却也操心着老朱的晚年生活，计划着为其找个老伴，但她们没料到老朱早已悄无声息地谈起了“黄昏恋”。吃惊过后，老朱最看重的继承了他做菜天赋的二女儿家倩因为自身的生活经历，对父亲、她与父亲的关系有了新的认识，而对老朱来讲更大的惊喜，还在后面。",
+    "rating": {
+      "value": 9.2,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "23730684",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291818/",
+        "text": "归亚蕾好赞 结婚就是业障 一场牵挂 NB"
+      },
+      {
+        "source_id": "30634253",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291818/",
+        "text": "人生不能像做菜，把所有的料都准备好了才下锅。还有就是，原来男人会一直有性欲。"
+      },
+      {
+        "source_id": "521538314",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291818/",
+        "text": "看似最不能守住传统和孤独的人，坚持到最后。"
+      },
+      {
+        "source_id": "402259407",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291818/",
+        "text": "“其实一家人住在一个屋檐下，照样可以各过各的日子，可是从心里产生的那种顾忌，才是一个家之所以为家的意义。”极其平淡的生活细节，但无不透尽亲情与爱意。归亚蕾那口熟悉又有趣的湘音也让我开怀。有时候，生活和烹饪是一样的道理，需要用心去投入才能做出一份好味道。★★★★"
+      },
+      {
+        "source_id": "791569064",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291818/",
+        "text": "你个杀千刀滴老朱，我以为你要勾引我，原来你是要拐走我滴女儿！"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291828",
+      "url": "https://movie.douban.com/subject/1291828/",
+      "retrieved_at": "2026-12-17T05:57:08.528815+00:00",
+      "method": "offline",
+      "sha256": "129bee9b512abe44d6003987f9934f5cb513118a0070753676608db9e2e525d6",
+      "bytes": 132811,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "天堂电影院 Nuovo Cinema Paradiso",
+    "year": 1988,
+    "releases": [
+      {
+        "date": "2021-06-11",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "1988-11-17",
+        "label": "意大利",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "朱塞佩·托纳多雷"
+    ],
+    "genres": [
+      "剧情",
+      "爱情"
+    ],
+    "summary": "意大利南部小镇，古灵精怪的小男孩托托（萨瓦特利·卡西欧 饰）喜欢看电影，更喜欢看放映师阿尔弗雷多（菲利浦·诺瓦雷 饰）放电影，他和阿尔弗雷多成为了忘年之交，在胶片中找到了童年生活的乐趣。\n好心的阿尔弗雷多为了让更多的观众看到电影，搞了一次露天电影，结果胶片着火了，托托把阿尔弗雷多从火海中救了出来，但阿尔弗雷多双目失明。托托成了小镇唯一会放电影的人，他接替阿尔弗雷多成了小镇的电影放映师。\n托托（马克·莱昂纳蒂 饰）渐渐长大，他爱上了银行家的女儿艾莲娜（阿格妮丝·那诺 饰）。初恋的纯洁情愫美如天堂，但是一对小情侣的海誓山盟被艾莲娜父亲的阻挠给隔断了，托托去服兵役，而艾莲娜去念大学。伤心的托托在阿尔弗雷多的鼓励下，离开小镇，追寻自己生命中的梦想……\n30年后，阿尔弗雷多去世，此时的托托已经是功成名就的导演，他回到了家乡，看到残破的天堂电影院，追忆往昔，唏嘘不已。",
+    "rating": {
+      "value": 9.2,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "66289378",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291828/",
+        "text": "看来我要少看电影了，我的人生才是我经营的重点，电影终究只是电影啊~~"
+      },
+      {
+        "source_id": "524989896",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291828/",
+        "text": "出去闯荡吧，永远不要回来，不要打电话，不要写信。我不要在这里跟你谈话，我要听别人谈论你。。。"
+      },
+      {
+        "source_id": "332846494",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291828/",
+        "text": "对我而言本片配乐、剧情、演员什么都好，可就是缺了那么一点冲击力，套用安妮的话说：就好像期待着一场海啸，结果海水只拍上了岩石。"
+      },
+      {
+        "source_id": "28432159",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291828/",
+        "text": "没有结尾的热吻，这部片子就只能是还行"
+      },
+      {
+        "source_id": "29290444",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291828/",
+        "text": "生活和电影不一样，生活比电影难多了。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291832",
+      "url": "https://movie.douban.com/subject/1291832/",
+      "retrieved_at": "2026-12-17T06:03:10.903162+00:00",
+      "method": "offline",
+      "sha256": "60dc168259be0b28a1cedb9032be4cdc6d0b284d243e1bc9fa3f4c42cadd001a",
+      "bytes": 161652,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "低俗小说 Pulp Fiction",
+    "year": 1994,
+    "releases": [
+      {
+        "date": "1994-05-12",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "1994-10-14",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "昆汀·塔伦蒂诺"
+    ],
+    "genres": [
+      "剧情",
+      "喜剧",
+      "犯罪"
+    ],
+    "summary": "《低俗小说》由“文森特和马沙的妻子”、“金表”、“邦妮的处境”三个故事以及影片首尾的序幕和尾声五个部分组成。看似独立的小故事里面，却又有环环相扣的人和事。\n盗贼“小南瓜”和“小兔子”在早餐店里打劫，却遇上了天大的麻烦——黑社会成员朱尔斯（塞缪尔•杰克逊Samuel L. Jackson饰）和文森特（约翰•特拉沃尔塔John Travolta饰）在店内用餐，可谓天外有天。二人是否会放过两名小盗贼？\n而文森特是黑社会大哥马沙•华莱士（文•瑞姆斯Ving Rhames饰）的手下，马沙下命令让他陪妻子一个晚上，明知如有雷池必死无疑，但面对马沙妻子美艳诱惑，文森特该怎么办。\n文森特的故事还没完，拳击手布奇（布鲁斯•威利斯Bruce Willis饰）的出现将令他的人生从此改变。布奇有一块祖传金表，就是因为这块金表，他和马沙分享了一个耻辱的秘密。\n故事环状结构，回到开端。朱尔斯在小盗贼面前诵读圣经，表示对杀人的厌倦和感悟。什么事件令他如此转变？“邦妮的处境”中就有答案。",
+    "rating": {
+      "value": 8.9,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "36432745",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291832/",
+        "text": "非线性的叙事电影的代表作。结构巧妙而富有深意，精彩的对白。片中每个人的身上都有着美好的品质，却都无可救药的走向了黑暗与迷茫。各个段落不分首尾，互补结构，开头和结尾相连，暗示现实中类似影片中的情节总在发生，永不停歇。\n台词：为什么我们一定要不停地说废话来维持气氛？只有当你找到一个真正特别的人时，才能闭嘴享受片刻的沉默。"
+      },
+      {
+        "source_id": "1122582657",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291832/",
+        "text": "不要在上厕所的时候看书 不要过量吸毒 不要把枪放在厕所门口"
+      },
+      {
+        "source_id": "1265809039",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291832/",
+        "text": "文森上了三次厕所，每次都出事"
+      },
+      {
+        "source_id": "834784620",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291832/",
+        "text": "我以为爱上厕所的Vincent是主角，一次拿枪指人一次被人指，没想到挂了；我以为爱撩汉的Mia会和Vincent偷情做爱，没想到吸毒过量休克，更没想到的是居然救活了；我以为爱背圣经的Jules会冷酷到底，没想到两次念完圣经后一次杀人一次放人；我以为总被恶梦惊醒的Butch在得瑟的拿回手表后会死在家里或者吉他店里，结果居然反杀所有人；我以为掌控一切的老大Marsellus会笑到最后，没想到绿帽子带着..."
+      },
+      {
+        "source_id": "321233828",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291832/",
+        "text": "乌玛瑟曼太惊艳了，vincent读的书叫做modesty blaise，讲述一个跟jude一样的圣经演说癖的杀手的故事，every time he goes to the bathroom，bad things will happen。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291839",
+      "url": "https://movie.douban.com/subject/1291839/",
+      "retrieved_at": "2026-12-17T05:56:38.590314+00:00",
+      "method": "offline",
+      "sha256": "97e0763a9df97f57df92bfd4999c2ee9ccc38b0657d861f50718f6a98e3c5c84",
+      "bytes": 154541,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "银翼杀手 Blade Runner",
+    "year": 1982,
+    "releases": [
+      {
+        "date": "1982-06-25",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "雷德利·斯科特"
+    ],
+    "genres": [
+      "科幻",
+      "惊悚"
+    ],
+    "summary": "2019年11月的洛杉矶，大企业通过基因设计生产被称为“人造人”的有机机器人，用于地外殖民地的危险工作。前“银翼杀手”瑞克·戴克（哈里森·福特 饰）奉命复出，负责追捕并“退役”四名非法偷渡回地球的“连锁六型”人造人。在调查泰瑞公司期间，戴克对先进型号的人造人试验品瑞秋（肖恩·杨 饰）进行了测试，使其自以为人类的植入记忆被识破。与此同时，以罗伊·贝提（鲁特格尔·哈尔 饰）为首的人造人正试图接触创造者以延长仅剩四年的寿命。随着左拉等人在街头被捕杀，冲突不断升级，而戴克在与瑞秋产生情感联结的同时，也陷入了对人与人造人本质区别的深深质疑。",
+    "rating": {
+      "value": 8.6,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1193886272",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291839/",
+        "text": "可能是看过攻壳机动队的关系，这种相似的题材对我来说没什么特别大的意思了，而且情节太拖了……另外为什么赛博朋克怎么老下雨？以后可以列个朋克气候表，赛博朋克阴冷多雨、蒸汽朋克气候干燥空气质量差、生物朋克四季如春"
+      },
+      {
+        "source_id": "579596410",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291839/",
+        "text": "我曾见过人类无法想象的美，我曾见太空战舰在猎户星座旁熊熊燃烧，注视万丈光芒在天国之门的黑暗里闪耀，而所有过往都将消失于时间，如同泪水消失在雨中……死亡的时间，到了。"
+      },
+      {
+        "source_id": "165924306",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291839/",
+        "text": "如果不是最后一刻，那个凶悍暴戾的复制人忽然静静坐化，手中的白鸽宛若天使和灵魂飘然而去的话......我会给影片打2星。它的冗长拖沓，它缓慢滑动的镜头语汇和冰冷粘腻的雨水都要让我发疯了。"
+      },
+      {
+        "source_id": "1029012464",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291839/",
+        "text": "好看到令人流泪。眼泪是什么？阿多尼斯说，它是最明亮的镜子。罗兰巴特说，它是为了证明悲伤不是一场幻觉。这部古典艺术科幻片，就像过于浪漫的诗歌，过于悲壮的歌剧。这场太多惆怅、满溢着感情的长梦，像一面摆放在人类面前的镜子，更是对生命注定要消逝的无尽感伤。"
+      },
+      {
+        "source_id": "19234666",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291839/",
+        "text": "节奏拖沓的要命，为什么这么多人说好？"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291841",
+      "url": "https://movie.douban.com/subject/1291841/",
+      "retrieved_at": "2026-12-17T05:53:46.127561+00:00",
+      "method": "offline",
+      "sha256": "4616fbc1766a2d6a702f9a14c3750dc5d613407deb0ae79e19c83d44e7d69fda",
+      "bytes": 164331,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "教父 The Godfather",
+    "year": 1972,
+    "releases": [
+      {
+        "date": "1972-03-15",
+        "label": "纽约首映",
+        "kind": "首映"
+      },
+      {
+        "date": "1972-03-24",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "弗朗西斯·福特·科波拉"
+    ],
+    "genres": [
+      "剧情",
+      "犯罪"
+    ],
+    "summary": "40年代的美国，“教父”维托·柯里昂（马龙·白兰度 饰）是黑手党柯里昂家族的首领，带领家族从事非法的勾当，但同时他也是许多弱小平民的保护神，深得人们爱戴。\n因为拒绝了毒枭索洛索的毒品交易要求，柯里昂家族和纽约其他几个黑手党家族的矛盾激化。圣诞前夕，索洛索劫持了“教父”的参谋汤姆，并派人暗杀“教父”；因为内奸的出卖，“教父”的大儿子逊尼被仇家杀害；小儿子麦克（阿尔·帕西诺 饰）也被卷了进来，失去爱妻。黑手党家族之间的矛盾越来越白热化。\n年老的“教父”面对丧子之痛怎样统领全局？黑手党之间的仇杀如何落幕？谁是家族的内奸？谁又能够成为新一代的“教父”？\n血雨腥风和温情脉脉，在这部里程碑式的黑帮史诗巨片里真实上演。",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "657070",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291841/",
+        "text": "当一个新生儿在教堂接受教父的洗礼时，教堂之外的死亡正在蔓延……"
+      },
+      {
+        "source_id": "277361",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291841/",
+        "text": "男人。\n千万不要记恨你的对手，这样会让你失去理智。"
+      },
+      {
+        "source_id": "141815997",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291841/",
+        "text": "\"Because a man who doesn't spend time with his family can never be a real man.\""
+      },
+      {
+        "source_id": "810326289",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291841/",
+        "text": "科波拉是有厌女症吧？这片子里的女人要么圣母得让人恶心，要么就傻逼得遭人烦，除了哭哭啼啼就是无理取闹。最后一个镜头，麦克成为新的教父，一道门隔开他的妻子，不是没有理由的。这是一个男人的世界。相对来说我最喜欢医院里那场戏，拍得相当有张力，第一场婚礼戏也喜欢。"
+      },
+      {
+        "source_id": "3373382",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291841/",
+        "text": "讲述的是一个好孩子怎么变成老大的过程"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291879",
+      "url": "https://movie.douban.com/subject/1291879/",
+      "retrieved_at": "2026-12-17T05:48:39.814479+00:00",
+      "method": "offline",
+      "sha256": "af15429358f5201ddd89274c309e5d42bdece4e68d23f9a8ca22d39775a11e75",
+      "bytes": 129183,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "罗生门 羅生門",
+    "year": 1950,
+    "releases": [
+      {
+        "date": "1950-08-26",
+        "label": "日本",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "黑泽明"
+    ],
+    "genres": [
+      "剧情",
+      "悬疑",
+      "犯罪"
+    ],
+    "summary": "罗生门，日本京都的正南门。云游和尚、砍柴人和乞丐在城门底下避雨，三人闲聊，话题开始，故事的序幕拉开：一个武士和他妻子路过荒山，遭遇了不测。妻子被侮辱，而武士惨遭杀害。惨案如何酿成？凶手、妻子、借武士亡魂来做证的女巫，都各有说法。\n真相只得一个，但是各人提供证词的目的却各有不同。为了美化自己的道德，减轻自己的罪恶，掩饰自己的过失，人人都开始叙述一个美化自己的故事版本。荒山上的惨案，成了一团拨不开看不清的迷雾。\n谈论完毕，雨过天晴。砍柴人在罗生门旁发现一个哭泣的弃婴。他决定收养下来，抱着婴孩往夕阳深处走去。",
+    "rating": {
+      "value": 8.8,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "313862092",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291879/",
+        "text": "想起史铁生的一句话：“历史在发生时未被发现，在发现时已被重组”，没有绝对的真实能在叙述中被还原。很赞同看过的一个说法“谎言的对立面是宽容”，听者的理解力与接受度影响着叙述者对真相还原的保留度，你若能对他的懦弱退让和罪恶表示宽容，兴许由着这份信任就能更贴近真相了。"
+      },
+      {
+        "source_id": "28201541",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291879/",
+        "text": "看于复旦三教的一个夜晚。走出教室，但走不出黑泽明。"
+      },
+      {
+        "source_id": "713878904",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291879/",
+        "text": "第一部黑泽明。这就是为什么，从终极意义上讲，人们或许无法相互理解与沟通的原因。意图到语言是一层折损，说出到听见又是一层折损，人的背景、能力、心理都影响其讲话与倾听的重点。没有看到恶，看到的是人的胆怯、虚荣及局限。审判者藏于镜头后，象征着全知者/真相的缺席。认知上的敞开带来结尾光明"
+      },
+      {
+        "source_id": "456552232",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291879/",
+        "text": "“我听说罗生门里的鬼因为害怕这里人的残忍而逃走。”比起四段论的谎言，乞丐对恶一脸了然于胸与凛然直视的狰狞表情让我浑身发冷，最后那场雨中的逼问竟然把我逼哭了。贫穷逼得善良变成了罪孽，谎言逼得人一步步审问自己无地自容，对错的底线都不再有资格坚守。黑泽续了个光明的尾巴，实在是不得不续。"
+      },
+      {
+        "source_id": "98520469",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291879/",
+        "text": "倒没见着大的恶，只见到了人的软弱以及在他人面前掩饰这软弱。。或许软弱就是恶？片头还以为是中国片呢，林中那段光影很不错。里面的笑声有些做作。。。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1291999",
+      "url": "https://movie.douban.com/subject/1291999/",
+      "retrieved_at": "2026-12-17T06:02:42.546131+00:00",
+      "method": "offline",
+      "sha256": "6a12f4ed9eb35103c38f7b81b40332b51147fabf67fe8af17e008bcfa82bd80f",
+      "bytes": 133338,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "重庆森林 重慶森林",
+    "year": 1994,
+    "releases": [
+      {
+        "date": "1994-07-14",
+        "label": "中国香港",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "王家卫"
+    ],
+    "genres": [
+      "剧情",
+      "爱情"
+    ],
+    "summary": "编号为223的警察（金城武）失恋后患上失恋综合症，在与金发女杀手（林青霞）擦肩而过又离奇相遇并有了一晚温情后，原本以为包括“爱情”在内的所有东西都有保质期的他意外地迎来心灵的短暂温暖。可是，他们的爱情还是结束了。\n快餐店新来的女招待阿菲（王菲）爱上了时常光顾快餐店的编号 为663的警察（梁朝伟），因拆了他的女友（周嘉玲）留在快餐店给他的“分手” 信，阿菲知晓了他的心情，偷拿到他的钥匙趁他不在时常潜入他家，一边梦游一边悄悄地改变他的生活，终在被他撞见时令其感受到情感的回归。然而，这才是他们爱情的开始。",
+    "rating": {
+      "value": 8.8,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1120816736",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291999/",
+        "text": "看旧电影最无法跨越的逻辑障碍：金城武怎么可能会被甩！梁朝伟怎么可能会被甩！这不是渎神吗！"
+      },
+      {
+        "source_id": "151504105",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291999/",
+        "text": "一个人哭了，你给纸巾他就行；\n但如果一间屋哭了，你就要做很多事情。"
+      },
+      {
+        "source_id": "282609507",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291999/",
+        "text": "那时她还被叫做王靖雯,小鹿様闪烁的眼神,细痩无邪的身体,疯狂的暗恋也不过是纯真执着的本能"
+      },
+      {
+        "source_id": "31788994",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291999/",
+        "text": "这部片里的王菲和金城武都还是他们最光芒万丈的时候."
+      },
+      {
+        "source_id": "1127249643",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1291999/",
+        "text": "重新看了一遍重庆森林。想知道金城武为什么可以连吃三十罐凤梨罐头加四份厨师沙拉薯条汉堡而不胖。因为早上六点起床跑步吗？"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1292052",
+      "url": "https://movie.douban.com/subject/1292052/",
+      "retrieved_at": "2026-12-17T05:58:45.142289+00:00",
+      "method": "offline",
+      "sha256": "b37782e6f8e3fe7ca64a9f9de179b49f829682996d3c5542fdf17685a691c266",
+      "bytes": 156215,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "肖申克的救赎 The Shawshank Redemption",
+    "year": 1994,
+    "releases": [
+      {
+        "date": "2026-08-28",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "1994-09-10",
+        "label": "多伦多电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "1994-10-14",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "弗兰克·德拉邦特"
+    ],
+    "genres": [
+      "剧情",
+      "犯罪"
+    ],
+    "summary": "一场谋杀案使银行家安迪（蒂姆·罗宾斯 Tim Robbins 饰）蒙冤入狱，谋杀妻子及其情人的指控将囚禁他终生。在肖申克监狱的首次现身就让监狱“大哥”瑞德（摩根·弗里曼 Morgan Freeman 饰）对他另眼相看。瑞德帮助他搞到一把石锤和一幅女明星海报，两人渐成患难 之交。很快，安迪在监狱里大显其才，担当监狱图书管理员，并利用自己的金融知识帮助监狱官避税，引起了典狱长的注意，被招致麾下帮助典狱长洗黑钱。偶然一次，他得知一名新入狱的小偷能够作证帮他洗脱谋杀罪。燃起一丝希望的安迪找到了典狱长，希望他能帮自己翻案。阴险伪善的狱长假装答应安迪，背后却派人杀死小偷，让他唯一能合法出狱的希望泯灭。沮丧的安迪并没有绝望，在一个电闪雷鸣的风雨夜，一场暗藏几十年的越狱计划让他自我救赎，重获自由！老朋友瑞德在他的鼓舞和帮助下，也勇敢地奔向自由。\n影片获得1995年奥斯卡7项提名，以及金球奖、土星奖等多项提名。",
+    "rating": {
+      "value": 9.7,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "32514679",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292052/",
+        "text": "恐惧让你沦为囚犯，希望让你重获自由。——《肖申克的救赎》"
+      },
+      {
+        "source_id": "477351",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292052/",
+        "text": "当年的奥斯卡颁奖礼上，被如日中天的《阿甘正传》掩盖了它的光彩，而随着时间的推移，这部电影在越来越多的人们心中的地位已超越了《阿甘》。每当现实令我疲惫得产生无力感，翻出这张碟，就重获力量。毫无疑问，本片位列男人必看的电影前三名！回顾那一段经典台词：“有的人的羽翼是如此光辉，即使世界上最黑暗的牢狱，也无法长久地将他围困！”"
+      },
+      {
+        "source_id": "233959689",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292052/",
+        "text": "策划了19年的私奔……"
+      },
+      {
+        "source_id": "3728484",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292052/",
+        "text": "关于希望最强有力的注释。"
+      },
+      {
+        "source_id": "40114704",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292052/",
+        "text": "“这是一部男人必看的电影。”人人都这么说。但单纯从性别区分，就会让这电影变狭隘。《肖申克的救赎》突破了男人电影的局限，通篇几乎充满令人难以置信的温馨基调，而电影里最伟大的主题是“希望”。\n当我们无奈地遇到了如同肖申克一般囚禁了心灵自由的那种囹圄，我们是无奈的老布鲁克，灰心的瑞德，还是智慧的安迪？运用智慧，信任希望，并且勇敢面对恐惧心理，去打败它？\n经典的电影之所以经典，因为他们都在做同一件事—..."
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1292224",
+      "url": "https://movie.douban.com/subject/1292224/",
+      "retrieved_at": "2026-12-17T05:54:16.379645+00:00",
+      "method": "offline",
+      "sha256": "f3a201ee50a3360650a3de1da811fef5c8172a7738e738af4a42b927bfac1df7",
+      "bytes": 127978,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "飞越疯人院 One Flew Over the Cuckoo's Nest",
+    "year": 1975,
+    "releases": [
+      {
+        "date": "1975-11-19",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "米洛斯·福尔曼"
+    ],
+    "genres": [
+      "剧情"
+    ],
+    "summary": "麦克墨菲（杰克·尼科尔森 Jack Nicholson 饰）为了逃避监狱里的强制劳动，装作精神异常，被送进了精神病院，他的到来，给死气沉沉的精神病院带来了剧烈的冲击。 麦克要求看棒球比赛的电视转播，挑战了医院严格的管理制度，受到护士长拉契特（路易丝·弗莱彻 Louise Fletcher 饰）的百般阻挠；麦克带领病人出海捕鱼，振奋了他们的精神，却让院方头痛不已。院方为了惩处麦克胆大妄为、屡犯院规，决定将他永远留在疯人院。生性自由的麦克再也无法忍受疯人院的生活，他联合病友，高大的印第安人“酋长”，开始自己的计划：飞越疯人院。 本片获1975年第48届奥斯卡最佳影片，最佳男、女主角，最佳导演和最佳改编剧本五项大奖。主人公“不自由，毋宁死”的精神在当今社会仍有很大的现实意义。",
+    "rating": {
+      "value": 9.1,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "29326699",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292224/",
+        "text": "无论是现在还是在将来，疯人院和护士长化妆成各种形状潜伏在我们周围，飞越疯人院就永远有意义"
+      },
+      {
+        "source_id": "40268875",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292224/",
+        "text": "Chief给我的启示大于墨菲。一旦打破缄默，那便是行动的语言。"
+      },
+      {
+        "source_id": "92731842",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292224/",
+        "text": "“至少我试过了” ★★★★"
+      },
+      {
+        "source_id": "440772681",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292224/",
+        "text": "（８／１０）很久以前就在CCTV看到国内有个相似案件，某个官员把上访者说成是精神病就把他送进精神病院……"
+      },
+      {
+        "source_id": "51148885",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292224/",
+        "text": "不可能飞越的，社会就是一个巨大的疯人院"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1292226",
+      "url": "https://movie.douban.com/subject/1292226/",
+      "retrieved_at": "2026-12-17T05:53:06.292528+00:00",
+      "method": "offline",
+      "sha256": "9c7a25399f2c029e6d1d7c3584b9bf6e99217019f7866b4626c438d13fca6fec",
+      "bytes": 147148,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "2001太空漫游 2001: A Space Odyssey",
+    "year": 1968,
+    "releases": [
+      {
+        "date": "1968-04-02",
+        "label": "华盛顿首映",
+        "kind": "首映"
+      },
+      {
+        "date": "1968-05-12",
+        "label": "英国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "斯坦利·库布里克"
+    ],
+    "genres": [
+      "科幻",
+      "惊悚",
+      "冒险"
+    ],
+    "summary": "这部影片是库布里克花了四年时间制作的充满哲学命题的鸿篇巨制。一块大黑石树立在史前人类的面前，他们刚刚开始认识工具，进入到进化的里程碑。同样的黑石还在宇宙多处出现，它们矗立在月球上，漂浮在太空中，带着某种神秘的寓意。\n现在的时间是2001年，为了寻找黑石的根源，人类开展一项木星登陆计划。飞船上有冬眠的三名宇航员，大卫船长（凯尔·杜拉 Keir Dullea饰）、富兰克飞行员（加里·洛克伍德 Gary Lockwood饰），还有一部叫“HAL9000”的高智能电脑。HAL在宇宙飞行过程中发生错乱，令到富兰克和三名冬眠人员相继丧命，剩下波曼和这台电脑作战。\n从死亡线上回来的大卫一气之下关掉主脑系统，HAL彻底失效。现在，茫茫宇宙中只剩大卫一人，向木星进发。穿越瑰异壮观的星门，大卫仿佛去到一个奇特的时空，那里有人类无尽的生死轮回和宇宙的终极知识……",
+    "rating": {
+      "value": 8.9,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "32642816",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292226/",
+        "text": "这部片子有三个特征：1）看不懂 2）无数的符号 3）必须熟读尼采 4）六十年代能够做出这样的特效真的是惊天动地"
+      },
+      {
+        "source_id": "2087666312",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292226/",
+        "text": "我又要冒天下之大不韪了。前2/3我尚能沉住气和无穷无尽却信息量极低的长镜头耐心周旋，但结果还是被最后20分钟的莫名其妙给彻底激怒了。至少在我看来，不加以过度诠释就无法理解的内容，我倾向于认为它不值得被咬牙诠释；换个主创的名字就会被视作一堆碎片的作品，我倾向于认为它本就是一堆碎片；不借助原著便无法自立的电影，我认为那就是失败的创作。我同样认为，电影史的地位高低问题，不应该被赋予太大的权重。因为归根结..."
+      },
+      {
+        "source_id": "49009437",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292226/",
+        "text": "首先你得忍者看完第一遍,觉得不知道在说什么;看了第二遍,觉得好像有点意思;看第三遍,知道原来这个电影讲述的是多个主题啊,看第四遍,觉得好像看懂了点什么;看了第五遍,啊,真他妈太牛了!这可是1968年的东西!"
+      },
+      {
+        "source_id": "25642268",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292226/",
+        "text": "原作作者克拉克：“如果有人觉得完全弄懂了《太空漫游2001》在讲些什么，那一定是我和库布里克弄错了。”"
+      },
+      {
+        "source_id": "142732371",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292226/",
+        "text": "史上最伟大的装逼片，就连作者克拉克和导演斯坦利都看不懂剧情……不过这丝毫不影响它的伟大，首先在视觉上它领先了同一时代数十年不止，很多星际旅行片都没有给我一种“星际旅行”的感觉，但这部有，关键就在于细节处理细致。还有就是，这部讲述星际旅行的片子拍摄于1968年，而美国登月则在1969"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1292260",
+      "url": "https://movie.douban.com/subject/1292260/",
+      "retrieved_at": "2026-12-17T05:55:05.779808+00:00",
+      "method": "offline",
+      "sha256": "0cb229e500bf407c5ca81887d5aedf470341a714c27c75a54ddd60bda8c03741",
+      "bytes": 150102,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "现代启示录 Apocalypse Now",
+    "year": 1979,
+    "releases": [
+      {
+        "date": "1979-05-19",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "1979-08-15",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "弗朗西斯·福特·科波拉"
+    ],
+    "genres": [
+      "剧情",
+      "战争"
+    ],
+    "summary": "越战后期，美军上尉威拉德（马丁•辛 Martin Sheen 饰）奉命沿湄公河而上，搜寻脱离美军在柬埔寨建立了自己的王国的科茨（马龙•白兰度 Marlon Brando 饰）上校，将他带回或杀死。科茨上尉曾经是美军在越战中的英雄，战功赫赫。然而，忽然有一天，他失踪了。随 后，情报指出他在柬埔扎建立了自己的王国，自己的军队，专门反对美军。\n威拉德与几名士兵一路沿河而上，途中他们目睹了种种暴行、杀戮，目睹了无论美军士兵还是当地人在长期的战争中精神扭曲，做出的种种非正常的行为，威拉德感到了极大的震撼。\n威拉德最后在柬埔寨科茨的王国中被当地人捉住，见到了科茨。然而，科茨竟欲求一死，叫威拉德将这里炸为平地……",
+    "rating": {
+      "value": 8.5,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "417698206",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292260/",
+        "text": "说教味太重，太冗长，意图太明显，科波拉就差直接把想法写成论文了。"
+      },
+      {
+        "source_id": "32296309",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292260/",
+        "text": "正片200分钟，花絮100分钟。音乐和音效是超级无敌强大地！超现实的战争片～摇滚&古典～"
+      },
+      {
+        "source_id": "28434421",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292260/",
+        "text": "看完身心俱疲"
+      },
+      {
+        "source_id": "802218981",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292260/",
+        "text": "非常赞同罗杰伊伯特对本片所持的观点：现代文明不过是一个摇摇欲坠的建筑物，栖息在大自然饥饿的血盆大口之上，一不小心就会被毫不犹豫地吞下去。幸福的生活在这种脆弱面前只是日复一日的缓刑。与其说它描绘的是战争，不如说是战争如何揭露了我们永远也不愿发现的真相。| 大银幕重温，震撼到被封印在座椅上。（SIFF，4K，天山-虹桥艺术中心，2020.7.30）"
+      },
+      {
+        "source_id": "372139187",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292260/",
+        "text": "看了一半就忍不住来打5星啊"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1292288",
+      "url": "https://movie.douban.com/subject/1292288/",
+      "retrieved_at": "2026-12-17T05:49:53.483896+00:00",
+      "method": "offline",
+      "sha256": "5522ba4c602213aeb215579558a36ace4c85cfb6e9d100ea0640b3650e1cad6a",
+      "bytes": 141412,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "公民凯恩 Citizen Kane",
+    "year": 1941,
+    "releases": [
+      {
+        "date": "1941-09-05",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "奥逊·威尔斯"
+    ],
+    "genres": [
+      "剧情",
+      "悬疑"
+    ],
+    "summary": "美国报业大亨凯恩（奥森•韦尔斯）在桑拿都庄园中留下“玫瑰花蕾”的“遗言”死去后，一位青年记者受媒体的委托调查这四个字的含义，遂即，他走访了凯恩生前的同事好友，从报社董事长伯恩斯坦的口中，了解到凯恩的发迹历程以及如何制造舆论使美国卷入1897年的战争中的往事，从利兰的讲述中，凯恩与美国总统的侄女爱米丽的婚姻、与第二任妻子（歌手）苏珊的复杂关系及在总统竞选中的失败等等也被他一一所知。\n听过大量的讲述后，该记者又去图书馆查阅了有关凯恩的详尽资料，凯恩更多的一面，青年时代的经历及与母亲的关系也被他知晓，然而，“玫瑰花蕾”四字的含义，他仍不得而知。",
+    "rating": {
+      "value": 8.8,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "563117374",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292288/",
+        "text": "销魂深焦、低调灯光、5个叙述闪回的平行运动镜头切入、升降横摇镜头、蒙太奇造就的时间维度、复杂场面调度，包括服装化妆声效等，无论你们怎么说装逼，这些技巧的确无与伦比！"
+      },
+      {
+        "source_id": "5455470",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292288/",
+        "text": "天才是这样做的：深刻的内涵，革新的电影语言。但是这样从来不会生产出为大众所追捧热爱的电影。以车为例，它是概念车。"
+      },
+      {
+        "source_id": "420116502",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292288/",
+        "text": "神烦那种说着‘这种电影放到现在根本一文不值’言论诋毁老电影的人。傻逼都知道技术在不断革新。那么你也可以说金字塔根本没什么了不起的现在造几个毫无压力，推倒算了。公民凯恩的确不愧为美国历史上最伟大的电影。虽然没有国际性的奖项捧着，但是这部电影根本不需要这些。时间总会证明伟大的东西。"
+      },
+      {
+        "source_id": "23945647",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292288/",
+        "text": "将近七十年前威尔斯玩的玩意儿，现在的导演还在玩"
+      },
+      {
+        "source_id": "379050393",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1292288/",
+        "text": "挺好看的，别动不动就用现在的眼光苛求它，没有98哪来的windows7？"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1293182",
+      "url": "https://movie.douban.com/subject/1293182/",
+      "retrieved_at": "2026-12-17T05:51:49.997620+00:00",
+      "method": "offline",
+      "sha256": "080ae7192ff76751cbce9e1dfde9a1bdc197c01e302a5aa5ebcf7111b6a6e2e7",
+      "bytes": 130353,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "十二怒汉 12 Angry Men",
+    "year": 1957,
+    "releases": [
+      {
+        "date": "1957-04-10",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "西德尼·吕美特"
+    ],
+    "genres": [
+      "剧情"
+    ],
+    "summary": "一个在贫民窟长大的18岁少年因为涉嫌杀害自己的父亲被告上法庭，证人言之凿凿，各方面的证据都对他极为不利。十二个不同职业的人组成了这个案件的陪审团，他们要在休息室达成一致的意见，裁定少年是否有罪，如果罪名成立，少年将会被判处死刑。\n十二个陪审团成员各有不同，除了8号陪审员（H enry Fonda 饰）之外，其他人对这个犯罪事实如此清晰的案子不屑一顾，还没有开始讨论就认定了少年有罪。8号陪审员提出了自己的“合理疑点”，耐心地说服其他的陪审员，在这个过程中，他们每个人不同的人生观也在冲突和较量……",
+    "rating": {
+      "value": 9.4,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "415214957",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293182/",
+        "text": "“我们会来这里，不是来吵架的。我们肩负着重责大任。我一直觉得这就是民主社会的优点。我们收到信，被通知要来这里，决定一个跟我们素昧平生的人到底有没有罪，不论做出什么样的判决，我们都拿不到好处，也没有损失，那就是我们的国家能这么强大的原因。”精采！剧本、导演、演员个个出色★★★★★"
+      },
+      {
+        "source_id": "304757845",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293182/",
+        "text": "偏见，合理的怀疑。任何时候都要保持怀疑的能力。最后，当意见终于统一，每个人默默地穿上外套，离开，桌子上是刚刚一个半小时内发生的巨大震荡留下的痕迹，烟灰缸，纸团，凌乱的纸张，笔，还有那把刀。经过这些震荡后的十二个男人，不管之前是多么的抱着偏见不放，此刻都闪着光。这是人类进步的光芒。"
+      },
+      {
+        "source_id": "636018035",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293182/",
+        "text": "投票不管用，意见领袖也没用，你得让每个人都说个够。然后明智的共识才会产生。"
+      },
+      {
+        "source_id": "84231826",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293182/",
+        "text": "情节展开的不错，但是戴维斯主张的部分都只是模棱两可的推测，实际上挨个求证这些东西之后，孩子有可能是凶手，也有可能不是。只是控方的初期工作没有做好，辩方的交叉质询没有做好，案子应该重新调查，而不是简单的判决无罪。\n看到有公众号截屏引用这个十一年前短评做庸俗群众代表我很荣幸。\n权利机关的失职是一回事，合理质疑没有毛病，但结局判决无罪是有毛病的。文艺青年批评我追求真相庸俗，只有追求概念正义才高贵。可..."
+      },
+      {
+        "source_id": "641441003",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293182/",
+        "text": "明确的美利坚民主制度的科教宣传片，告诉陪审团的人你们要好好思考的责任，告诉外国人我们不会乱杀一个好人……以故事来看，为什么要把断案、推理和维权的责任全部交给陪审团的人呢？无罪推定竟然要靠一个英雄男人的努力和坚持，哪里体现了民主国家人民的素质？"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1293460",
+      "url": "https://movie.douban.com/subject/1293460/",
+      "retrieved_at": "2026-12-17T05:51:31.346372+00:00",
+      "method": "offline",
+      "sha256": "e443304a9919cf89c4e57276f445f97fef7b2a31601c9e4255f6fed052eb7d01",
+      "bytes": 139773,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "雨中曲 Singin' in the Rain",
+    "year": 1952,
+    "releases": [
+      {
+        "date": "1952-04-11",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "斯坦利·多南",
+      "吉恩·凯利"
+    ],
+    "genres": [
+      "喜剧",
+      "爱情",
+      "歌舞"
+    ],
+    "summary": "1927年，由唐·洛克伍德（吉恩·凯利 饰）和丽娜·雷蒙德（简·哈根 饰）主演的《皇家流氓》在好莱坞首映。由于丽娜刺耳的嗓音无法匹配其夺目的外貌，为了维护明星形象，宣传部只得安排唐一人讲话。首映后，由于钢琴师科斯莫·布朗（唐纳德·奥康纳 饰）的汽车爆胎，为了躲避疯狂的影迷，唐意外结识了能歌善舞的凯西·塞尔登（黛比·雷诺斯 饰），并被其深深吸引。数周后，首部有声电影《爵士歌手》爆红，唐与丽娜的新片《决斗骑士》不得不临时改变拍摄方式，而凯西也成为歌舞片演员。因预映口碑极差，科斯莫提议将《决斗骑士》改为歌舞片，由凯西为丽娜配音，凯西积极附议。与凯西吻别后，唐心花怒放，在雨中载歌载舞。科斯莫的计划能否奏效？幕后的凯西能否走到台前接受观众的掌声？",
+    "rating": {
+      "value": 9.1,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "455077060",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293460/",
+        "text": "我曾无数次从《发条橙》、《AI》、《如果爱》、《WALLE》里看到对《雨中曲》的致敬 今日终于承认：这就是人类歌舞片的巅峰，超越《音乐之声》，秒杀一切，无与伦比。当然 刻画、节奏、布景等等有着非常多的毛病 还是搁置下来 好好看看吉恩凯利俘获美人心时的那副小样吧 这绝对是影史最珍贵的片段之一"
+      },
+      {
+        "source_id": "4999423",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293460/",
+        "text": "美国歌舞片的代表作。Gene Kelly初获芳心后在雨中欢快地载歌载舞，此段情节堪称歌舞片历史上的永恒经典！我都不记得我把这段看过多少遍了。"
+      },
+      {
+        "source_id": "74503104",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293460/",
+        "text": "老电影总是快乐得那么纯粹"
+      },
+      {
+        "source_id": "1358076",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293460/",
+        "text": "“从此以后，我只在乎一个影迷”、“你是我的歌，春夏秋冬”…于是以后，见到这样的路灯，就想扶着灯柱起舞。"
+      },
+      {
+        "source_id": "690673731",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293460/",
+        "text": "不只是经典的歌舞片，还有好莱坞电影工业无声变有声的历史跃进。这也许就是我对《艺术家》始终无感的原因：看过了真迹，谁会喜欢一个仿造的赝品？那样的星光，那样的雨滴，哪怕再过几十年都会一直定格在我的脑海里..."
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1293838",
+      "url": "https://movie.douban.com/subject/1293838/",
+      "retrieved_at": "2026-12-17T05:54:44.653691+00:00",
+      "method": "offline",
+      "sha256": "4e2d0bd18b99d6f91f6077ce33b0a7654f5bc5dc787c95a342d821d656422524",
+      "bytes": 177439,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "星球大战 Star Wars",
+    "year": 1977,
+    "releases": [
+      {
+        "date": "1977-05-25",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "乔治·卢卡斯"
+    ],
+    "genres": [
+      "动作",
+      "科幻",
+      "冒险"
+    ],
+    "summary": "Vader 达斯（大卫•普劳斯 饰）秘密捕获了奥德兰公主 Leia（凯莉•费舍尔 饰）的星际飞船。危急时刻，Leia 命机器人 R2-D2（肯尼•贝克 饰）携带重要信息向隐居的绝地武士 Obi-Wan Kenobi（亚历克•吉尼斯 饰）求援。R2 成功逃离飞船，却在寻找 Obi-Wan 的途中被贾瓦人捕获，卖给了农夫 Owen（菲尔•布朗 饰），R2 只得再次逃跑。第二天，Owen 的侄儿 Luke（马克•哈米尔 饰）找到 R2 后，遭到了3名沙人的袭击，幸而 Obi-Wan 及时出现吓跑了沙人。Luke 回到家，发现 Owen 叔叔和 Beru 婶婶（谢拉格•弗雷泽 饰）已被追捕 R2 的帝国冲锋队杀害，于是决定跟随 Obi-Wan 学习原力之道，成为绝地。Obi-Wan 以高价雇了走私者 Han Solo（哈里森•福特 饰）的千年隼号，向奥德兰进发……",
+    "rating": {
+      "value": 8.5,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "197451103",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293838/",
+        "text": "一个传奇的开端，一个不灭的神话，这不仅仅是一部电影，而是作为一个走进新时代的标签，永远彪炳史册。"
+      },
+      {
+        "source_id": "371869986",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293838/",
+        "text": "估计77年完全不知找个武打顾问这回儿事儿"
+      },
+      {
+        "source_id": "557966191",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293838/",
+        "text": "节奏有点崩坏，当年一个机位拍20分钟的拍法果然现在看起来容易疲劳，一些外星人的对话实在冗长繁琐且叽叽喳喳十分闹，还有就是第一部显然没有请武术指导，维达和奥比旺比划的那几下囧死我了…但是这片的特效，实在是太！可！怕！了！这居然是77年的特效！！！太！可！怕！了！我国至今没达到这个水准！"
+      },
+      {
+        "source_id": "400624837",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293838/",
+        "text": "不敢相信是77年作品！传奇啊！C3PO真啰嗦。= ="
+      },
+      {
+        "source_id": "959455340",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293838/",
+        "text": "大爱清尘尘肺病关爱活动宣传语：愿袁立与你同在。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1293847",
+      "url": "https://movie.douban.com/subject/1293847/",
+      "retrieved_at": "2026-12-17T06:11:03.197164+00:00",
+      "method": "offline",
+      "sha256": "93c5051bf7c0502d7c051766eca8ff12d61e302140b2128ed26f0ab6a743a731",
+      "bytes": 160156,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "生之欲 生きる",
+    "year": 1952,
+    "releases": [
+      {
+        "date": "1952-10-09",
+        "label": "日本",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "黑泽明"
+    ],
+    "genres": [
+      "剧情"
+    ],
+    "summary": "市政府市民科科长渡边勘治（志村乔饰）是名近三十年全勤的模范公务员，然而他和同事们每天忙碌却人浮于事，不知道自己在忙些什么。一帮妇女联合到市政府申请填平社区附近的臭水池，在上面建造个小公园。市民科的接待人员告诉她们要把问题反映到土木课，公园课把她们推到建设科……，申请书转 了一圈后，又被踢回市民科。\n一个月后，渡边因身体不适，去医院被查出胃癌，时日无多。渡边回到家，感到孤独无助，儿子（金子信雄饰）只想着用老人的退休金及储蓄，到外面另辟小家庭。绝望中的渡边没有去上班，借酒浇愁。之后，请辞的女科员小田（小田切美善饰）给了渡边以启示。他打起精神，亲自督促建设社区公园。几个月后……",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "428809280",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293847/",
+        "text": "前半段是自省，后半段是讽刺。重要的在于很多人是无法教化或感动的。不过儿子的戏很有意思，悼念整场都无话可说，虽然是父亲，却一直是个陌生的家伙。"
+      },
+      {
+        "source_id": "345761267",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293847/",
+        "text": "《生之欲》是一部伟大的电影，即便抛开电影对当日日本政府麻木现实的剖析和批判，从人性苏醒的角度也一样伟大，而单就电影结构而说，也足以是一部伟大的电影，继承了《罗生门》开启了《十二怒汉》。主题歌“生命多短促/少女快谈恋爱吧/趁红唇还没褪色前/趁热情还没变冷/谁都不知明天事”悲观而积极"
+      },
+      {
+        "source_id": "1523062134",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293847/",
+        "text": "电影演到一半他死了，电影演到一半他重生了，happy birthday to you！电影开始时他已经死了三十年，电影结束时他却伴着每一次秋千的摆荡得到了永生。形式结构经典，前半段如木乃伊独自苦寻生的意义，后半段升华后静静俯瞰众生死相（并由此将生死之意从个人过渡到全社会），有如将死生顺序颠倒，与主题相合。以温柔的姿态做出最犀利的现实批判，令在场之人哑口无言。伟大的电影。"
+      },
+      {
+        "source_id": "93339861",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293847/",
+        "text": "生之欲！一部关于人生、人性的集大成之作，在这部电影中，黑泽明达到了他精神世界的巅峰。对于生死的精神界定，对于政府的强烈讽刺，对于人性的深度剖析，对于人生的彻底反思，都那么地深入人心，淋漓尽致。个人认为这部片子达到了黑泽明电影的最高峰，我庆幸可以看到如此震撼心灵的一部经典，志村乔的表演理应受到和三船一样高度的评价，这也是三船从开始和黑泽明合作，到最后结束共事为止，唯一一部没有参与的影片。即使是50多..."
+      },
+      {
+        "source_id": "706491055",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1293847/",
+        "text": "很大胆，不到三分之二处突然拿掉主角，后一个小时真的有与《M》的异曲同工之妙！人无论生死，都是存在别人的记忆里，像一个拼图，拼出完整的故事。里面讽刺各种部门先不提，光是这种“不知为何而活”的悲凉，就无法言喻..."
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1294194",
+      "url": "https://movie.douban.com/subject/1294194/",
+      "retrieved_at": "2026-12-17T05:57:45.679783+00:00",
+      "method": "offline",
+      "sha256": "a4e124a1a846fb931641bccfc4d6f801720c9b54b3015cc06039af868eb28b2f",
+      "bytes": 137112,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "悲情城市",
+    "year": 1989,
+    "releases": [
+      {
+        "date": "1989-10-21",
+        "label": "中国台湾",
+        "kind": "地区"
+      },
+      {
+        "date": "1989-12-21",
+        "label": "中国香港",
+        "kind": "地区"
+      },
+      {
+        "date": "1989-09-12",
+        "label": "威尼斯电影节",
+        "kind": "电影节"
+      }
+    ],
+    "directors": [
+      "侯孝贤"
+    ],
+    "genres": [
+      "剧情",
+      "历史"
+    ],
+    "summary": "普通人的命运在轰轰烈烈的时代面前总是渺小到可以忽略不计。个人，如果勇敢地站出来想阻止时代洪流，多少像奋力扑向风车的唐吉坷德，往往只能当殉道者，而更多时候，个人甚至连选择当旁观者的权利也没有。可是普通人的悲剧，无疑能照出历史的荒谬与残忍。\n1945年日本无条件投降后台湾光复，基隆一户林姓人家眼见也要过上好日子，但人算不如天算，林家大小波折从此不断。“二•二八”事件发生后，家中的四兄弟更是只剩下老老实实开有一家照相馆的聋哑人老四林文清（梁朝伟）。然而悲剧并没到此终止，因为和进步人士有联系，林文清也没能逃脱被逮捕的命运，到此，林家男子只剩林文清和吴宽美（辛树芬）的幼儿——他尚呆在襁褓中咿呀咿呀地学语。",
+    "rating": {
+      "value": 9.0,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "964435426",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294194/",
+        "text": "歷史是甚麼。戀人絮語。少女日記。寒喧信箋。暗語出賣。血帕遺言。我們訴說歷史的話語如此輕碎，皆因歷史本身也破碎如是。"
+      },
+      {
+        "source_id": "1215618646",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294194/",
+        "text": "“我们本岛人最可怜，一下日本人，一下中国人，众人吃，众人骑，没人疼。”其实前殖民地的人们最没概念的往往就是“回归”，但“回归怀抱”永远是喊得最响的口号。风飘絮者山河破碎，雨打萍者身世浮沉，过得不好，政权更迭就都是狗屁。私以为侯孝贤善于化小但拙于见大，着小处侯更佳，揭大处更爱看杨。"
+      },
+      {
+        "source_id": "18674208",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294194/",
+        "text": "如果谁想对台湾目前的状况有一个非常理性的认识的话,候孝贤的<悲情城市>是必看的.看之前我都没有想到台湾本省人和外省人之间居然会如此仇视,而且随着时间的推移,这种仇视已经慢慢转化为台湾人对大陆人的仇视.对这种情况,陈仪需要负最大的责任.其实日本人投降后,台湾本省人是抱着回归中国的积极态度的(影片中那些台湾知识分子动情高唱<流亡三部曲>就是一个例子),可是由于陈仪为首的大陆人在台湾的胡作非为,硬是把台..."
+      },
+      {
+        "source_id": "2267831287",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294194/",
+        "text": "大哥说闽南话，小弟翻译成粤语，然后再翻译给上海人听，同是中国人，混乱的时代里，好像没办法沟通的。"
+      },
+      {
+        "source_id": "386700551",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294194/",
+        "text": "这片要是找个擅拍商业片的一定能拍出个厚重的史诗。侯孝贤在第一次不拍自己的时候却仍然坚持风格不变，戏剧性削弱、表演的削弱。在叙事上依然有意的断裂、留白，弱化故事的连贯性。不过度煽情，不强化冲突，甚至这么精彩的配乐都很少用，冷静的旁观。弱戏剧就意味着强化真实感，增加认同感。真是牛逼。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1294638",
+      "url": "https://movie.douban.com/subject/1294638/",
+      "retrieved_at": "2026-12-17T05:55:31.467587+00:00",
+      "method": "offline",
+      "sha256": "317363ce5cb0ae2105dbb231f33ac1cd8ffc23020d71bbe9f913dba0df502829",
+      "bytes": 156622,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "E.T.外星人 E.T. the Extra-Terrestrial",
+    "year": 1982,
+    "releases": [
+      {
+        "date": "2002-06-20",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "1982-05-26",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "1982-06-11",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "史蒂文·斯皮尔伯格"
+    ],
+    "genres": [
+      "剧情",
+      "科幻"
+    ],
+    "summary": "小埃利奥特（亨利托马斯）发现一个意外走失的小外星人，他悄悄的收留了小外星人，并把他介绍给自己的哥哥和妹妹。孩子们与外星人友好的相处，给他吃巧克力，带他去郊外寻找家人留下的痕迹，并为小外星人的种种特异功能兴奋不已。渐渐的埃利奥特与外星人之间形成了某种奇妙的联系，跨越了言语沟通的障碍。\n可是不久，外星人的存在被大人们知晓，无情的追捕行动展开了。ET被抓进实验室，小埃利奥特也一病不起。孩子们愤怒了，他们自发组织起来，营救外星人。埃利奥特也在心灵的感召下苏醒过来，加入营救行动。他们能成功么？",
+    "rating": {
+      "value": 8.6,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "331214283",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294638/",
+        "text": "在一个特级还不够发达的年代，只能依靠更多的温情和笑料，比如最后ET对德鲁说be good，他临走带走了他们家的一盆花，这是最后的唯一的纪念，然后就一别三十年，只留下天空一道彩虹。"
+      },
+      {
+        "source_id": "517819661",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294638/",
+        "text": "断断续续看过很多次，而且都是很多年前，看完整版还是第一回，自行车突然飞腾的时候多少有些激动。童心与童年爱做的梦，属于童年的故事。"
+      },
+      {
+        "source_id": "905910099",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294638/",
+        "text": "小伙子骑自行车是十级水平，可以代表国家参加奥运会了。2015.3.24成都"
+      },
+      {
+        "source_id": "40415639",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294638/",
+        "text": "一则感人的美丽童话，适合大人和孩子们一起观看。没想到竟然是82年的片子~~"
+      },
+      {
+        "source_id": "1231971074",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1294638/",
+        "text": "电影超越一切隔阂，以一个单纯却永恒的故事打动人心，片中童话般的情节和寓言式的启示让观众笑中带泪。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1295399",
+      "url": "https://movie.douban.com/subject/1295399/",
+      "retrieved_at": "2026-12-17T05:50:34.612969+00:00",
+      "method": "offline",
+      "sha256": "29de566d5c78e2fdab5f46e17291c3d26d8b4db8e3d443d8d744b7a65c75c6da",
+      "bytes": 145298,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "七武士 七人の侍",
+    "year": 1954,
+    "releases": [
+      {
+        "date": "1954-04-26",
+        "label": "日本",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "黑泽明"
+    ],
+    "genres": [
+      "剧情",
+      "动作",
+      "冒险"
+    ],
+    "summary": "日本战国时代，一小山村面临着山贼的威胁，为了保护秋天的收成，村中长老决定让去请武士来保护村子安全，但只能拿出的报酬是一天三顿的白米饭。在城里，他们遭到了武士白眼甚至被打。直到勘兵卫（志村乔饰）的出现，他现今已沦为浪人，几经考虑最后答应了。他对农民说至少需要七名武士，于是久藏（宫口精二饰）、胜四郎（木村功饰）、五郎（稻叶义男饰）、七郎（加东大介饰）、平八（千秋实饰）和菊千代（三船敏郎饰）等六人也加入了队伍，七个人肩负保卫村子的任务。\n整个防御准备的过程中，武士与农民间发生许多摩擦也闹出不少笑话。而在一次偷袭行动中，有武士为救农民被火枪打死，很快山贼的反扑随之而来，一场恶战即将开始。",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "362957327",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1295399/",
+        "text": "我只能用”高山仰止”四字来形容我对黑泽天皇这部旷世杰作的仰慕之情；纷繁庞杂却又条理清晰的史诗，严苛而精准的镜头和构图，七个武士和若干农民的性格都被描绘得入木三分， “休憩”后的大决战无比恢弘，叹为观止。"
+      },
+      {
+        "source_id": "255899521",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1295399/",
+        "text": "原以为我会觉得“那时候能够拍成这样已经很了不起了”，看完后才知道“这种拍摄效果今天很多导演尤其中国导演都拍不出来”……\n2019年重看了本片，发现了不少细节。故事开头找武士同伴，师父让徒弟用木棒袭击武士时，几个农民赶紧往后退，由于后退得太自然，以往这个细节被我忽略了，但这个后退的动作，却说明了农民把责任推给了武士（师父），不想承担被袭击武士的怒意，尽管他们才应该是主要责任人、而不是被他们雇佣的师父..."
+      },
+      {
+        "source_id": "1484359624",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1295399/",
+        "text": "艾玛看这一水儿的好评我又怀疑和大家看的不是一个电影了……因为奉为神作所以找来看，用了十一假期5个饭点儿时间才前前后后看完它，怎么说呢，主体和剧情都没很好故事也是个故事，但也就是个正常片儿吧！也许因为五几年的时光加持所以更经典些，但也不至于如此高分啊……好吧我浅薄，只是觉得里面那一惊一乍的演技和浮夸的态度让我十分出戏，群演村民就像闻了味儿就来一扇乎就走（马上又会聚过来）的苍蝇一样乌央乌央令人厌烦，密..."
+      },
+      {
+        "source_id": "82825067",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1295399/",
+        "text": "看完把我累死了。。。"
+      },
+      {
+        "source_id": "661961292",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1295399/",
+        "text": "完成度之高啊！三个半小时下来连个低潮都没有，后来的《影武者》、《乱》都比不过这部。每个人物性格都非常鲜明，志村乔仿佛一灯大师，三船敏郎似韦小宝，久葬是独孤求败，胜四郎像段誉……唯一的问题是志村乔剃完头怎么这么像张丰毅呀？！"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1297294",
+      "url": "https://movie.douban.com/subject/1297294/",
+      "retrieved_at": "2026-12-17T05:52:11.843231+00:00",
+      "method": "offline",
+      "sha256": "17214612f097db10c49073a7f6a67bfaca4543417eccbd07fb9b3a27ef3b5fb6",
+      "bytes": 136463,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "迷魂记 Vertigo",
+    "year": 1958,
+    "releases": [
+      {
+        "date": "1958-05-09",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "阿尔弗雷德·希区柯克"
+    ],
+    "genres": [
+      "爱情",
+      "悬疑",
+      "惊悚"
+    ],
+    "summary": "退役警探约翰·弗格森（詹姆斯·斯图尔特 James Stewart 饰）的同学加文·埃尔斯特（汤姆·赫尔莫 Tom Helmore 饰）是造船商。他请求约翰跟踪自己的妻子，并称妻子经常被鬼魂附身。随后，约翰按照加文的指示，在厄尼餐厅见到了一位美丽的女人（金姆·诺瓦克 Kim Novak 饰）。经过跟踪，约翰发现女人确有不同寻常的行为：开车出门，去花店买花，去墓园在卡洛塔·巴尔德斯的碑前驻足，去荣勋宫博物馆凝视卡洛塔画像，最后进入麦基屈克旅馆并出现在二楼的一扇窗前。约翰随即进入旅馆调查，发现女人登记名为卡洛塔·巴尔德斯，但其房中无人。卡洛塔·巴尔德斯究竟是何方神圣，鬼魂真的能附身活人吗？",
+    "rating": {
+      "value": 8.7,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "348119224",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1297294/",
+        "text": "他把变焦与移动镜头结合起来从上往下拍摄一个楼梯井的镜头，成功地造成了主人公恐高症的晕眩的心理感觉。他的做法是把楼梯井的模型侧放，摄影机对准楼梯井口，处于远处慢慢推向模型，而变焦镜头开始时处于长焦（望远镜头）慢慢拉成广角，要求是模型的大小 在银幕上必须保持不变。"
+      },
+      {
+        "source_id": "204687763",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1297294/",
+        "text": "这个结尾很争议，我也觉得有点唐突"
+      },
+      {
+        "source_id": "1265519280",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1297294/",
+        "text": "重看，以前的自己真是太肤浅，这根本不是一场三流谋杀案，而是一次超一流的对电影本体的伟大隐喻：You only live once，but you can die twice 。"
+      },
+      {
+        "source_id": "501213980",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1297294/",
+        "text": "传说中的“世界电影史第三名片”哈。五个同轴反向变焦十分经典。希区柯克式悬念，此局甚妙。尤其朱蒂揭破计谋之后，前面一个半小时的戏意义彻底反转，同时为余下半小时的戏制造了巨大悬念，极妙。本片是精神分析学派的最爱。"
+      },
+      {
+        "source_id": "1769224516",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1297294/",
+        "text": "对结局很不满意！她有罪，但她是帮凶而非主谋，她最闪亮的地方来自她对他的爱，可这爱却让他亲手害死了她，她承担了所有罪，而真凶的结局却略过不表。结尾真的让人很生气，她后悔爱上他吗？他会比上一次更加愧疚吗？"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1299131",
+      "url": "https://movie.douban.com/subject/1299131/",
+      "retrieved_at": "2026-12-17T06:11:26.921913+00:00",
+      "method": "offline",
+      "sha256": "4f20e8b13bfe194938ae690d0ecaf451caa4e65a6c81057c6c0bfe12f32bd7ef",
+      "bytes": 166499,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "教父2 The Godfather: Part II",
+    "year": 1974,
+    "releases": [
+      {
+        "date": "1974-12-12",
+        "label": "纽约首映",
+        "kind": "首映"
+      },
+      {
+        "date": "1974-12-20",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "弗朗西斯·福特·科波拉"
+    ],
+    "genres": [
+      "剧情",
+      "犯罪"
+    ],
+    "summary": "迈克尔（阿尔·帕西诺 饰）是美利坚黑手党科利昂家族的头目。 迈克尔的父亲维托·安多里尼（罗伯特·德尼罗 饰）出生于意大利科利昂镇。1901年，维托的父亲安东尼奥、兄长保罗、母亲（玛丽亚·卡塔 饰）都死于黑手党西乔家族之手。9岁的维托只得漂洋过海逃亡美利坚谋生。入境时，海关官员（理查德·沃森 饰）将其名姓登记为维托·科利昂。 1958年，迈克尔为儿子安东尼（詹姆斯·古纳瑞斯 饰）举办了初领圣体的聚会，不想当晚便遭遇暗杀。迈克尔侥幸躲过一劫，两名杀手却被人灭口。 维托在异国他乡如何生存？他身负的血海深仇能否得报？想要迈克尔性命的是谁？将杀手灭口的又是谁？",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "301842531",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1299131/",
+        "text": "两代人的对比，Al Pacino和Robert Duvall都太帅了，不同的是，父亲拥有家庭与荣华，而Al Pacino几乎失去了所有亲人。"
+      },
+      {
+        "source_id": "307743869",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1299131/",
+        "text": "【720P】这部电影告诉我们，为什么“富不过三代”——因为富二代们的生活总是很混乱。"
+      },
+      {
+        "source_id": "6692362",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1299131/",
+        "text": "74/47th 第一部是关于神化的智慧。第二部是男人的光辉与悲哀，以及意大利的传统家族观念在美国的狗屁价值观前节节败退"
+      },
+      {
+        "source_id": "34253245",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1299131/",
+        "text": "帕西诺太帅了~"
+      },
+      {
+        "source_id": "2346788033",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1299131/",
+        "text": "多年以后，垂垂暮年的麦克将会想起父亲生日宴上，弗雷多向刚刚报名参军的他伸出手的那个遥远的下午"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1401118",
+      "url": "https://movie.douban.com/subject/1401118/",
+      "retrieved_at": "2026-12-17T05:52:37.358258+00:00",
+      "method": "offline",
+      "sha256": "a272fa01daa5a1f59b304562430155c048798156d9fe6248a732158718b1a970",
+      "bytes": 150780,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "黄金三镖客 Il buono, il brutto, il cattivo",
+    "year": 1966,
+    "releases": [
+      {
+        "date": "1966-12-23",
+        "label": "意大利",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "赛尔乔·莱昂内"
+    ],
+    "genres": [
+      "西部",
+      "冒险"
+    ],
+    "summary": "故事发生在美国南北战争时期。图科（埃里•瓦拉赫 Eli Wallach 饰）是一个图财害命的江洋大盗，因此他被镇上悬赏通缉。布兰迪（克林特•伊斯特伍德 Clint Eastwood 饰）是一个除暴安良的牛仔，他无意中抓住了图科，但嫌赏金不够又掳走了他。在荒漠中，布兰迪惩罚图科让其自生自灭。但是诡诈的图科居然逃过了一劫，并纠集一些帮凶在客栈捉住了布兰迪。正当图科以牙还牙折磨布兰迪的时候，他劫持了一个名叫卡森的士兵。后者临死前留下了宝藏的秘密，图科和布兰迪分别获得了一半信息。与此同时，一个狡猾的杀手桑坦萨（李•范•克里夫 Lee Van Cleef 饰）也通过其他渠道发现了宝藏的秘密。于是，在寻宝的道路上，三个人使出浑身解数，上演了一场场对决的好戏……",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "315557399",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1401118/",
+        "text": "像是在看贝克汉姆、刘德华和徐锦江一起演戏……OST真棒！！！！"
+      },
+      {
+        "source_id": "424980392",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1401118/",
+        "text": "Clint Eastwood做了一辈子的帅哥"
+      },
+      {
+        "source_id": "499026441",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1401118/",
+        "text": "电影院看了加长版，我都没有形容词了，真是坐在那儿激动的坐不住，看完了死活不想走，回来的路上还是回不过神。简直就好看的可以让别的导演都去自杀。。。我要是个导演我对我的人生都没有指望了，完全没法超越这了"
+      },
+      {
+        "source_id": "350187248",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1401118/",
+        "text": "最棒的西部片。最后贝克汉姆赢了。"
+      },
+      {
+        "source_id": "1325010297",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1401118/",
+        "text": "那个受伤的南方士兵本来还有气，结果吸了东木大爷两口烟立马死翘翘，这个故事告诉我们吸烟有害健康."
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1438652",
+      "url": "https://movie.douban.com/subject/1438652/",
+      "retrieved_at": "2026-12-17T06:07:44.252829+00:00",
+      "method": "offline",
+      "sha256": "d893eb9adc62aeef38af518e34f8481f62573023aaf00445e0d0655b60ffd861",
+      "bytes": 145306,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "无耻混蛋 Inglourious Basterds",
+    "year": 2009,
+    "releases": [
+      {
+        "date": "2009-05-20",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "2009-08-20",
+        "label": "德国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "昆汀·塔伦蒂诺"
+    ],
+    "genres": [
+      "剧情",
+      "犯罪"
+    ],
+    "summary": "故事分五章进行。二战中德占法国，德军上校汉斯（克里斯托弗·瓦尔兹 Christoph Waltz 饰）号称“犹太猎人”，在一次屠犹行动中，少女苏珊娜（梅勒尼·劳伦特 Mélanie Laurent 饰）侥幸逃脱。与此同时，八名美国犹太士兵在中尉奥尔多（布拉德·皮特 饰） 的带领下潜入德占法国刺杀德国军人，其行动神出鬼没，手法残忍，对德军造成相当威胁，被称为“杂种”。三年后苏珊娜来到巴黎继承了姑母的电影院，结识了德国战斗英雄，电影《国家荣耀》的主演弗里德里克（丹尼尔·布鲁赫 Daniel Brühl 饰）。对苏珊娜一见钟情的弗里德里克说服德国宣传部长约瑟夫·戈培尔（西尔维斯特·格洛斯 Sylvester Groth 饰）在苏珊娜的影院首映《国家荣耀》，希特勒（马丁·乌特克 Martin Wuttke 饰）本人也将出席。苏珊娜决定借放映之机烧毁影院；而在德国间谍女演员布里奇特（戴安娜·克鲁格 Diane Kruger饰）的安排下，英美联合的刺杀行动“奇诺”也将在首映当晚行动……\n本片被提名2009年戛纳电影节金棕榈奖，获第82届奥斯卡最佳导演、最佳影片等七项提名，并荣获奥斯卡最佳男配角奖（Christoph Waltz）及戛纳电影节最佳男演员奖。",
+    "rating": {
+      "value": 8.7,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "180963720",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1438652/",
+        "text": "当法国人不讲情义，美国人不讲人权，德国人不讲原则，英国人满脑浆糊，犹太人大开杀戒，希特勒就死了。"
+      },
+      {
+        "source_id": "151897493",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1438652/",
+        "text": "昆汀同学越来越变态了 ，比北野武还杜琪峰。"
+      },
+      {
+        "source_id": "180520455",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1438652/",
+        "text": "昆汀的恋足癖还是藏不住啊。"
+      },
+      {
+        "source_id": "187561432",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1438652/",
+        "text": "冲着皮特和昆汀去的，结果被德国太保给迷住了"
+      },
+      {
+        "source_id": "304987472",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1438652/",
+        "text": "看到女主角对着镜头外的纳粹大笑，简直肾上腺素爆增啊。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "1907966",
+      "url": "https://movie.douban.com/subject/1907966/",
+      "retrieved_at": "2026-12-17T06:05:35.631968+00:00",
+      "method": "offline",
+      "sha256": "6d61d59fac5ead05fa43388add4fc36c0db58a4e96ff2bb0e8f241bff0201060",
+      "bytes": 135565,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "疯狂原始人 The Croods",
+    "year": 2013,
+    "releases": [
+      {
+        "date": "2013-04-20",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2013-02-15",
+        "label": "柏林电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "2013-03-22",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "柯克·德·米科",
+      "克里斯·桑德斯"
+    ],
+    "genres": [
+      "喜剧",
+      "动画",
+      "冒险"
+    ],
+    "summary": "原始人咕噜一家六口在老爸Grug（尼古拉斯·凯奇 Nicolas Cage 配音）的庇护下生活。每天抢夺鸵鸟蛋为食，躲避野兽的追击，每晚听老爸叙述同一个故事，在山洞里过着一成不变的生活。大女儿Eep（艾玛·斯通 Emma Stone 配音）是一个和老爸性格截然相反的充满好奇心的女孩，她不满足一辈子留在这个小山洞里，一心想要追逐山洞外面的新奇世界。\n没想到世界末日突然降临，山洞被毁，一家人被迫离开家园，展开一场全新的旅程。离开了居住了“一辈子”的山洞，展现在他们眼前的是一个崭新绚丽却又充满危险的新世界，到处都是食人的花草和叫不出名字的奇异鸟兽，一家人遇到了全所未有的危机。在旅途中，他们还遇到了游牧部落族人Guy（瑞恩·雷诺兹 Ryan Reynolds 配音），他有着超凡的创造力和革新思想，帮助咕噜一家躲过了重重困难，途中他还发明了很多“高科技”产品，并让他们知道了原来生活需要“用脑子”，走路需要“鞋子”等等。一行人在影片中展开了一场闹腾而又惊险的旅程。",
+    "rating": {
+      "value": 8.7,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "669631967",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1907966/",
+        "text": "《超人总动员》一家人的团结与各显神通、《冰河世纪》的原野放逐与聒噪搞笑、《勇敢传说》的脉脉亲情、《阿凡达》的奇观异景、《驯龙高手》的各色萌兽……前后呼应、没有一个多余的情节，过山车式爽快节奏，一路笑着哭。2014第86届奥斯卡最佳动画长片预定提名"
+      },
+      {
+        "source_id": "669781038",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1907966/",
+        "text": "梦工厂的动画片做成这样真没什么可哔哔的了。5星走人。"
+      },
+      {
+        "source_id": "643663780",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1907966/",
+        "text": "没错，就是一部人看人爱，无可挑剔的片子！"
+      },
+      {
+        "source_id": "669793811",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1907966/",
+        "text": "绝对今年最好的动画片！我凯奇叔和石头姐配音赞爆了！泪点低如我最受不了梦工厂煽亲情！后1/3都在为凯奇叔流泪~老掉牙的外来乱入和一家冒险！但架不住拍的好啊！梦工厂拍成这样再老掉牙的设定我也乐意看！人见人爱无可挑剔五星五星！续集快到碗里来！裤腰带和坦克莫名的萌啊！结尾的飞翔太诺亚方舟了！"
+      },
+      {
+        "source_id": "677226434",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/1907966/",
+        "text": "「疯狂原始人」说的是一个地震高发以及pm2.5老是超标的地方只有中科院的男朋友才能拯救你全家的故事。=3="
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "2131459",
+      "url": "https://movie.douban.com/subject/2131459/",
+      "retrieved_at": "2026-12-17T06:05:16.946376+00:00",
+      "method": "offline",
+      "sha256": "ea1934b3a72f7c67a46b418df23d10de6b19e3c4b0dfba139c75f2c3817a455c",
+      "bytes": 134563,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "机器人总动员 WALL·E",
+    "year": 2008,
+    "releases": [
+      {
+        "date": "2026-08-19",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2008-06-27",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "安德鲁·斯坦顿"
+    ],
+    "genres": [
+      "科幻",
+      "动画",
+      "冒险"
+    ],
+    "summary": "公元2805年，人类文明高度发展，却因污染和生活垃圾大量增加使得地球不再适于人类居住。地球人被迫乘坐飞船离开故乡，进行一次漫长无边的宇宙之旅。临行前他们委托Buynlarge的公司对地球垃圾进行清理，该公司开发了名为WALL·E（Waste Allocation Load Lifters – Earth 地球废品分装员）的机器人担当此重任。\n这些机器人按照程序日复一日、年复一年辛勤工作，但随着时间的流逝和恶劣环境的侵蚀，WALL·E们接连损坏、停止运动。最后只有一个仍在进行这项似乎永无止境的工作。经历了漫长的岁月，它开始拥有了自己的意识。它喜欢将收集来的宝贝小心翼翼藏起，喜欢收工后看看几百年前的歌舞片，此外还有一只蟑螂朋友作伴。直到有一天，一艘来自宇宙的飞船打破了它一成不变的生活……\n本片荣获2009年第81届奥斯卡最佳动画长片奖。",
+    "rating": {
+      "value": 9.3,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "589199503",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/2131459/",
+        "text": "这是一只安卓和苹果的故事么。。"
+      },
+      {
+        "source_id": "90013563",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/2131459/",
+        "text": "乡下文艺小伙儿追求都市女精英的故事……以及……"
+      },
+      {
+        "source_id": "50413762",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/2131459/",
+        "text": "把所有的好东西都给eva"
+      },
+      {
+        "source_id": "988103401",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/2131459/",
+        "text": "浪漫得一塌糊涂，像废墟中开出的花，像牵手散步的下午，像世上所有伟大的爱情。"
+      },
+      {
+        "source_id": "59679383",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/2131459/",
+        "text": "清纯乡下少男与前卫暴力冰美人的爱情故事啊～xixi"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "3592854",
+      "url": "https://movie.douban.com/subject/3592854/",
+      "retrieved_at": "2026-12-17T06:06:31.612049+00:00",
+      "method": "offline",
+      "sha256": "dbe9e808077b1f6921b5df6337b75bdc9c4827d46b7d2291ca81572b45af263f",
+      "bytes": 173808,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "疯狂的麦克斯4：狂暴之路 Mad Max: Fury Road",
+    "year": 2015,
+    "releases": [
+      {
+        "date": "2015-05-14",
+        "label": "澳大利亚",
+        "kind": "地区"
+      },
+      {
+        "date": "2015-05-15",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "乔治·米勒"
+    ],
+    "genres": [
+      "动作",
+      "科幻",
+      "冒险"
+    ],
+    "summary": "未来世界，水资源短缺引发了连绵的战争。人们相互厮杀，争夺有限的资源，地球变成了血腥十足的杀戮死战场。面容恐怖的不死乔在戈壁山谷建立了难以撼动的强大武装王国，他手下的战郎驾驶装备尖端武器的战车四下抢掠，杀伐无度，甚至将自己的孩子打造成战争机器。在最近一次行动中，不死乔的得力战将弗瑞奥萨（查理兹·塞隆 Charlize Theron 饰）带着生育者们叛逃，这令不死乔恼羞成怒，发誓要追回生育者。经历了激烈的追逐战和摧毁力极强的沙尘暴，弗瑞奥萨和作为血主的麦克斯（汤姆·哈迪 Tom Hardy 饰）被迫上路，而身后不仅有不死乔的追兵，还有汽油镇、子弹农场的重兵追逐。\n末世战争，全面爆发……",
+    "rating": {
+      "value": 8.7,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "923848162",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3592854/",
+        "text": "找到了完全不想看的电影类型。。。"
+      },
+      {
+        "source_id": "923222658",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3592854/",
+        "text": "情节？情节？老子的贝斯都可以喷火了！还要特么什么情节！"
+      },
+      {
+        "source_id": "922101771",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3592854/",
+        "text": "全程内心戏都是：【卧槽！还有这种操作！……】"
+      },
+      {
+        "source_id": "938577460",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3592854/",
+        "text": "核辐射末日美学……不能大银幕欣赏，只能这样了。"
+      },
+      {
+        "source_id": "922038624",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3592854/",
+        "text": "除了燃，Mad Max 4还说了一件事。背井离乡七千天，无一日不惦念。不论眼下多苦，相信只要回头就有希望，因为那里是丰饶的绿洲。但这终究只是个幻觉。离开家乡越久，幻觉越严重。你以为逃离能解决一切，但真正的胜者不是寻找green land的人，而是改变wasteland的人。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "3927734",
+      "url": "https://movie.douban.com/subject/3927734/",
+      "retrieved_at": "2026-12-17T06:12:08.419904+00:00",
+      "method": "offline",
+      "sha256": "d5d60c05e49b62b7934c01a9cb6a007f70cb48a89cb50a42e68a663fe066db4f",
+      "bytes": 156892,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "乐高大电影 The Lego Movie",
+    "year": 2014,
+    "releases": [
+      {
+        "date": "2014-02-07",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "菲尔·罗德",
+      "克里斯托弗·米勒"
+    ],
+    "genres": [
+      "喜剧",
+      "动画",
+      "冒险"
+    ],
+    "summary": "艾米特（克里斯·帕拉特 Chris Pratt 配音）是乐高世界中一个普通到没有存在感的建筑师，他每天精神饱满，乐观向上，按照说明书的指示从事一天的活动。某天收工后，他意外掉入一个深洞，后背还黏了奇怪的东西，随后就被兼具凶暴和善良两面的警察（利亚姆·尼森 Liam Neeson 配音）带走问话。原来统治乐高世界的生意王（威尔·法瑞尔 Will Ferrell 配音）对那些极富创造力的小人极为不满，他讨厌不同系列的乐高世界相互交叉，更讨厌脱离了说明书独辟蹊径的发明创造。因此他将所有世界隔开，囚禁了那些创意大师，还策划着一场可怕的阴谋。艾米特危机时刻被露西（伊丽莎白·班克斯 Elizabeth Banks 配音）救下，并被先知维特鲁维斯（摩根·弗里曼 Morgan Freeman 配音）认定为救世主。\n暴风雨般的迫害袭向创意大师们，想象力贫乏的艾米特能否担此重任？",
+    "rating": {
+      "value": 8.0,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "809380227",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3927734/",
+        "text": "“这一切都是真的，因为它押韵有律” 全片就笑了这么一下…要没最后真人出现，就是一很难get到点的闹剧…"
+      },
+      {
+        "source_id": "803731918",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3927734/",
+        "text": "let it go打脸作—everything is awesome 听一句可以连唱八小时"
+      },
+      {
+        "source_id": "809335318",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3927734/",
+        "text": "水平一如《乐高蝙蝠侠大电影》，炫酷混乱，各种跑酷快节奏打斗，但主线推进无力且无聊。一场粉丝向闹剧，分数虚高，伪饭无触动。一个平庸的屌丝大逆袭故事，只是蝙蝠侠超人小野猫星际迷航客串罢了，也算G点？高潮混搭“模糊现实与玩具的界线”，顺道下接了续作，值1星。整体没法高看。人气低能理解。"
+      },
+      {
+        "source_id": "778965113",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3927734/",
+        "text": "神穿越，结尾不喜欢，立意有问题。"
+      },
+      {
+        "source_id": "778569779",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/3927734/",
+        "text": "蠢、萌、没心没肺的恶搞。鼓励创造力正好也是乐高玩具推崇的。多好的广告电影。结尾将整个广告意义提升，从电影本身精彩度到广告效用都被结尾提升。动画本身相当恶搞，人物也是各种无脑和没心没肺，傻到可爱，然后还打破了真人与动画的界限，也就是电影与广告的界。很有趣的一部动画，结尾略感动。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "6307447",
+      "url": "https://movie.douban.com/subject/6307447/",
+      "retrieved_at": "2026-12-17T06:07:57.330267+00:00",
+      "method": "offline",
+      "sha256": "80ddc8931f320a41371bf0031613d66f4e9400e113e0d7206de0016544f70e42",
+      "bytes": 149972,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "被解救的姜戈 Django Unchained",
+    "year": 2012,
+    "releases": [
+      {
+        "date": "2013-05-12",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2012-12-25",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "昆汀·塔伦蒂诺"
+    ],
+    "genres": [
+      "剧情",
+      "动作",
+      "西部",
+      "冒险"
+    ],
+    "summary": "1858年，美国南北战争前两年。德国赏金猎人金·舒尔茨（克里斯托弗·瓦尔兹 Christoph Waltz饰）从贩奴商人手中买下黑奴姜戈（杰米·福克斯 Jamie Foxx饰），让其重获自由。舒尔茨实则是要把姜戈培养成无法无天的赏金猎人，为其缉拿各种通缉犯以换取报酬。姜 戈的唯一条件是：从暴虐的糖果庄园主卡尔文·坎迪（莱昂纳多·迪卡普里奥 Leonardo DiCaprio饰）手中解救出自己的妻子布鲁姆希尔达（凯丽·华盛顿 Kerry Washington饰）。本片是昆汀向1966年由塞吉奥·考布西执导的经典意大利西部片《迪亚戈》的致敬之作。\n鬼才导演痞子昆丁三年磨一剑，继《无耻混蛋》后又一巨制力作。本片延续昆汀一贯低调奢华的风格，处处可见奇思妙想的幽默元素和血腥野性的动作场面，更有强档群戏，豪华卡司，可谓看点十足。\n《被解放的姜戈》荣获第85届奥斯卡金像奖-最佳原创剧本大奖，克里斯托弗·沃尔兹 Christoph Waltz则凭借此片荣获最佳男配角。本片同时荣获第85届奥斯卡金像奖最佳影片、最佳摄影和最佳音效剪辑提名。",
+    "rating": {
+      "value": 8.8,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "620170650",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/6307447/",
+        "text": "waltz魅力十足 却死的那么酱油。。。"
+      },
+      {
+        "source_id": "626729301",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/6307447/",
+        "text": "舒尔茨大夫不远万里，来到米国。一个德国人，毫无利己的动机，把强哥的解放事业当作他自己的事业，这是什么精神？这是国际主义的精神，这是基友主义的精神，每一个好基友都要学习这种精神。"
+      },
+      {
+        "source_id": "628225305",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/6307447/",
+        "text": "握个手就能言欢，不握手只好灭门。"
+      },
+      {
+        "source_id": "619177000",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/6307447/",
+        "text": "零，有一种类型片，叫昆丁；一，昆丁只拍这种片，但只有昆丁拍这种片；二，此片没那么完美，但已比无耻混蛋用心很多；三，昆丁可能永远再达不到低俗小说的高度，但本作足以革新西部片；四，南方口音蛋疼，有些笑点没听懂，以后我得看中文字幕版；五，原谅我用那么多分号，cuz Ima goddamn programmer."
+      },
+      {
+        "source_id": "628043276",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/6307447/",
+        "text": "本片很好的说明了什么叫做“躺枪”"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "25793398",
+      "url": "https://movie.douban.com/subject/25793398/",
+      "retrieved_at": "2026-12-17T06:12:39.717492+00:00",
+      "method": "offline",
+      "sha256": "3432566f72e922ec23b1c6af4ae82019589da106168cd8e4eae28fe24b1c09a2",
+      "bytes": 153256,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "海洋奇缘 Moana",
+    "year": 2016,
+    "releases": [
+      {
+        "date": "2016-11-25",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2016-11-23",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "罗恩·克莱蒙兹",
+      "约翰·马斯克",
+      "唐·霍尔",
+      "克里斯·威廉姆斯"
+    ],
+    "genres": [
+      "动画",
+      "歌舞",
+      "奇幻",
+      "冒险"
+    ],
+    "summary": "故事最早始于住在风和海的半神毛伊（道恩·强森 Dwayne Johnson 配音），他偷走了女神的特菲堤之心，导致岩浆魔鬼厄卡陷入疯狂的状态，南太平洋各小岛也面临着毁灭的威胁。一千多年后，某座小岛上的酋长女儿莫阿娜（奥丽依·卡拉瓦霍 Auli'i Cravalho 配音）在父母的呵护下渐渐长大，童年时她曾偶然捡到特菲堤之心，亦曾受到大海的召唤，然而父亲却严厉禁止莫阿娜出海，即使小岛正遭受着死亡的威胁。从奶奶那里，莫阿娜知晓了他们这一族人的历史，于是为了拯救小岛，她依然出海去寻找被困在某地的毛伊，好让他归还特菲堤之心。历经千辛万苦，莫阿娜终于见到了这个传说中的高傲自大的半神。而毛伊则担心特菲堤之心带来霉运拒绝前往。\n只不过在命运的指引下，毛伊还是随着莫阿娜踏上未知的征途……",
+    "rating": {
+      "value": 7.5,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1112709395",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25793398/",
+        "text": "迪士尼就像火锅 过段时间就瘾得吃一次///////吃了就拉稀"
+      },
+      {
+        "source_id": "1112487443",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25793398/",
+        "text": "套路也太明显了吧？就不想着改改？"
+      },
+      {
+        "source_id": "1113629448",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25793398/",
+        "text": "美术很突出，做的也非常漂亮，甚至细节到头发。不过，总觉得太老派，一个很传统又政治正确的东西，大量的歌曲，散发着满满阳光正能量。倒不是不好，只是喜欢不来。"
+      },
+      {
+        "source_id": "1113731657",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25793398/",
+        "text": "“我说另请高明吧。我实在也不是谦虚，我一个没下过水的女孩子怎么就要扬帆远航了呢？但是，海浪把我推到船上讲’大家已经研究决定了‘，后来我念了两首诗，叫‘One day I'll know How far I'll go’，所以我就去见了毛（伊）。”"
+      },
+      {
+        "source_id": "1113285299",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25793398/",
+        "text": "前排的小朋友问他妈妈谁是毛依 ，他妈妈回答“毛裤的妹妹”。……"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "25887288",
+      "url": "https://movie.douban.com/subject/25887288/",
+      "retrieved_at": "2026-12-17T06:13:20.271084+00:00",
+      "method": "offline",
+      "sha256": "5000cbe3627e1b28137178f7a327ed92aa92896e76d6bb9083eff47c8f9bdab4",
+      "bytes": 148054,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "冰雪奇缘2 Frozen II",
+    "year": 2019,
+    "releases": [
+      {
+        "date": "2019-11-22",
+        "label": "美国/中国大陆",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "克里斯·巴克",
+      "珍妮弗·李"
+    ],
+    "genres": [
+      "喜剧",
+      "动画",
+      "歌舞",
+      "冒险"
+    ],
+    "summary": "历经严酷考验，阿伦戴尔王国终于回归往日平静。艾莎女王（伊迪娜·门泽尔 Idina Menzel 配音）、安娜公主（克里斯汀·贝尔 Kristen Bell 配音）以及他们的好友雪宝（乔什·加德 Josh Gad 配音）、克里斯托弗（乔纳森·格罗夫 Jonathan Groff 配音）、驯鹿斯文过着平静安逸的生活。可是最近一段时间，艾莎总会被一段神秘的吟唱所困扰，为了追寻真相，她义无反顾踏上了征途。担心姐姐的安全，安娜和雪宝、克里斯托弗他们紧紧跟随。在那座常年被浓雾所笼罩的森林里，不仅藏着神秘的自然力量，更隐藏着关于阿伦戴尔王国、艾莎的魔法来源以及两位公主父母丧生等一系列的秘密。\n艾莎开启了一段寻找自我的旅程……",
+    "rating": {
+      "value": 7.0,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "2050796006",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25887288/",
+        "text": "为啥我要看两个公主玩一百分钟塞尔达？"
+      },
+      {
+        "source_id": "2049150801",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25887288/",
+        "text": "骑白马来接你的不是王子，是你姐姐。"
+      },
+      {
+        "source_id": "1281453438",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25887288/",
+        "text": "劝各位les小姐妹不要看，最后的美莎可能会让你在电影院发大水！！！"
+      },
+      {
+        "source_id": "2050947773",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25887288/",
+        "text": "年纪大了，越来越反乌托邦了"
+      },
+      {
+        "source_id": "2051229789",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/25887288/",
+        "text": "我突然想起了《大话西游》：你看，现在是姐姐救妹妹，一会儿就是妹妹救姐姐。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "26374197",
+      "url": "https://movie.douban.com/subject/26374197/",
+      "retrieved_at": "2026-12-17T06:12:58.426719+00:00",
+      "method": "offline",
+      "sha256": "7d9650548cd40dc5fa0c37e43f1962055039ee3b0cab586d82bac62226fbd595",
+      "bytes": 154061,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "蜘蛛侠：平行宇宙 Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "releases": [
+      {
+        "date": "2018-12-21",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2018-12-14",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "鲍勃·佩尔西凯蒂",
+      "彼得·拉姆齐",
+      "罗德尼·罗斯曼"
+    ],
+    "genres": [
+      "动作",
+      "科幻",
+      "动画",
+      "冒险"
+    ],
+    "summary": "正就读中学的少年迈尔斯（沙梅克·摩尔 Shameik Moore 配音）意外被一只遭受放射性污染的蜘蛛咬伤，随后身体发生奇特的变化。偶然机缘，他目睹了蜘蛛侠（克里斯·派恩 Chris Pine 配音）和犯罪头目金并（列维·施瑞博尔 Liev Schreiber 配音）的战斗。为了阻止金并利用时空对撞机扰乱宇宙，蜘蛛侠最终壮烈牺牲。可未过多久，来自平行宇宙的颓废的彼德·帕克（杰克·约翰逊 Jake M. Johnson 配音）出现在迈尔斯面前。为了阻止金并的阴谋，并帮助这个帕克返回自己的宇宙，他们闯入金并的老巢。在这一过程中，二人遭到章鱼博士和徘徊者的狙击。与此同时，来自其他宇宙的女蜘蛛侠、暗影蜘蛛侠、蜘猪侠、二次元蜘蛛妹相继出现。\n他们合力与恶势力展开斗争……",
+    "rating": {
+      "value": 8.6,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1571415404",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/26374197/",
+        "text": "“做你自己”的老生长谈，以及又一套颜色正确的、绝对安全低龄、纯娱乐向的宇宙拓宽类型，尤其是穿插而来的其他“被咬”宇宙，真的是画风乱飞，最后全幕乱扭。"
+      },
+      {
+        "source_id": "1572684814",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/26374197/",
+        "text": "每一分钟都是惊喜！爸爸我爱你、零鸭蛋、卖蜘蛛服的收银员斯坦·李、“让他良心不安！”、穿斗篷的蜘蛛侠、有肚腩的中年发福版蜘蛛侠、蜘猪侠…哈哈，先笑一会儿…“知道自己不是一个人的感觉真是太棒了” 整个观影心情就是：新奇-大笑-感动，此起彼伏接连不断。“最让我们难受的是，你不能每次都救得了人” 机甲蜘蛛侠装备损坏时的那个“爱你”，是堪比《月球》Gerty机器人出现落泪表情的感动瞬间。爸爸的那句 “有时候..."
+      },
+      {
+        "source_id": "1530763193",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/26374197/",
+        "text": "谁能想到索尼居然在2018年的最后一个月用一部超级英雄动画挑战了迪士尼在动画奖项上的霸权？\n虽然主题上还是老调重弹，但动画在内容和形式上的选择远比真人影片自由。漫画式的视觉呈现，极具个性的色彩搭配，诞生了最贴近漫画原作的蜘蛛侠作品。六个蜘蛛侠各具特色（其实不止六个），但颓废版的Peter Parker无疑是我的最爱：一个步入中年，陷入人生低谷，却依然有着自我牺牲精神的英雄。哪怕嘴里说着不要让我听到..."
+      },
+      {
+        "source_id": "1564282720",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/26374197/",
+        "text": "自山姆·雷米「蜘蛛侠2」以来最佳蜘蛛侠电影！无论是漫画式的画风，还是迷幻的色彩，动画的形式彻底释放了多元宇宙的潜力，第三幕的异次元大战更是好莱坞动画近年来最具想象力的一幕。文本方面，既有蜘蛛侠一贯的成长的烦恼，还通过平行宇宙引入了超级英雄的中年危机，更不用说对蜘蛛侠系列各种老梗的致敬与恶搞，以及可能是最好的斯坦李客串。最讽刺的是，这片里出现的每一个蜘蛛侠都比现在MCU里荷兰弟的版本有趣"
+      },
+      {
+        "source_id": "1557463310",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/26374197/",
+        "text": "今年最好看的动画长片了。视觉实在太突出，冲这个就可以二刷了。还有很强的漫画感，各种字幕、对话框、随心所欲的画风与丰富的视觉元素。同时，剧情也不落后，精彩又有趣，何况还有六个蜘蛛侠大聚会。能把一个老套的超级英雄成长话题，讲得这么吸引人，甚至还有泪点。片尾字幕致敬了斯坦李，以及，千万不要错过最后的彩蛋哦，非常好笑哦。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "27010768",
+      "url": "https://movie.douban.com/subject/27010768/",
+      "retrieved_at": "2026-12-17T06:06:48.584325+00:00",
+      "method": "offline",
+      "sha256": "b7787d787eef31fdd5f082b85fd0cea1f8fab106abc97c1a9fc7920a39910713",
+      "bytes": 153431,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "寄生虫 기생충",
+    "year": 2019,
+    "releases": [
+      {
+        "date": "2019-05-21",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "2019-05-30",
+        "label": "韩国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "奉俊昊"
+    ],
+    "genres": [
+      "剧情"
+    ],
+    "summary": "基宇（崔宇植 饰）出生在一个贫穷的家庭之中，和妹妹基婷（朴素丹 饰）以及父母在狭窄的地下室里过着相依为命的日子。一天，基宇的同学上门拜访，他告诉基宇，自己在一个有钱人家里给他们的女儿做家教，太太是一个头脑简单出手又阔绰的女人，因为自己要出国留学，所以将家教的职位暂时转交给基宇。\n就这样，基宇来到了朴社长（李善均 饰）家中，并且见到了他的太太（赵汝贞 饰），没过多久，基宇的妹妹和父母也如同寄生虫一般的进入了朴社长家里工作。然而，他们的野心并没有止步于此，基宇更是和大小姐坠入了爱河。随着时间的推移，朴社长家里隐藏的秘密渐渐浮出了水面。",
+    "rating": {
+      "value": 8.8,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1817154309",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27010768/",
+        "text": "与《燃烧》相同，反应了贫富阶级的差异和对立，揭露了底层社会的绝望和无奈；但是与《燃烧》不同的是，片子里的富人家庭并没有做错任何事情，即使是对于父亲基泽身体异味的吐槽也是在情理之中，而且在危急时刻优先保护妻儿离开现场本也无可厚非。片中有几处剧情经不起推敲，略显牵强，比如为什么为了躲债会甘愿住在暗无天日的地下室里数年，前管家有正当职业，收入应该也不低，两个人一起努力工作还债总好过这种人不人鬼不鬼的生活..."
+      },
+      {
+        "source_id": "1895118981",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27010768/",
+        "text": "穷人能言擅骗，个个骗术精湛，有此骗术及演技，还用住在地下室？富人幼稚可欺，全家单纯无脑，被人卖了帮数钱，真能住上大别墅？看完但觉很假，穷富两头都不真实，倒是想起郭德纲的口头禅：穷生奸计，富长良心。"
+      },
+      {
+        "source_id": "1566208102",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27010768/",
+        "text": "这部电影最伟大的地方就是，有钱人实际上是什么都没做错的，夫妻恩爱，儿女喜人，没有出轨，没有冷暴力，没有虐待儿童，对司机、佣人也大方不抠门，他们真的真的善良单纯，但是你就是忍不住恨他们，恨他们，恨他们。"
+      },
+      {
+        "source_id": "1850436389",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27010768/",
+        "text": "沐浴庭院里的阳光就能进化成人，呼吸暗室里的空气只会走肉如鬼。抱上贫穷的石头终生无法脱手，染上廉价的气味永世不能消除。蜷缩地下的臭虫，用药剂开窗替自己杀菌；位居高处的宿主，用金钱雇人给自己消毒。富人吸着穷人的血高升，穷人寄在富人的屋苟活，人鬼同处一室分享食物，虫兽寄生一体发育恩仇。"
+      },
+      {
+        "source_id": "1831208288",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27010768/",
+        "text": "我先来第一瓢凉水吧，富人的形象太简单了，富人很傻吗？😄"
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "27622447",
+      "url": "https://movie.douban.com/subject/27622447/",
+      "retrieved_at": "2026-12-17T06:07:04.086236+00:00",
+      "method": "offline",
+      "sha256": "328e8ef199f667031895884ae689000215939ea71467498dbd367e7ffe6e90e5",
+      "bytes": 144256,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "小偷家族 万引き家族",
+    "year": 2018,
+    "releases": [
+      {
+        "date": "2018-08-03",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2018-05-13",
+        "label": "戛纳电影节",
+        "kind": "电影节"
+      },
+      {
+        "date": "2018-06-08",
+        "label": "日本",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "是枝裕和"
+    ],
+    "genres": [
+      "剧情",
+      "家庭",
+      "犯罪"
+    ],
+    "summary": "东京的都市丛林中央，残存着一栋古旧寒酸的老房子，这里局促地生活着柴田一家五口人。在工地当临时工的男人阿治（Lily Franky 饰）经常带着儿子祥太（城桧吏 饰）到超市盗窃生活用品，这一天，他们回家路上遇到了独自待在户外的四岁女孩由里（佐佐木美结 饰）。妻子信代（安藤樱 饰）起初极力主张将女孩送回父母身边，但当看到女孩原生家庭的状况时又心生恻隐。原本柴田家就靠着老奶奶初枝（树木希林 饰）的养老金度日，而今多了一口人，自然更艰辛了几分。包括信代的妹妹亚纪（松冈茉优 饰）在内，虽然一家人游走在贫困和违法的边缘，但笃深的羁绊将他们紧紧联系在一起，使他们的心不会随着冰冷的都市而寒冷下去……\n本片荣获第71届戛纳电影节金棕榈",
+    "rating": {
+      "value": 8.7,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "1424123002",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27622447/",
+        "text": "或是被第三者插足，或是不受父母待见，或是被辞退，或是父母根本不想把Ta生下来……这群被抛弃的人们，却共同组成了最温馨、最和睦、最融洽、最可爱的家庭。\n他们或是失业，或是工伤，或是以偷窃维持生计，或是在风俗店工作，他们生活在社会的最底层，他们缺少物质财富，精神生活却无比充实。\n他们每个人之间都没有血缘关系，但每个人都比原来的家庭过得更加快乐。\n结婚不意味着幸福，被丈夫抛弃也能子孙满堂；\n生了孩子不一..."
+      },
+      {
+        "source_id": "1425072850",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27622447/",
+        "text": "安藤樱那场在警察局双手不停抹眼泪的戏，演技大爆炸，可以说是年度最佳哭戏！"
+      },
+      {
+        "source_id": "1398555180",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27622447/",
+        "text": "最费力的成长留在树上的只有壳，最狰狞的伤口留在皮肤的只有疤。最动人的烟火绽在空中看不到，最深沉的感谢飘进风中听不清。你教我食物最美味的吃法，却教我获得食物最羞耻的手法；我学会祈祷最灵验的手势，也学会用来祈祷最不齿的心愿。我在商店里偷换掉童年，你在泥土里掩埋了伤疤，而我们组成了家。"
+      },
+      {
+        "source_id": "1373594661",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27622447/",
+        "text": "如果说爱你，还打你，那一定是说谎；如果爱你，就会像安藤樱一样紧紧抱住你。（沉溺于安藤樱的美色无法自拔"
+      },
+      {
+        "source_id": "1425214920",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/27622447/",
+        "text": "这家庭成员的关系如此戏剧又如此恬淡。奶奶一边说，血缘真是挣不破啊，一边看着海边毫无血缘关系的“家人”快乐的玩耍，家庭的意义、基础、决定性的根底到底是什么呢？镜头下没有高楼大厦、流光溢彩，一群人鼠蚁般生活在逼仄的房间里，冬天瑟瑟发抖，夏天汗水岑岑，吃偷来的食物，用偷来的香波。温暖来自于哪里？援交客人的拥抱和眼泪，教孩子叫自己一声爸爸，一家人齐整地在屋檐下仰望烟花，一座座小小孤岛连得成大陆吗？他们一家..."
+      }
+    ]
+  },
+  {
+    "source": {
+      "site": "douban_movie",
+      "subject_id": "37154591",
+      "url": "https://movie.douban.com/subject/37154591/",
+      "retrieved_at": "2026-12-17T05:26:49.086384+00:00",
+      "method": "offline",
+      "sha256": "1a3f8cff5044d5dc5c20217c708c29260378d1a21c36c5dce8661e52c77537a7",
+      "bytes": 152740,
+      "time_source": "file_mtime_utc"
+    },
+    "title": "泥面人 Clayface",
+    "year": 2026,
+    "releases": [
+      {
+        "date": "2026-11-27",
+        "label": "中国大陆",
+        "kind": "地区"
+      },
+      {
+        "date": "2026-10-22",
+        "label": "澳大利亚",
+        "kind": "地区"
+      },
+      {
+        "date": "2026-10-23",
+        "label": "美国",
+        "kind": "地区"
+      }
+    ],
+    "directors": [
+      "詹姆斯·瓦特金斯"
+    ],
+    "genres": [
+      "科幻",
+      "惊悚",
+      "恐怖",
+      "犯罪"
+    ],
+    "summary": "马特·哈根（汤姆·里斯·哈里斯 饰）曾是哥谭街头一个出身平凡的少年，一路飞升为好莱坞当红巨星，却因当地黑帮头目的残暴行径惨遭毁容，星途戛然而止。马特被团队抛弃，一无所有之时，一种前沿疗法竟奇迹般帮他恢复了容貌…… 但也出乎意料地影响了他的心智，令他一步步走上了一条摧毁一切的复仇之路。",
+    "rating": {
+      "value": 7.6,
+      "worst": 2,
+      "best": 10,
+      "source": "JSON-LD aggregateRating"
+    },
+    "comments": [
+      {
+        "source_id": "4971100282",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/37154591/",
+        "text": "DC可凭此片在我这里领取半年免喷权"
+      },
+      {
+        "source_id": "4978613805",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/37154591/",
+        "text": "在哥谭最惨的事情，就是当个好警察"
+      },
+      {
+        "source_id": "4971490197",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/37154591/",
+        "text": "好消息：DCU最佳，坏消息：班里一共就三个学生，且另外两个还是近亲繁殖。"
+      },
+      {
+        "source_id": "4967731469",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/37154591/",
+        "text": "看过最浪漫的body horror，爱恨到极致时骨血拆塑肉身相融的渴望竟可以被如此精准地具像化。以及Tom Harries单看脸一般，但电影动态帅得吓人，在歌舞厅人潮中心挥手时简直呼风唤雨，恍若鬼神……"
+      },
+      {
+        "source_id": "5000477228",
+        "source": "douban_movie",
+        "source_url": "https://movie.douban.com/subject/37154591/",
+        "text": "女主未婚夫碰上男小三简直无妄之灾"
+      }
+    ]
+  }
+]

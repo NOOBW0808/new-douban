@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1430" viewBox="0 0 1880 1430">
+  <rect x="0" y="0" width="1880" height="1430" fill="#f6f9fc" stroke="none" stroke-width="1.6" />
+  <text x="44" y="47" fill="#23354b" font-size="23" font-family="Helvetica, Arial, sans-serif" font-weight="bold">NEW DOUBAN    /    P16</text>
+  <text x="800" y="46" fill="#23354b" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold">20 TABLES     24 FOREIGN KEYS</text>
+  <text x="1180" y="46" fill="#23354b" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">1   required parent</text>
+  <text x="1380" y="46" fill="#23354b" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">0..*   optional children</text>
+  <text x="1630" y="46" fill="#23354b" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">0..1   optional score</text>
+  <rect x="45" y="89" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="45" y="89" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="57" y="114" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">directors</text>
+  <text x="57" y="153" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   director_id</text>
+  <text x="57" y="180" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">name may repeat</text>
+  <rect x="410" y="89" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="410" y="89" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="422" y="114" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">tags</text>
+  <text x="422" y="153" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   tag_id</text>
+  <text x="422" y="180" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">UK   name</text>
+  <rect x="800" y="89" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="800" y="89" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="812" y="114" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">source_snapshots</text>
+  <text x="812" y="153" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   snapshot_id</text>
+  <text x="812" y="180" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   work_id</text>
+  <rect x="1300" y="89" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="1300" y="89" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="1312" y="114" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">source_ratings</text>
+  <text x="1312" y="153" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   snapshot_id</text>
+  <text x="1312" y="180" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   snapshot_id</text>
+  <rect x="45" y="334" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="45" y="334" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="57" y="359" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">work_directors</text>
+  <text x="57" y="398" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   snapshot_id, director_id</text>
+  <text x="57" y="425" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   snapshot_id, director_id</text>
+  <rect x="410" y="334" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="410" y="334" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="422" y="359" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">work_tags</text>
+  <text x="422" y="398" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   snapshot_id, tag_id</text>
+  <text x="422" y="425" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   snapshot_id, tag_id</text>
+  <rect x="1180" y="334" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="1180" y="334" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="1192" y="359" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">work_releases</text>
+  <text x="1192" y="398" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   snapshot_id, position</text>
+  <text x="1192" y="425" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   snapshot_id</text>
+  <rect x="1540" y="334" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="1540" y="334" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="1552" y="359" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">source_comments</text>
+  <text x="1552" y="398" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   snapshot_id, source_id</text>
+  <text x="1552" y="425" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   snapshot_id</text>
+  <rect x="800" y="432" width="280" height="112" fill="white" stroke="#175f62" stroke-width="1.6" />
+  <rect x="800" y="432" width="280" height="36" fill="#175f62" stroke="none" stroke-width="1.6" />
+  <text x="812" y="457" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">works</text>
+  <text x="812" y="496" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   work_id</text>
+  <text x="812" y="523" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">UK   site, subject_id</text>
+  <rect x="45" y="729" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="45" y="729" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="57" y="754" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">list_items</text>
+  <text x="57" y="793" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   playlist_id, work_id</text>
+  <text x="57" y="820" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   playlist_id, work_id</text>
+  <rect x="410" y="729" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="410" y="729" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="422" y="754" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">work_statuses</text>
+  <text x="422" y="793" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   user_id, work_id</text>
+  <text x="422" y="820" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   user_id, work_id</text>
+  <rect x="800" y="729" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="800" y="729" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="812" y="754" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">ratings</text>
+  <text x="812" y="793" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   user_id, work_id</text>
+  <text x="812" y="820" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   user_id, work_id</text>
+  <rect x="1170" y="729" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="1170" y="729" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="1182" y="754" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">reviews</text>
+  <text x="1182" y="793" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   review_id</text>
+  <text x="1182" y="820" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   user_id, work_id</text>
+  <rect x="1540" y="729" width="280" height="112" fill="white" stroke="#6b4879" stroke-width="1.6" />
+  <rect x="1540" y="729" width="280" height="36" fill="#6b4879" stroke="none" stroke-width="1.6" />
+  <text x="1552" y="754" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">review_history</text>
+  <text x="1552" y="793" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   publication_seq, version_seq</text>
+  <text x="1552" y="820" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   publication_seq</text>
+  <rect x="45" y="969" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="45" y="969" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="57" y="994" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">playlists</text>
+  <text x="57" y="1033" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   playlist_id</text>
+  <text x="57" y="1053" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   owner_id</text>
+  <text x="57" y="1072" fill="#23354b" font-size="14" font-family="Helvetica, Arial, sans-serif" font-weight="normal">UK   owner_id, playlist_key(name)</text>
+  <rect x="800" y="969" width="280" height="112" fill="white" stroke="#6b4879" stroke-width="1.6" />
+  <rect x="800" y="969" width="280" height="36" fill="#6b4879" stroke="none" stroke-width="1.6" />
+  <text x="812" y="994" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">rating_history</text>
+  <text x="812" y="1033" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   publication_seq, version_seq</text>
+  <text x="812" y="1060" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   publication_seq</text>
+  <rect x="1540" y="969" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="1540" y="969" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="1552" y="994" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">review_likes</text>
+  <text x="1552" y="1033" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   user_id, review_id</text>
+  <text x="1552" y="1060" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   user_id, review_id</text>
+  <rect x="800" y="1274" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="800" y="1274" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="812" y="1299" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">users</text>
+  <text x="812" y="1338" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   user_id</text>
+  <text x="812" y="1365" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">UK   lower(username) [ICU]</text>
+  <rect x="210" y="1274" width="280" height="112" fill="white" stroke="#264970" stroke-width="1.6" />
+  <rect x="210" y="1274" width="280" height="36" fill="#264970" stroke="none" stroke-width="1.6" />
+  <text x="222" y="1299" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">auth_sessions</text>
+  <text x="222" y="1338" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   token_hash</text>
+  <text x="222" y="1365" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   user_id</text>
+  <rect x="1390" y="1274" width="280" height="112" fill="white" stroke="#6b4879" stroke-width="1.6" />
+  <rect x="1390" y="1274" width="280" height="36" fill="#6b4879" stroke="none" stroke-width="1.6" />
+  <text x="1402" y="1299" fill="white" font-size="20" font-family="Helvetica, Arial, sans-serif" font-weight="bold">follow_periods</text>
+  <text x="1402" y="1338" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">PK   start_seq</text>
+  <text x="1402" y="1365" fill="#23354b" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">FK   follower_id, followed_id</text>
+  <polyline points="150,201 150,334" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_directors.director_id" data-target="directors.director_id">
+    <title>work_directors.director_id -&gt; directors.director_id</title>
+  </polyline>
+  <text x="157" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="157" y="326" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="520,201 520,334" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_tags.tag_id" data-target="tags.tag_id">
+    <title>work_tags.tag_id -&gt; tags.tag_id</title>
+  </polyline>
+  <text x="527" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="527" y="326" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="830,201 830,246 245,246 245,334" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_directors.snapshot_id" data-target="source_snapshots.snapshot_id">
+    <title>work_directors.snapshot_id -&gt; source_snapshots.snapshot_id</title>
+  </polyline>
+  <text x="837" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="252" y="326" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="890,201 890,290 605,290 605,334" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_tags.snapshot_id" data-target="source_snapshots.snapshot_id">
+    <title>work_tags.snapshot_id -&gt; source_snapshots.snapshot_id</title>
+  </polyline>
+  <text x="897" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="612" y="326" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="990,201 990,290 1320,290 1320,334" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_releases.snapshot_id" data-target="source_snapshots.snapshot_id">
+    <title>work_releases.snapshot_id -&gt; source_snapshots.snapshot_id</title>
+  </polyline>
+  <text x="997" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1327" y="326" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1050,201 1050,246 1680,246 1680,334" stroke="#446680" fill="none" stroke-width="2.5" data-fk="source_comments.snapshot_id" data-target="source_snapshots.snapshot_id">
+    <title>source_comments.snapshot_id -&gt; source_snapshots.snapshot_id</title>
+  </polyline>
+  <text x="1057" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1687" y="326" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1080,145 1300,145" stroke="#446680" fill="none" stroke-width="2.5" data-fk="source_ratings.snapshot_id" data-target="source_snapshots.snapshot_id">
+    <title>source_ratings.snapshot_id -&gt; source_snapshots.snapshot_id</title>
+  </polyline>
+  <text x="1089" y="138" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1265" y="138" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..1</text>
+  <polyline points="940,432 940,201" stroke="#446680" fill="none" stroke-width="2.5" data-fk="source_snapshots.work_id" data-target="works.work_id">
+    <title>source_snapshots.work_id -&gt; works.work_id</title>
+  </polyline>
+  <text x="947" y="424" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="947" y="221" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="830,544 830,590 185,590 185,729" stroke="#446680" fill="none" stroke-width="2.5" data-fk="list_items.work_id" data-target="works.work_id">
+    <title>list_items.work_id -&gt; works.work_id</title>
+  </polyline>
+  <text x="837" y="564" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="192" y="721" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="885,544 885,638 550,638 550,729" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_statuses.work_id" data-target="works.work_id">
+    <title>work_statuses.work_id -&gt; works.work_id</title>
+  </polyline>
+  <text x="892" y="564" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="557" y="721" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="940,544 940,729" stroke="#446680" fill="none" stroke-width="2.5" data-fk="ratings.work_id" data-target="works.work_id">
+    <title>ratings.work_id -&gt; works.work_id</title>
+  </polyline>
+  <text x="947" y="564" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="947" y="721" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1040,544 1040,590 1310,590 1310,729" stroke="#446680" fill="none" stroke-width="2.5" data-fk="reviews.work_id" data-target="works.work_id">
+    <title>reviews.work_id -&gt; works.work_id</title>
+  </polyline>
+  <text x="1047" y="564" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1317" y="721" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="185,969 185,841" stroke="#8d4376" fill="none" stroke-width="2.5" data-fk="list_items.playlist_id" data-target="playlists.playlist_id">
+    <title>list_items.playlist_id -&gt; playlists.playlist_id</title>
+  </polyline>
+  <text x="192" y="961" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="192" y="861" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="940,841 940,969" stroke="#8d4376" fill="none" stroke-width="2.5" data-fk="rating_history.publication_seq" data-target="ratings.publication_seq">
+    <title>rating_history.publication_seq -&gt; ratings.publication_seq</title>
+  </polyline>
+  <text x="947" y="861" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="947" y="961" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1450,785 1540,785" stroke="#8d4376" fill="none" stroke-width="2.5" data-fk="review_history.publication_seq" data-target="reviews.publication_seq">
+    <title>review_history.publication_seq -&gt; reviews.publication_seq</title>
+  </polyline>
+  <text x="1459" y="778" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1505" y="778" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1380,841 1380,901 1680,901 1680,969" stroke="#8d4376" fill="none" stroke-width="2.5" data-fk="review_likes.review_id" data-target="reviews.review_id">
+    <title>review_likes.review_id -&gt; reviews.review_id</title>
+  </polyline>
+  <text x="1387" y="861" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1687" y="961" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="825,1274 825,1210 185,1210 185,1081" stroke="#446680" fill="none" stroke-width="2.5" data-fk="playlists.owner_id" data-target="users.user_id">
+    <title>playlists.owner_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="832" y="1266" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="192" y="1101" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="880,1274 880,1170 550,1170 550,841" stroke="#446680" fill="none" stroke-width="2.5" data-fk="work_statuses.user_id" data-target="users.user_id">
+    <title>work_statuses.user_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="887" y="1266" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="557" y="861" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="925,1274 925,1120 740,1120 740,896 845,896 845,841" stroke="#446680" fill="none" stroke-width="2.5" data-fk="ratings.user_id" data-target="users.user_id">
+    <title>ratings.user_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="932" y="1266" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="852" y="861" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="990,1274 990,1130 1250,1130 1250,841" stroke="#446680" fill="none" stroke-width="2.5" data-fk="reviews.user_id" data-target="users.user_id">
+    <title>reviews.user_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="997" y="1266" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1257" y="861" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1050,1274 1050,1180 1680,1180 1680,1081" stroke="#446680" fill="none" stroke-width="2.5" data-fk="review_likes.user_id" data-target="users.user_id">
+    <title>review_likes.user_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="1057" y="1266" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1687" y="1101" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="800,1330 490,1330" stroke="#8d4376" fill="none" stroke-width="2.5" data-fk="auth_sessions.user_id" data-target="users.user_id">
+    <title>auth_sessions.user_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="783" y="1323" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="497" y="1323" fill="#8d4376" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1080,1310 1390,1310" stroke="#446680" fill="none" stroke-width="2.5" data-fk="follow_periods.follower_id" data-target="users.user_id">
+    <title>follow_periods.follower_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="1089" y="1303" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1355" y="1303" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <polyline points="1080,1365 1390,1365" stroke="#446680" fill="none" stroke-width="2.5" data-fk="follow_periods.followed_id" data-target="users.user_id">
+    <title>follow_periods.followed_id -&gt; users.user_id</title>
+  </polyline>
+  <text x="1089" y="1358" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+  <text x="1355" y="1358" fill="#446680" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="bold">0..*</text>
+  <text x="1195" y="1300" fill="#23354b" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">follower_id</text>
+  <text x="1195" y="1355" fill="#23354b" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">followed_id</text>
+  <text x="1240" y="496" fill="#23354b" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold">ON DELETE</text>
+  <text x="1380" y="496" fill="#446680" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold">RESTRICT</text>
+  <text x="1508" y="496" fill="#8d4376" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold">CASCADE</text>
+  <text x="1240" y="527" fill="#23354b" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">History FK targets the unique publication_seq.</text>
+</svg>
