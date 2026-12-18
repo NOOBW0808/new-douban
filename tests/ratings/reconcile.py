@@ -1,5 +1,7 @@
 """Independent T6 calculation. Use only committed rating detail for the oracle."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from threading import Barrier
 from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction
 
@@ -110,7 +112,31 @@ def sample():
         yield a, b, c
 
 
+def mixed_writes():
+    with sample() as (a, b, c), ThreadPoolExecutor(3) as pool:
+        def vote(user, stars):
+            response = user.post(VOTES, json={"stars": stars})
+            assert response.status_code == 201
+            return f"{VOTES}/{response.json()['rating']['publication_seq']}"
+
+        first, second = vote(a, 5), vote(b, 2)
+        gate = Barrier(3, timeout=10)
+
+        def submit(action):
+            gate.wait()
+            return action().status_code
+
+        futures = [pool.submit(submit, action) for action in (
+            lambda: a.patch(first, json={"stars": 1}),
+            lambda: b.delete(second),
+            lambda: c.post(VOTES, json={"stars": 5}),
+        )]
+        assert [f.result() for f in futures] == [200, 200, 201]
+        step("并发改删增", ([(1, 1), (3, 5)], 2, 6, 3, [1, 0, 0, 0, 1], "3.0"))
+
+
 def run():
+    mixed_writes()
     with sample() as (a, b, _):
         step("0 初查", EMPTY)
         first = step("1 甲5", FIVE, a.post(VOTES, json={"stars": 5}), 201)

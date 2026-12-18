@@ -51,6 +51,8 @@ CREATE TABLE source_snapshots (
     UNIQUE (work_id, version_no)
 );
 CREATE INDEX snapshots_title ON source_snapshots (title, work_id);
+CREATE INDEX snapshots_chars ON source_snapshots USING gin
+    (string_to_array(lower(normalize(title, NFC)), NULL));
 CREATE TABLE work_releases (
     snapshot_id bigint NOT NULL REFERENCES source_snapshots ON DELETE RESTRICT,
     position integer NOT NULL CHECK (position > 0),

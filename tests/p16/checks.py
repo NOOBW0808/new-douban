@@ -147,7 +147,20 @@ def checks():
         assert snapshot(db)[1:] == current[1:]
         assert db.execute("SELECT user_id,work_id,stars,publication_seq,created_at,updated_at FROM ratings ORDER BY 1,2").fetchall() == [r[:5]+r[6:] for r in current[0]]
         db.execute("DELETE FROM review_likes")
+        assert db.execute("SELECT to_regclass('public.snapshots_chars')").fetchone() == (None,)
+        preserved = snapshot(db)
     provision("p15")
+    provision("p15")
+    definitions = []
+    for profile in ("m4", "p15"):
+        with connect(profile, "owner") as db:
+            definitions.append(db.execute("""SELECT indexdef FROM pg_indexes
+                WHERE schemaname='public' AND tablename='source_snapshots'
+                AND indexname='snapshots_chars'""").fetchone()[0])
+            if profile == "p15":
+                assert snapshot(db) == preserved
+    assert definitions[0] == definitions[1] and "USING gin" in definitions[0]
+    print("PASS fresh and twice upgraded search index", definitions[0])
     for profile in ("m4","p15"):
         check_sql(profile)
     check_http()
@@ -227,3 +240,67 @@ def check_seed():
             assert detail["stats"]==item["stats"]
             assert detail["stats"]["rating_count"]==2 and detail["stats"]["star_sum"]==raw[wid]
         print("PASS seed",initial,"repeat",again,"40 details and ranking, 40 source scores + 200 comments preserved")
+
+
+def check_batches(scratch):
+    import json
+    from unittest import TestCase
+    from scripts.import_data import BASELINE, ImportMismatch, counts, main
+    from scripts.local_db import provision
+    from tests.import_check import movie, state
+    from tests.startup_check import main as startup
+
+    path = scratch / "追加.json"
+    args = ["--batch", str(path)]
+    case = TestCase()
+
+    def batch(*rows):
+        path.write_text(json.dumps(rows, ensure_ascii=False, default=float), encoding="utf8")
+        main(args)
+
+    # Use an isolated installation for this scenario, including its own HTTP check.
+    from unittest.mock import patch
+    from app import settings
+    from scripts import local_db
+    home = scratch / "batch"
+    with patch.object(settings, "HOME", home), patch.object(local_db, "HOME", home), \
+            patch.object(local_db, "DATA", home / "pgdata"):
+        local_db.start()
+        try:
+            provision("real")
+            main()
+            with connect("real") as db:
+                assert counts(db) == BASELINE
+                before = state(db)
+                first = movie(99001, "追加影片")
+                second = movie(99001, "追加影片新版")
+                for bad in (None, {}, dict(second, directors=[123]), dict(second, year=99999)):
+                    with case.assertRaisesRegex(ImportMismatch, "row 2"):
+                        batch(first, bad)
+                    assert state(db) == before
+                for invalid in ("[]", "{}", "[", "[NaN]"):
+                    path.write_text(invalid, encoding="utf8")
+                    with case.assertRaises(ImportMismatch):
+                        main(args)
+                batch(first, second)
+                after = state(db)
+                assert counts(db)[:2] == (41, 42)
+                batch(second, first)
+                assert state(db) == after
+            local_db.control("-m", "fast", "-w", "stop")
+            local_db.start()
+            provision("real")
+            main()
+            from scripts.seed_demo import seed_demo
+            with connect("real", "owner") as owner:
+                assert seed_demo(owner) == dict(users=2, ratings=80, reviews=80)
+                assert seed_demo(owner) == dict(users=0, ratings=0, reviews=0)
+            startup()
+            with connect("real") as db:
+                assert state(db) == after
+            with TestClient(create_app(profile="real")) as client:
+                items = client.get("/api/works", params={"q": "追加影片"}).json()["items"]
+                assert [item["title"] for item in items] == ["追加影片新版"]
+            print("PASS invalid JSON, atomic rollback, append, replay, reboot and seed")
+        finally:
+            local_db.control("-m", "fast", "-w", "stop")

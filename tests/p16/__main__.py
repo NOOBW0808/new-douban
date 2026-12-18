@@ -29,8 +29,14 @@ def run(out, scratch):
         with (out/"import.log").open("x", encoding="utf8") as log, redirect_stdout(log):
             load_movies()
             load_movies()
+        # Only this runner's disposable real profile may receive synthetic batches.
+        from tests.p16.checks import check_batches
+        with (out/"batches.log").open("x", encoding="utf8") as log, redirect_stdout(log):
+            check_batches(scratch)
+        print("PASS batch import, replay and restart")
         for profile, module in [
-            (None,"source_check"), (None,"import_check"), (None,"common_check"), ("p08","auth"), ("p07","catalog"), ("p10","community"), ("p11","social"),
+            (None,"source_check"), (None,"import_check"), (None,"common_check"),
+            (None,"startup_check"), (None,"test_seed_demo"), ("p08","auth"), ("p07","catalog"), ("p10","community"), ("p11","social"),
             ("p09","ratings.write"), ("p09","ratings.ranking"), ("p09","ratings.reconcile"),
             (None,"m2_check"), (None,"m3_check"), ("p13a","acceptance"), (None,"sql.run")
         ]:

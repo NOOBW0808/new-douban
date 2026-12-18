@@ -2,6 +2,7 @@
 from decimal import Decimal
 
 from app.db import lock_accounts
+from app.ratings import _RANKINGS
 from app.settings import connect
 from scripts.import_data import load_batch
 from tests.fixtures import check, reset
@@ -45,6 +46,17 @@ def run(browser):
     get(browser, BOARD, 422, json={})
     get(browser, X + "/stats?limit=1", 422)
     get(browser, "/api/works/0/stats", 422)
+
+    # Neighbouring fractions round to the same numeric average. The smaller
+    # denominator has the higher mean, so a rounded tie would reverse them.
+    with connect("p09", "owner") as db, db.transaction(force_rollback=True):
+        db.execute("CREATE TEMP TABLE work_rating_stats AS SELECT * FROM public.work_rating_stats")
+        db.execute("""UPDATE pg_temp.work_rating_stats SET
+            rating_count=9000000000000000000::bigint + work_id,
+            star_sum=9000000000000000001::bigint + work_id""")
+        db.execute("SET LOCAL search_path=pg_temp,pg_catalog,public")
+        assert [(r[0], r[-1]) for r in db.execute(_RANKINGS, (2, 0))] == [(1, 1), (2, 2)]
+        print("PASS distinct means near bigint limit")
 
     setup_board()
     page = get(browser, BOARD)

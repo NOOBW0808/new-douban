@@ -264,7 +264,7 @@ PK 表示主键，FK 表示外键，UK 标出部分唯一键。每个子行必�
 
 ## 五、完整性、写入和删除
 
-**导入与来源。** 一个批次使用一个事务，按 `(site,subject_id)` 定位并锁作品。相同作品和页面摘要重放必须逐项相同，否则回滚核查。新摘要才追加本片下一版。先检查字段，再核对快照有一份原分和至少一条日期、导演署名、类型及示例短评，各数组序位从 1 连续。外键只能保证引用的父项存在，子项齐全由导入器验证。只有完成对账的版本才能提交，列表、关键词和类型筛选都基于最大已提交 version_no。该值表示本地收录次序，无法证明官方新旧。
+**导入与来源。** 一个批次使用一个事务，按 `(site,subject_id)` 定位并锁作品。相同作品和页面摘要重放必须逐项相同，否则回滚核查。新摘要才追加本片下一版。先检查字段，再核对快照有一份原分和至少一条日期、导演署名、类型及示例短评，各数组序位从 1 连续。外键只能保证引用的父项存在，子项齐全由导入器验证。只有完成对账的版本才能提交，列表、关键词和类型筛选都基于最大已提交完整 version_no。该值表示本地收录次序，无法证明官方新旧。
 
 | 清洗值 | 入库路径与核查 |
 |---|---|
@@ -299,6 +299,7 @@ PK 表示主键，FK 表示外键，UK 标出部分唯一键。每个子行必�
 |---|---|---|
 | auth_sessions(user_id) | 按账号定位已有会话 | token_hash 主键适合单次鉴权 |
 | source_snapshots(title,work_id) | 原文精确片名查找、片名和编号正序 | (work_id,version_no) 可倒扫本片末版，未按片名排列 |
+| snapshots_chars（GIN） | NFC、小写后按单字符拆分，数组包含运算 `@>` | 普通 B-tree 无法按片名中间的字符定位，候选仍需核对顺序和重复次数 |
 | users_username_ci | lower(username COLLATE "und-x-icu") 唯一 | 判重与登录忽略大小写 |
 | playlists_owner_name_key | owner_id 与 playlist_key(name) 联合唯一 | 仅同一创建者去首尾空白后不得重名 |
 | work_tags(tag_id,snapshot_id) | 按类型反查快照，再限各片末版 | 主键以快照开头，用于由片查类型 |
@@ -314,9 +315,7 @@ PK 表示主键，FK 表示外键，UK 标出部分唯一键。每个子行必�
 
 类型名称和各快照的署名、上映、类型及短评顺序由唯一键或主键索引支持。个人标记按 work_statuses 联合主键的首列查询。
 
-**检索与统计**　[执行计划实验代码](../tests/catalog_plans.py)可比较原查询、字符数组 GIN 候选与局部聚合。当前使用原片名子串复核和统一统计视图。
-
-早期查询计划核对使用同批 40 部影片。关键词“比尔”命中 1 部，动作标签命中 7 部。两次都顺序扫描快照并排序选版。标签条件另顺序扫描 104 条关联，保留 7 条。原片名索引与规范化后包含检索的表达式不同。反查索引的首列符合标签过滤方向，当前小样本未选用该索引。完整性检查对四类子表分别执行 40 次，数据增多后宜复测其扫描量与行数估计。
+**检索与统计**　空词使用 `LATEST`。非空词用 `string_to_array(lower(normalize(title, NFC)), NULL)` 建 GIN 表达式索引，单个汉字也可形成索引条件。字符包含只能缩小候选范围，例如“河银”也含有“银河”的全部字符。应用用 `strpos` 复核，再确保候选完整且没有更新的完整版本。新版的片名和标签不参与这个排除条件，避免旧标题漏出。榜单沿用统一统计视图。见[实测结果](query-plans.md)和[实验代码](../tests/catalog_plans.py)。
 
 ## 七、统计与一致性
 
@@ -370,18 +369,22 @@ Q1 至 Q4 把来源资料已经完整入库作为前提，便于在 psql 逐段�
 
 ### Q1 · 作品列表、检索和类型筛选
 
-输入词先去首尾空白并转 NFC。类型号数组为空时不限制，否则必须命中所有去重后的类型，未知编号导致空集。先选末版再匹配，避免旧版标题误命中。strpos 按普通文本处理百分号、下划线和反斜杠，无结果返回空集合。
+输入词先去首尾空白并转 NFC。类型号数组为空时不限制，否则必须命中所有去重后的类型，未知编号导致空集。以下示例假设全部快照完整，应用另对候选和更高版本检查四组子项。空词在应用中走独立列表查询。strpos 按普通文本处理百分号、下划线和反斜杠，无结果返回空集合。
 
 ```sql
-WITH last_version AS (
-  SELECT DISTINCT ON (work_id) work_id, snapshot_id, title, year
-  FROM source_snapshots ORDER BY work_id, version_no DESC
-), p AS (
+WITH p AS (
   SELECT lower(:'q'::text) AS q, :'tag_ids'::bigint[] AS ids
 )
 SELECT s.work_id, s.title, s.year
-FROM last_version s CROSS JOIN p
-WHERE (p.q = '' OR strpos(lower(normalize(s.title, NFC)), p.q) > 0)
+FROM source_snapshots s CROSS JOIN p
+WHERE (p.q = '' OR (
+    string_to_array(lower(normalize(s.title, NFC)), NULL) @> string_to_array(p.q, NULL)
+    AND strpos(lower(normalize(s.title, NFC)), p.q) > 0
+  ))
+  AND NOT EXISTS (
+    SELECT FROM source_snapshots newer
+    WHERE newer.work_id = s.work_id AND newer.version_no > s.version_no
+  )
   AND NOT EXISTS (
     SELECT FROM unnest(p.ids) wanted(tag_id)
     WHERE NOT EXISTS (
@@ -455,23 +458,27 @@ WHERE f.followed_id = :'user_id'::bigint ORDER BY u.user_id;
 
 ### Q4 · 评分核对和榜单
 
-先查明细与视图。榜单按精确分数比较，名次等于精确均分更高或均分相同且票数更多的影片数加一，同名次再按作品号排序。用 numeric 交叉乘避免整数乘积溢出和除法舍入产生的假并列。此写法最坏需逐对比较，适合小样本复核。票数相同时，4.8、4.8、4.6 排 1、1、3，4.04 排在 4.00 之前，展示均为 4.0。先算全榜再分页。
+榜单只取有票影片。设两片票数为 n、m，不等的有理均分至少相差 1/(nm)。票数为正 bigint，差值大于 10⁻³⁸。将总星数转成 numeric，乘 10⁴⁰ 后用 `div` 做整数除法，即使均分非常接近，也能保持大小关系和相等关系。排序避开了展示分舍入和逐对比较。`rank()` 只按这个键和人数降序计算，作品号仅用于同名次的稳定分页。票数相同时，4.8、4.8、4.6 排 1、1、3。4.04 排在 4.00 之前，展示均为 4.0。
 
 ```sql
 SELECT user_id, stars FROM ratings WHERE work_id = :'work_id'::bigint ORDER BY user_id;
 SELECT * FROM work_rating_stats WHERE work_id = :'work_id'::bigint;
-WITH scored AS (
-  SELECT * FROM work_rating_stats WHERE rating_count > 0
+WITH ranked AS (
+  SELECT s.*, rank() OVER (
+    ORDER BY div(s.star_sum::numeric * 1e40::numeric, s.rating_count) DESC,
+             s.rating_count DESC
+  ) AS rank_no
+  FROM work_rating_stats s WHERE s.rating_count > 0
+), page AS (
+  SELECT * FROM ranked ORDER BY rank_no, work_id
+  LIMIT :'limit_n'::integer OFFSET :'offset_n'::bigint
 )
-SELECT s.*, card.title, card.year,
-       1 + (SELECT count(*) FROM scored h
-            WHERE (h.star_sum::numeric * s.rating_count, h.rating_count) >
-                  (s.star_sum::numeric * h.rating_count, s.rating_count)) AS rank_no
-FROM scored s JOIN LATERAL (
-  SELECT title, year FROM source_snapshots sv WHERE sv.work_id=s.work_id
+SELECT page.*, card.title, card.year
+FROM page LEFT JOIN LATERAL (
+  SELECT title, year FROM source_snapshots sv WHERE sv.work_id=page.work_id
   ORDER BY version_no DESC LIMIT 1
 ) card ON true
-ORDER BY rank_no, s.work_id LIMIT :'limit_n'::integer OFFSET :'offset_n'::bigint;
+ORDER BY page.rank_no, page.work_id;
 ```
 
 ### Q5 · 关注动态

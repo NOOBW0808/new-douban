@@ -1,16 +1,25 @@
 """Read-only catalog queries. All statements for a detail use one database snapshot."""
 
-# Positions are unique positive integers per snapshot. Equality with the maximum
-# requires at least one row and no gaps. Never filter by search terms before latest.
-COMPLETE = """
+# A positive unique position per snapshot makes count = max equivalent to 1..n.
+def _complete(alias):
+    assert alias in ("s", "newer")
+    return " AND ".join(
+        f"(SELECT count(*) = max(position) FROM {table} WHERE snapshot_id = {alias}.snapshot_id)"
+        for table in ("work_releases", "work_directors", "work_tags", "source_comments")
+    )
+
+
+COMPLETE = f"""
 WITH complete AS (
-    SELECT s.*
-    FROM source_snapshots s
-    WHERE (SELECT count(*) = max(position) FROM work_releases WHERE snapshot_id = s.snapshot_id)
-      AND (SELECT count(*) = max(position) FROM work_directors WHERE snapshot_id = s.snapshot_id)
-      AND (SELECT count(*) = max(position) FROM work_tags WHERE snapshot_id = s.snapshot_id)
-      AND (SELECT count(*) = max(position) FROM source_comments WHERE snapshot_id = s.snapshot_id)
+    SELECT s.* FROM source_snapshots s WHERE {_complete("s")}
 )
+"""
+
+# Use the (work_id, version_no) index for a single card, e.g. after ranking.
+LATEST_CARD = f"""
+    SELECT s.title, s.year FROM source_snapshots s
+    WHERE s.work_id = page.work_id AND {_complete("s")}
+    ORDER BY s.version_no DESC LIMIT 1
 """
 
 LATEST = COMPLETE + """
@@ -20,7 +29,7 @@ LATEST = COMPLETE + """
 )
 """
 
-PAGE = LATEST + """
+_PAGE_RESULTS = """
 , params AS (
     SELECT lower(%(q)s::text) AS q, %(tags)s::bigint[] AS ids
 ), matches AS (
@@ -44,6 +53,26 @@ SELECT count(*) AS total,
              LIMIT %(limit)s OFFSET %(offset)s) AS items
 FROM matches
 """
+
+PAGE = LATEST + _PAGE_RESULTS
+
+# The GIN filter ignores character order and multiplicity. _PAGE_RESULTS checks
+# literal substrings and tags. Any newer complete version vetoes an old hit,
+# even when the newer title or tags do not match.
+SEARCH = f"""
+WITH latest AS (
+    SELECT s.work_id, s.snapshot_id, s.title, s.year
+    FROM source_snapshots s
+    WHERE string_to_array(lower(normalize(s.title, NFC)), NULL)
+          @> string_to_array(lower(%(q)s::text), NULL)
+      AND {_complete("s")}
+      AND NOT EXISTS (
+          SELECT FROM source_snapshots newer
+          WHERE newer.work_id = s.work_id AND newer.version_no > s.version_no
+            AND {_complete("newer")}
+      )
+)
+""" + _PAGE_RESULTS
 
 TAGS = LATEST + """
 SELECT DISTINCT t.tag_id, t.name

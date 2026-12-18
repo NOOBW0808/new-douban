@@ -159,6 +159,11 @@ def search(client):
     page(client, [9], q="_")
     page(client, [10], q="\\")
     page(client, [12, 11], q=" Cafe\u0301\t")
+    with connect("p07", "owner") as db:
+        load_batch(db, [movie(9200 + i, t) for i, t in enumerate(("银河", "河银", "银银河", "银光河"))])
+    page(client, [13, 15], q="银河")
+    page(client, [15], q="银银")
+    page(client, [14], q="河银")
     print("PASS T3-G ranking, same-title ties, literal symbols and NFC")
 
 

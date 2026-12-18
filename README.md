@@ -45,7 +45,17 @@ Remove-Item Env:NEWDOUBAN_PROFILE -ErrorAction SilentlyContinue
 & $py -B -X utf8 -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-在另一个终端检查 `Invoke-RestMethod http://127.0.0.1:8000/health` 和 `(Invoke-RestMethod http://127.0.0.1:8000/api/works).total`，后者应为 40。网站默认使用 [real 配置](.env.example)。集群、随机端口与本地口令放在用户目录下，Windows 路径为 `%LOCALAPPDATA%\NewDouban\<项目路径摘要>`。移动项目或重新克隆会使用独立数据目录。
+在另一个终端检查 `Invoke-RestMethod http://127.0.0.1:8000/health` 和 `(Invoke-RestMethod http://127.0.0.1:8000/api/works).total`，初次导入后应有 40 部。网站默认使用 [real 配置](.env.example)。集群、随机端口与本地口令放在用户目录下，Windows 路径为 `%LOCALAPPDATA%\NewDouban\<项目路径摘要>`。移动项目或重新克隆会使用独立数据目录。
+
+## 追加电影或新版本
+
+先执行一次 `.\scripts\local.ps1 setup`。将清洗结果按 [样本文件](data/clean/movies.json) 的结构存为非空 JSON 数组，在项目根目录执行以下命令，将路径换成实际文件。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m scripts.import_data --batch .\movies-next.json
+```
+
+每条须包含来源、片名、年份、简介、原分以及非空的发行、导演、类型、来源短评数组。`source.sha256` 是原页面摘要，追加时由数据提供方给出。相同作品的新摘要按文件顺序追加版本，重复摘要逐字段核对后复用。任一行缺项、冲突或违反约束会让整批回滚。成功时输出版本、`new` 或 `reuse` 和提交总数。再次运行 `setup` 或 `run` 会复核内置样本并保留追加数据。
 
 ## 数据与规则
 
@@ -68,3 +78,5 @@ tests/     SQL 校验、接口、并发、升级和查询计划实验
 ## 测试
 
 运行 `.\scripts\local.ps1 test` 可执行隔离回归。测试代码包含离线来源解析与清洗、导入、账号、检索、评分、约束、统计、社区互动、并发与升级检查。来源解析也可单独执行 `python -B -X utf8 -m tests.source_check`，使用临时合成网页，不访问网络。新生成的结果写入仓库同级的 `NewDouban-materials/test-runs/`，终端显示完整位置。
+
+另运行 `python -B -X utf8 -m tests.catalog_plans` 可在临时库对照旧查询、检查实际索引路径，并从原始投票独立核对 10,040 部电影的名次。见[数据分布、耗时与适用范围](docs/query-plans.md)。

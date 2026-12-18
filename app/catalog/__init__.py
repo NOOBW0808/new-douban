@@ -46,7 +46,8 @@ def works(request: Request):
     limit = _number(params.get("limit", "20"), "limit", maximum=100)
     offset = _number(params.get("offset", "0"), "offset", minimum=0)
     with transaction(request) as db:
-        total, items = db.execute(queries.PAGE, dict(q=q, tags=tags, limit=limit, offset=offset)).fetchone()
+        statement = queries.SEARCH if q else queries.PAGE
+        total, items = db.execute(statement, dict(q=q, tags=tags, limit=limit, offset=offset)).fetchone()
         return dict(items=items, limit=limit, offset=offset, total=total)
 
 

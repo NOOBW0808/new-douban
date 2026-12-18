@@ -1,13 +1,30 @@
 """Compare catalog plans in the existing disposable PostgreSQL test harness."""
+from fractions import Fraction
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 
 import psycopg
 
-from app.catalog.queries import PAGE
+from app.catalog.queries import PAGE, SEARCH, LATEST
+from app.ratings import _RANKINGS
 from scripts.import_data import frozen_movies, load_batch
 from tests.sql.run import run_cluster
+
+
+# Reference query from 3a88f9b. Bound its quadratic comparison to 1,000 works.
+OLD_RANKINGS = LATEST + """
+, scored AS (
+    SELECT * FROM work_rating_stats WHERE rating_count > 0
+)
+SELECT s.work_id, s.rating_count, s.star_sum, s.avg_stars::text, s.display_stars::text,
+       s.star_1, s.star_2, s.star_3, s.star_4, s.star_5, l.title, l.year,
+       1 + (SELECT count(*) FROM scored h
+            WHERE (h.star_sum::numeric * s.rating_count, h.rating_count) >
+                  (s.star_sum::numeric * h.rating_count, s.rating_count)) AS rank_no
+FROM scored s LEFT JOIN latest l USING (work_id)
+ORDER BY rank_no, s.work_id LIMIT %s OFFSET %s
+"""
 
 
 def compare(db, name, alternatives):
@@ -27,7 +44,7 @@ def compare(db, name, alternatives):
                     for child in n.get("Plans", []):
                         yield from paths(child)
                 print(name, i, sorted(set(paths(node))))
-    print(name, "equal", len(results[0]) if name == "stats20" else results[0][0][0], "median ms/blocks",
+    print(name, "equal", len(results[0]) if name in ("stats20", "rank1000") else results[0][0][0], "median ms/blocks",
           [tuple(map(median, zip(*values))) for values in timings], flush=True)
 
 
@@ -36,20 +53,9 @@ def experiment(env, database):
                          password=env["PGPASSWORD"], dbname=database, prepare_threshold=None) as db:
         load_batch(db, frozen_movies(), initial=True)
         print(db.execute("SELECT version(), current_setting('lc_ctype')").fetchone())
-        db.execute("""CREATE INDEX bench_chars ON source_snapshots USING gin
-                      (string_to_array(normalize(title, NFC), NULL))""")
-        # Candidate work IDs only. The latest complete snapshot still decides the match.
-        candidate = PAGE.replace("FROM source_snapshots s", """
-            FROM source_snapshots s JOIN (
-                SELECT DISTINCT work_id FROM source_snapshots
-                WHERE string_to_array(normalize(title, NFC), NULL) @> %(han)s::text[]
-            ) candidates USING (work_id)""")
-        assert candidate != PAGE
-
         def search(word, tags, title):
-            params = dict(q=word, tags=tags, han=sorted({c for c in word if '一' <= c <= '鿿'}),
-                          limit=20000, offset=0)
-            compare(db, title, [(PAGE, params), (candidate, params)])
+            params = dict(q=word, tags=tags, limit=20000, offset=0)
+            compare(db, title, [(PAGE, params), (SEARCH, params)])
 
         db.execute("ANALYZE")
         search("海", [], "real40")
@@ -74,13 +80,15 @@ def experiment(env, database):
             ANALYZE;
         """)
         # Rebuild after bulk insertion so the GIN pending list does not dominate reads.
-        db.execute("REINDEX INDEX bench_chars")
+        db.execute("REINDEX INDEX snapshots_chars")
         db.execute("ANALYZE source_snapshots")
-        print("GIN bytes", db.execute("SELECT pg_relation_size('bench_chars')").fetchone()[0])
-        for q,t in [("银河",[]), ("银", [1,2]), ("银银",[]), ("普通",[]), ("河%_É",[])]:
+        print("GIN bytes", db.execute("SELECT pg_relation_size('snapshots_chars')").fetchone()[0])
+        for q,t in [("银河",[]), ("银", [1,2]), ("银银",[]), ("普通",[]), ("河%_É",[]), ("新版",[])]:
             search(q,t,q)
-        db.execute("DROP INDEX bench_chars")
-        search("银河", [], "no_index")
+        with db.transaction(force_rollback=True):
+            db.execute("DROP INDEX snapshots_chars")
+            search("银河", [], "no_index")
+        check_rankings(db)
         base = """SELECT work_id,rating_count,star_sum,star_1,star_2,star_3,star_4,star_5
                   FROM work_rating_stats WHERE work_id <= 20 ORDER BY work_id"""
         local = """SELECT w.work_id,v.* FROM works w CROSS JOIN LATERAL (
@@ -92,6 +100,34 @@ def experiment(env, database):
         compare(db, "stats20", [(base,None),(local,None)])
 
 
+def check_rankings(db):
+    db.execute("UPDATE ratings SET stars=5 WHERE work_id%7=0")
+    db.execute("DELETE FROM ratings WHERE user_id=4 AND work_id%9=0")
+    db.execute("ANALYZE")
+    old = OLD_RANKINGS.replace("WHERE rating_count > 0", "WHERE rating_count > 0 AND work_id <= 1000")
+    new = _RANKINGS.replace("WHERE s.rating_count > 0", "WHERE s.rating_count > 0 AND s.work_id <= 1000")
+    assert old != OLD_RANKINGS and new != _RANKINGS
+    reference = db.execute(old, (1000, 0)).fetchall()
+    assert len(reference) == 1000 and reference == db.execute(new, (1000, 0)).fetchall()
+    compare(db, "rank1000", [(old, (20, 0)), (new, (20, 0))])
+    rows = db.execute(_RANKINGS, (20000, 0)).fetchall()
+    expected = sorted((-Fraction(total, n), -n, wid) for wid, n, total in db.execute(
+        "SELECT work_id, count(*), sum(stars::smallint) FROM ratings GROUP BY work_id"))
+    assert len(rows) == len(expected) == 10040
+    for pos, (row, item) in enumerate(zip(rows, expected)):
+        if not pos or item[:2] != expected[pos - 1][:2]:
+            rank = pos + 1
+        assert row[0] == item[2] and row[-1] == rank and row[-3] is not None
+    print("PASS exact Fraction ranks from votes", len(rows))
+    times = []
+    for _ in range(5):
+        plan = db.execute("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + _RANKINGS, (20, 0)).fetchone()[0][0]
+        times.append(plan["Execution Time"])
+    print("rank10040 first 20 median ms", median(times))
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Assertions required")
     with TemporaryDirectory(prefix="catalog-plans-") as folder:
         run_cluster(Path(folder), [], experiment)

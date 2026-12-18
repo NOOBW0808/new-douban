@@ -69,6 +69,7 @@ def provision(profile):
             if owner.execute("SELECT count(*) FROM pg_tables WHERE schemaname='public'").fetchone() != (16,):
                 raise RuntimeError("Expected 16 tables. For older databases see docs/upgrade-p17.md")
             with owner.transaction():
+                owner.execute((ROOT/"db/upgrade_search.sql").read_text(encoding="utf8"))
                 owner.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
                 for line in (ROOT/"db/grants.sql").read_text(encoding="utf8").splitlines():
                     if not line.strip() or line.startswith("--"):

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from psycopg.rows import dict_row
 
 from app.auth import require_user
-from app.catalog.queries import LATEST, STATS
+from app.catalog.queries import LATEST_CARD, STATS
 from app.db import lock_accounts, transaction
 from app.errors import ApiError
 from .inputs import check_request, invalid, number, review_input, stars_input, status_input
@@ -171,18 +171,23 @@ async def _pagination(request: Request):
             number(params.get("offset", "0"), "offset", minimum=0))
 
 
-# Compare exact means, then vote counts. Only page order uses work_id.
-_RANKINGS = LATEST + """
-, scored AS (
-    SELECT * FROM work_rating_stats WHERE rating_count > 0
+# Distinct fractions with positive bigint denominators differ by at least
+# 1 / (2**63 - 1)**2 > 1e-38. Integer division at scale 40 preserves order
+# and exact ties. Do not include work_id in the rank window.
+_RANKINGS = f"""
+WITH ranked AS (
+    SELECT s.*, rank() OVER (
+        ORDER BY div(s.star_sum::numeric * 1e40::numeric, s.rating_count) DESC,
+                 s.rating_count DESC
+    ) AS rank_no
+    FROM work_rating_stats s WHERE s.rating_count > 0
+), page AS (
+    SELECT * FROM ranked ORDER BY rank_no, work_id LIMIT %s OFFSET %s
 )
-SELECT s.work_id, s.rating_count, s.star_sum, s.avg_stars::text, s.display_stars::text,
-       s.star_1, s.star_2, s.star_3, s.star_4, s.star_5, l.title, l.year,
-       1 + (SELECT count(*) FROM scored h
-            WHERE (h.star_sum::numeric * s.rating_count, h.rating_count) >
-                  (s.star_sum::numeric * h.rating_count, s.rating_count)) AS rank_no
-FROM scored s LEFT JOIN latest l USING (work_id)
-ORDER BY rank_no, s.work_id LIMIT %s OFFSET %s
+SELECT page.work_id, page.rating_count, page.star_sum, page.avg_stars::text, page.display_stars::text,
+       page.star_1, page.star_2, page.star_3, page.star_4, page.star_5, l.title, l.year, page.rank_no
+FROM page LEFT JOIN LATERAL ({LATEST_CARD}) l ON true
+ORDER BY page.rank_no, page.work_id
 """
 
 
