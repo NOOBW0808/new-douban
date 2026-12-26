@@ -1,0 +1,47 @@
+{
+  "offline": {
+    "cases": 74,
+    "manual_cases": 15,
+    "verified_details": [
+      "M09",
+      "M10",
+      "M15"
+    ],
+    "screenshot_attachment_loaded": true,
+    "javascript_errors": []
+  },
+  "http": {
+    "cases": 74,
+    "manual_cases": 15,
+    "verified_details": [
+      "M09",
+      "M10",
+      "M15"
+    ],
+    "screenshot_attachment_loaded": true,
+    "javascript_errors": []
+  },
+  "manual_html": {
+    "cases": 15,
+    "images": 50,
+    "all_images_loaded": true,
+    "javascript_errors": []
+  },
+  "publication": {
+    "automatic_run": "routes_final_20261223",
+    "report": "report_d75931bb",
+    "imported_at": "2026-12-24T20:05:57+08:00",
+    "panel_sha256": "abc424c1b7f40ffa5053e55dd94c2e47ffb1bb7c87e3651691a3e61a9ca1b982"
+  },
+  "artifacts": {
+    "original_bytes_preserved": true,
+    "images_verified": 50,
+    "automatic_results_unchanged": 59,
+    "automatic_attachments_unchanged": 65,
+    "allure_entries": 74,
+    "statuses": {
+      "passed": 74
+    },
+    "attachments": 144
+  }
+}

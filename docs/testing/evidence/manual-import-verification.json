@@ -1,0 +1,40 @@
+{
+  "offline": {
+    "cases": 74,
+    "manual_cases": 15,
+    "verified_details": [
+      "M09",
+      "M10",
+      "M15"
+    ],
+    "screenshot_attachment_loaded": true,
+    "javascript_errors": []
+  },
+  "http": {
+    "cases": 74,
+    "manual_cases": 15,
+    "verified_details": [
+      "M09",
+      "M10",
+      "M15"
+    ],
+    "screenshot_attachment_loaded": true,
+    "javascript_errors": []
+  },
+  "manual_html": {
+    "cases": 15,
+    "images": 50,
+    "all_images_loaded": true,
+    "javascript_errors": []
+  },
+  "artifacts": {
+    "original_bytes_preserved": true,
+    "images_verified": 50,
+    "automatic_results_unchanged": 59,
+    "allure_entries": 74,
+    "statuses": {
+      "passed": 74
+    },
+    "attachments": 142
+  }
+}

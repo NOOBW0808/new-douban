@@ -1,0 +1,36 @@
+D:\大学\大三\大三上\大三上专业课\当代数据管理系统\实验课\大作业2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS douban_p11 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+database douban_p11 nd_p11_app 140024
+feed {} [] next None
+T2-08 / T5: six private routes, invalid inputs, cross-origin, self, missing, empty OK
+T2-09 1 看过 5 甲片单 [('甲评', 0)]
+T2-09 2 在看 3 乙单 [('乙评 X 二', 0), ('乙评 X 一', 2)]
+DR-02 observed target user 2 lock wait, following = True
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二')] next None
+T5 SQL 1 -> 1 23514 no_self_follow
+T5 SQL 1 -> 2 23505 follows_pkey
+T7c-1 甲关注乙, 乙粉丝甲丙, 乙反向关注甲, duplicate unchanged
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (7, '首版'), (8, 2)] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (7, '甲版'), (8, 5)] next None
+DR-02 observed target user 2 lock wait, following = False
+feed {} [] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (7, '丙版'), (8, 4)] next None
+feed {} [] next None
+feed {} [] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (7, '当前版'), (8, 3), (9, '空档'), (10, '新评')] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (7, '当前版'), (8, 3), (9, '空档'), (10, '新评')] next None
+feed {} [(1, 5), (6, '甲评')] next None
+T7c-2 refollow restores current reviews and ratings including gap
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (5, '丙评 X'), (7, '当前版'), (8, 3), (9, '空档'), (10, '新评'), (11, '丙新评')] next None
+feed {'limit': 2} [(10, '新评'), (11, '丙新评')] next {'before_at': '2026-12-23T14:34:44.628195+00:00', 'before_seq': 10}
+feed {'limit': 7, 'before_at': '2026-12-23T14:34:44.628195+00:00', 'before_seq': 10} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (5, '丙评 X'), (7, '当前版'), (8, 3), (9, '空档')] next None
+T7c-3 HTTP 7+2, SQL tied cross-type and cross-author 3+6: [2, 3, 4, 5, 7, 8, 9, 10, 11]
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (5, '丙评 X'), (9, '空档'), (10, '新评'), (11, '丙新评')] next None
+feed {'before_at': '2026-12-23T14:34:44.628195+00:00', 'before_seq': 10} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (5, '丙评 X'), (9, '空档')] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (9, '空档'), (10, '新评')] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (9, '空档'), (10, '新评'), (12, '重发'), (13, 1)] next None
+feed {} [(2, 3), (3, '乙评 X 一'), (4, '乙评 X 二'), (5, '丙评 X'), (9, '空档'), (10, '新评'), (11, '丙新评'), (12, '重发'), (13, 1)] next None
+T7c-4 deleted publications absent, old cursor rechecked, repost restored on refollow
+T2-10 revoked session: feed, records, unfollow, follow all 401; follows and 乙 session unchanged
+PASS P11 social requests 105 {200: 48, 201: 7, 401: 10, 403: 2, 404: 2, 409: 1, 422: 35}

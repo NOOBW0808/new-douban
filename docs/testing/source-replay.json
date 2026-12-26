@@ -1,0 +1,18 @@
+{
+  "checked": "2026-12-20T11:56:30.738201+08:00",
+  "source": "../data/raw/<subject_id>/page.html",
+  "command": "scripts.clean.clean(folders)",
+  "expected": "data/clean/movies.json",
+  "actual": {
+    "raw": 40,
+    "duplicates": 0,
+    "rejected": 0,
+    "movies": 40,
+    "releases": 75,
+    "directors": 50,
+    "genres": 104,
+    "comments": 200
+  },
+  "issues": [],
+  "all_fields_equal": true
+}

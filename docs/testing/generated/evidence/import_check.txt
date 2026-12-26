@@ -1,0 +1,9 @@
+Ready douban_importcheck
+db douban_importcheck nd_importcheck_loader baseline (1, 1, 1, 1, 2, 2, 5)
+ROLLBACK missing rating row 2 subject=9002 rating all 7 tables unchanged
+ROLLBACK short by one row 2 subject=9002 comments count 5 vs 4 all 7 tables unchanged
+ROLLBACK bad URL row 2 subject=9002 comments[1].source_url all 7 tables unchanged
+ROLLBACK digest conflict row 2 subject=9002 title mismatch all 7 tables unchanged
+ROLLBACK position gap row 2 subject=9002 comments position 5 all 7 tables unchanged
+PASS versions and replay [(1, 1, 'original', Decimal('7.5'), '测试来源短评1'), (1, 2, 'second', Decimal('8.5'), 'new version')]
+PASS real unchanged (40, 40, 75, 50, 18, 104, 200)

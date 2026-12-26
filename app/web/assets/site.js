@@ -158,21 +158,32 @@ async function detail(key,account){
 function collection(p){
   return `<article><a href="#list/${p.playlist_id}">${esc(p.name)}</a> <small>${date(p.created_at)}</small><p>${esc(p.description)}</p></article>`;
 }
-async function lists(account){
-  return `<h1>片单</h1><section><form data-action="lookup" class="row">
+function userLookup(label){
+  return `<form data-action="lookup" class="row">
     <input name="uid" aria-label="用户编号" placeholder="输入用户编号" inputmode="numeric" required>
-    <button>查看公开片单</button></form></section>${account?`
+    <button class="primary">${label}</button></form>`;
+}
+async function lists(account){
+  return `<h1>片单</h1><section>${userLookup("查看公开片单")}</section>${account?`
     <section><h2>新建片单</h2><form class="stack" data-action="create">
     <input name="name" aria-label="片单名称" placeholder="片单名称" required>
     <textarea name="description" aria-label="片单简介" placeholder="片单简介（选填）"></textarea><button class="primary">创建片单</button></form></section>
     <section><h2>我的片单</h2>${list((await api(`/users/${account.user_id}/playlists`)).items,collection)}</section>`:""}`;
 }
 async function profile(uid,account){
-  const {items}=await api(`/users/${uid}/playlists`);
+  const back=account?'<a href="#people">← 关注与粉丝</a>':'<a href="#lists">← 片单</a>';
+  let playlists;
+  try{
+    playlists=await api(`/users/${uid}/playlists`);
+  }catch(err){
+    if(err.code!=="NOT_FOUND") throw err;
+    return `<p>${back}</p><h1>用户不存在</h1><section><p>未找到编号为 ${uid} 的用户，请核对后重新查询。</p>${userLookup("查找用户")}</section>`;
+  }
   const other=account && uid!==account.user_id;
   const active=other && (await api("/me/following")).items.some(p=>p.user_id===uid);
-  return `<h1>用户 ${uid} 的公开片单</h1>${other?`<p><button data-action="${active?"unfollow":"follow"}" data-key="${uid}">${active?"取消关注":"关注"}</button></p>`:""}
-    <section>${list(items,collection,"暂无公开片单")}</section>`;
+  return `<p>${back}</p><h1>用户主页</h1>
+    <p class="row">用户编号 ${uid}${other?`<button class="${active?"":"primary"}" data-action="${active?"unfollow":"follow"}" data-key="${uid}">${active?"取消关注":"关注"}</button>`:account?"（我）":""}</p>
+    <section><h2>公开片单</h2>${list(playlists.items,collection,"暂无公开片单")}</section>`;
 }
 function editNote(pid,field,value,wid=""){
   const label=wid?"推荐语":"片单简介";
@@ -214,8 +225,10 @@ async function mine(account){
 }
 async function people(){
   const [following,followers]=await Promise.all([api("/me/following"),api("/me/followers")]);
-  return `<h1>关注与粉丝</h1><p>点击短评作者或按<a href="#lists">用户编号</a>查找关注对象。</p>
-    <div class="grid">${[following,followers].map(({items},i)=>`<section id="${i?"followers":"following"}">
+  return `<h1>关注与粉丝</h1>
+    <section><h2>查找用户</h2><p class="meta">输入用户编号，或点击短评作者的昵称，进入用户主页。</p>
+    ${userLookup("查找用户")}</section>
+    <div class="grid people">${[following,followers].map(({items},i)=>`<section id="${i?"followers":"following"}">
     <h2>${i?"我的粉丝":"我的关注"}（${items.length}）</h2>${list(items,p=>`<article class="row">${person(p.user_id,p.nickname)}
     ${i?"":`<button class="push" data-action="unfollow" data-key="${p.user_id}">取消关注</button>`}</article>`)}</section>`).join("")}</div>`;
 }

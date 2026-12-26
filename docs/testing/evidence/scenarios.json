@@ -1,0 +1,422 @@
+[
+  {
+    "id": "B01",
+    "title": "来源元数据可追溯",
+    "purpose": "核对交付样本的来源与固定清洗文件",
+    "assertions": [
+      "T1-01M"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B02",
+    "title": "空库初始化",
+    "purpose": "在独立 schema 建立完整的 16 张业务表",
+    "assertions": [
+      "T1-02"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B03",
+    "title": "首次导入字段覆盖",
+    "purpose": "按七张来源表核对行数，由独立连接验证提交及全部字段",
+    "assertions": [
+      "T1-03"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B04",
+    "title": "重复导入幂等性",
+    "purpose": "重复导入复用快照且不增行",
+    "assertions": [
+      "T1-04"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B05",
+    "title": "双账号注册与登录",
+    "purpose": "注册不自动授予登录身份，错误密码不能建立会话",
+    "assertions": [
+      "T2-01",
+      "T2-02",
+      "T2-03",
+      "T2-04",
+      "T2-05"
+    ],
+    "manual": "M02 M03",
+    "result": "PASS"
+  },
+  {
+    "id": "B06",
+    "title": "个人记录归属",
+    "purpose": "两人的标记、评分、短评和片单分别归属本人",
+    "assertions": [
+      "T2-06",
+      "T2-07"
+    ],
+    "manual": "M11",
+    "result": "PASS"
+  },
+  {
+    "id": "B07",
+    "title": "退出后的访问边界",
+    "purpose": "退出撤销写入身份，公开阅读及另一人会话仍有效",
+    "assertions": [
+      "T2-08"
+    ],
+    "manual": "M03",
+    "result": "PASS"
+  },
+  {
+    "id": "B08",
+    "title": "公开目录与标签",
+    "purpose": "游客和登录用户看到一致的标签及完整目录",
+    "assertions": [
+      "T3-01",
+      "T3-02",
+      "T3-11",
+      "T3-12"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B09",
+    "title": "片名检索",
+    "purpose": "大小写检索命中同一电影",
+    "assertions": [
+      "T3-03",
+      "T3-13"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B10",
+    "title": "标签及组合筛选",
+    "purpose": "多标签采用交集，并与片名条件共同生效",
+    "assertions": [
+      "T3-04",
+      "T3-05",
+      "T3-06",
+      "T3-14",
+      "T3-15",
+      "T3-16"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B11",
+    "title": "空结果与特殊字符",
+    "purpose": "矛盾条件、无匹配词和百分号不会扩大结果集",
+    "assertions": [
+      "T3-07",
+      "T3-08",
+      "T3-09",
+      "T3-17",
+      "T3-18",
+      "T3-19"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B12",
+    "title": "电影详情的数据边界",
+    "purpose": "分别呈现来源分、来源短评与本站评分、本站短评",
+    "assertions": [
+      "T3-10",
+      "T3-20"
+    ],
+    "manual": "M01",
+    "result": "PASS"
+  },
+  {
+    "id": "B13",
+    "title": "观影标记独立保存",
+    "purpose": "切换三种状态不会生成评分或短评",
+    "assertions": [
+      "T4-01",
+      "T4-02",
+      "T4-03"
+    ],
+    "manual": "M04",
+    "result": "PASS"
+  },
+  {
+    "id": "B14",
+    "title": "内容发表与作者权限",
+    "purpose": "乙可读甲内容，越权修改或删除会被拒绝且数据不变",
+    "assertions": [
+      "T4-04",
+      "T4-05",
+      "T4-06",
+      "T4-07",
+      "T4-08"
+    ],
+    "manual": "M07 M11",
+    "result": "PASS"
+  },
+  {
+    "id": "B15",
+    "title": "作者更新及独立删除",
+    "purpose": "改分和改评保留当前值，删分保留标记、短评与赞",
+    "assertions": [
+      "T4-09",
+      "T4-10"
+    ],
+    "manual": "M06 M12",
+    "result": "PASS"
+  },
+  {
+    "id": "B16",
+    "title": "重新评分与级联清理",
+    "purpose": "重新评分使用新发布编号，旧编号失效，删评清赞",
+    "assertions": [
+      "T4-11"
+    ],
+    "manual": "M12",
+    "result": "PASS"
+  },
+  {
+    "id": "B17",
+    "title": "评分输入边界",
+    "purpose": "八种非法输入均拒绝，合法评分仍可写入",
+    "assertions": [
+      "T5-01",
+      "T5-02",
+      "T5-03",
+      "T5-04",
+      "T5-05",
+      "T5-06",
+      "T5-07",
+      "T5-08",
+      "T5-09"
+    ],
+    "manual": "M05",
+    "result": "PASS"
+  },
+  {
+    "id": "B18",
+    "title": "账号和评分唯一性",
+    "purpose": "数据库直接写入也执行用户名和同人同片唯一约束",
+    "assertions": [
+      "T5-10",
+      "T5-11"
+    ],
+    "manual": "自动 SQL",
+    "result": "PASS"
+  },
+  {
+    "id": "B19",
+    "title": "星级和外键约束",
+    "purpose": "绕过接口后，CHECK、非空与作品外键仍有效",
+    "assertions": [
+      "T5-12",
+      "T5-13",
+      "T5-14",
+      "T5-15"
+    ],
+    "manual": "自动 SQL",
+    "result": "PASS"
+  },
+  {
+    "id": "B20",
+    "title": "社区关系约束",
+    "purpose": "片单项、点赞、关注唯一且禁止自关注",
+    "assertions": [
+      "T5-16",
+      "T5-17",
+      "T5-18",
+      "T5-19"
+    ],
+    "manual": "自动 SQL",
+    "result": "PASS"
+  },
+  {
+    "id": "B21",
+    "title": "零票与首次评分",
+    "purpose": "零票均分为空，新增一票后各统计出口一致",
+    "assertions": [
+      "T6-01",
+      "T6-02"
+    ],
+    "manual": "M04 M05",
+    "result": "PASS"
+  },
+  {
+    "id": "B22",
+    "title": "失败写入不污染统计",
+    "purpose": "重复和越权请求失败后票数、分布与榜单保持一致",
+    "assertions": [
+      "T6-03",
+      "T6-04"
+    ],
+    "manual": "M11",
+    "result": "PASS"
+  },
+  {
+    "id": "B23",
+    "title": "评分新增修改删除全周期",
+    "purpose": "逐票重算人数、总分和分布，删除至零票",
+    "assertions": [
+      "T6-05",
+      "T6-06",
+      "T6-07",
+      "T6-08"
+    ],
+    "manual": "M05 M06 M12",
+    "result": "PASS"
+  },
+  {
+    "id": "B24",
+    "title": "同分排序与多表聚合",
+    "purpose": "同均分按人数排序，相同星级分别计票，短评不放大票数",
+    "assertions": [
+      "T6-09",
+      "T6-10",
+      "T6-11"
+    ],
+    "manual": "自动 SQL",
+    "result": "PASS"
+  },
+  {
+    "id": "B25",
+    "title": "循环小数展示",
+    "purpose": "11 除以 3 保持计算精度并展示为 3.7",
+    "assertions": [
+      "T6-12"
+    ],
+    "manual": "自动统计",
+    "result": "PASS"
+  },
+  {
+    "id": "B26",
+    "title": "片单创建与公开阅读",
+    "purpose": "他人可以查看作者新建的空片单",
+    "assertions": [
+      "T7a-01"
+    ],
+    "manual": "M09",
+    "result": "PASS"
+  },
+  {
+    "id": "B27",
+    "title": "片单项唯一与权限",
+    "purpose": "重复添加不覆盖推荐语，非作者不能修改或删除",
+    "assertions": [
+      "T7a-02",
+      "T7a-03"
+    ],
+    "manual": "M09 M11",
+    "result": "PASS"
+  },
+  {
+    "id": "B28",
+    "title": "移除与删除片单",
+    "purpose": "移除单项保留其余项，删单清项且不影响电影和其他片单",
+    "assertions": [
+      "T7a-04",
+      "T7a-05"
+    ],
+    "manual": "M09",
+    "result": "PASS"
+  },
+  {
+    "id": "B29",
+    "title": "点赞与重复点赞",
+    "purpose": "公开赞数从零到一，重复请求不会增加",
+    "assertions": [
+      "T7b-01",
+      "T7b-02",
+      "T7b-03"
+    ],
+    "manual": "M08",
+    "result": "PASS"
+  },
+  {
+    "id": "B30",
+    "title": "取消与多人点赞",
+    "purpose": "分别计数多个点赞者，重复取消保持结果",
+    "assertions": [
+      "T7b-04",
+      "T7b-05",
+      "T7b-06",
+      "T7b-07",
+      "T7b-08"
+    ],
+    "manual": "M08",
+    "result": "PASS"
+  },
+  {
+    "id": "B31",
+    "title": "删评清除点赞关系",
+    "purpose": "短评删除后关联点赞清空，原入口返回不存在",
+    "assertions": [
+      "T7b-09"
+    ],
+    "manual": "M12",
+    "result": "PASS"
+  },
+  {
+    "id": "B32",
+    "title": "关注关系与历史动态",
+    "purpose": "自关注和重复关注被拒绝，关注后可读历史内容",
+    "assertions": [
+      "T7c-01",
+      "T7c-02"
+    ],
+    "manual": "M10",
+    "result": "PASS"
+  },
+  {
+    "id": "B33",
+    "title": "互关及动态编辑",
+    "purpose": "双方关系独立，内容编辑在原发布次序显示当前值",
+    "assertions": [
+      "T7c-03",
+      "T7c-04"
+    ],
+    "manual": "M10",
+    "result": "PASS"
+  },
+  {
+    "id": "B34",
+    "title": "取消与重新关注",
+    "purpose": "取消隐藏该作者动态，重新关注显示当前值和空档发表内容",
+    "assertions": [
+      "T7c-05",
+      "T7c-06"
+    ],
+    "manual": "M10",
+    "result": "PASS"
+  },
+  {
+    "id": "B35",
+    "title": "动态删除与重新发布",
+    "purpose": "删除移除旧动态，重新评分产生新的发布记录",
+    "assertions": [
+      "T7c-07"
+    ],
+    "manual": "M12",
+    "result": "PASS"
+  },
+  {
+    "id": "B36",
+    "title": "同人同片并发提交",
+    "purpose": "两个独立事务竞争唯一键，只允许一票提交",
+    "assertions": [
+      "C-01"
+    ],
+    "manual": "自动并发",
+    "result": "PASS"
+  }
+]

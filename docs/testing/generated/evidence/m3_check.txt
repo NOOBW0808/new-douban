@@ -1,0 +1,385 @@
+PASS 33 API methods and health mounted, profile m3
+app.main:app http://127.0.0.1:62200
+
+CASE T6 six checkpoints
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /me/following/2 expected 201 got 201 
+AUDIT 0 hand [] committed []
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': 0, 'rating_count': 0, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} detail {'work_id': 1, 'rating_count': 0, 'star_sum': 0, 'avg_stars': None, 'display_stars': None, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} stats {'work_id': 1, 'rating_count': 0, 'star_sum': 0, 'avg_stars': None, 'display_stars': None, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} ranks [(2, 1)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(2, 1)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [] jia feed [] exact mean None
+PASS 0 SQL / detail / stats / rank / personal / feed
+jia POST /works/1/ratings expected 201 got 201 
+AUDIT 1 hand [(1, 5)] committed [(1, Decimal('5'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('5'), 'rating_count': 1, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} detail {'work_id': 1, 'rating_count': 1, 'star_sum': 5, 'avg_stars': '5.0000000000000000', 'display_stars': '5.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} stats {'work_id': 1, 'rating_count': 1, 'star_sum': 5, 'avg_stars': '5.0000000000000000', 'display_stars': '5.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 2)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 2)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 5)] jia feed [] exact mean 5
+PASS 1 SQL / detail / stats / rank / personal / feed
+jia POST /works/1/ratings expected 409 got 409 RATING_EXISTS
+AUDIT 1 duplicate hand [(1, 5)] committed [(1, Decimal('5'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('5'), 'rating_count': 1, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} detail {'work_id': 1, 'rating_count': 1, 'star_sum': 5, 'avg_stars': '5.0000000000000000', 'display_stars': '5.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} stats {'work_id': 1, 'rating_count': 1, 'star_sum': 5, 'avg_stars': '5.0000000000000000', 'display_stars': '5.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 2)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 2)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 5)] jia feed [] exact mean 5
+PASS 1 duplicate SQL / detail / stats / rank / personal / feed
+yi POST /works/1/ratings expected 201 got 201 
+AUDIT 2 hand [(1, 5), (2, 3)] committed [(1, Decimal('5')), (2, Decimal('3'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('8'), 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 1, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 1, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 1)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 1)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 5), (2, 3)] jia feed [(2, 1, 'rating', 3)] exact mean 4
+PASS 2 SQL / detail / stats / rank / personal / feed
+jia PATCH /works/1/ratings/6 expected 200 got 200 
+AUDIT 3 hand [(1, 1), (2, 3)] committed [(1, Decimal('1')), (2, Decimal('3'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('4'), 'rating_count': 2, 'star_1': 1, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 0} detail {'work_id': 1, 'rating_count': 2, 'star_sum': 4, 'avg_stars': '2.0000000000000000', 'display_stars': '2.0', 'star_1': 1, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 0} stats {'work_id': 1, 'rating_count': 2, 'star_sum': 4, 'avg_stars': '2.0000000000000000', 'display_stars': '2.0', 'star_1': 1, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 0} ranks [(2, 1), (1, 2)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(2, 1), (1, 2)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 1), (2, 3)] jia feed [(2, 1, 'rating', 3)] exact mean 2
+PASS 3 SQL / detail / stats / rank / personal / feed
+yi DELETE /works/1/ratings/8 expected 200 got 200 
+AUDIT 4 hand [(1, 1)] committed [(1, Decimal('1'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('1'), 'rating_count': 1, 'star_1': 1, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} detail {'work_id': 1, 'rating_count': 1, 'star_sum': 1, 'avg_stars': '1.00000000000000000000', 'display_stars': '1.0', 'star_1': 1, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} stats {'work_id': 1, 'rating_count': 1, 'star_sum': 1, 'avg_stars': '1.00000000000000000000', 'display_stars': '1.0', 'star_1': 1, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} ranks [(2, 1), (1, 2)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(2, 1), (1, 2)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 1)] jia feed [] exact mean 1
+PASS 4 SQL / detail / stats / rank / personal / feed
+jia DELETE /works/1/ratings/6 expected 200 got 200 
+AUDIT 5 hand [] committed []
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': 0, 'rating_count': 0, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} detail {'work_id': 1, 'rating_count': 0, 'star_sum': 0, 'avg_stars': None, 'display_stars': None, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} stats {'work_id': 1, 'rating_count': 0, 'star_sum': 0, 'avg_stars': None, 'display_stars': None, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 0} ranks [(2, 1)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(2, 1)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [] jia feed [] exact mean None
+PASS 5 SQL / detail / stats / rank / personal / feed
+jia GET /works/1 expected 200 got 200 
+PASS T6 six checkpoints
+
+CASE T6 same stars and extra review
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /works/1/ratings expected 201 got 201 
+yi POST /works/1/ratings expected 201 got 201 
+AUDIT 4+4 hand [(1, 4), (2, 4)] committed [(1, Decimal('4')), (2, Decimal('4'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('8'), 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 2, 'star_5': 0} detail {'work_id': 1, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 2, 'star_5': 0} stats {'work_id': 1, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 2, 'star_5': 0} ranks [(1, 1), (2, 1)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 1)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 4), (2, 4)] jia feed [] exact mean 4
+PASS 4+4 SQL / detail / stats / rank / personal / feed
+jia POST /works/1/reviews expected 201 got 201 
+AUDIT 4+4 extra review hand [(1, 4), (2, 4)] committed [(1, Decimal('4')), (2, Decimal('4'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('8'), 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 2, 'star_5': 0} detail {'work_id': 1, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 2, 'star_5': 0} stats {'work_id': 1, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 2, 'star_5': 0} ranks [(1, 1), (2, 1)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 1)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 4), (2, 4)] jia feed [] exact mean 4
+PASS 4+4 extra review SQL / detail / stats / rank / personal / feed
+PASS T6 same stars and extra review
+
+CASE T6 denied writes
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /works/1/ratings expected 201 got 201 
+jia POST /works/1/ratings expected 409 got 409 RATING_EXISTS
+yi PATCH /works/1/ratings/6 expected 403 got 403 FORBIDDEN
+yi DELETE /works/1/ratings/6 expected 403 got 403 FORBIDDEN
+jia PATCH /works/1/ratings/6 expected 422 got 422 INVALID_INPUT
+AUDIT unchanged hand [(1, 5)] committed [(1, Decimal('5'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('5'), 'rating_count': 1, 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} detail {'work_id': 1, 'rating_count': 1, 'star_sum': 5, 'avg_stars': '5.0000000000000000', 'display_stars': '5.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} stats {'work_id': 1, 'rating_count': 1, 'star_sum': 5, 'avg_stars': '5.0000000000000000', 'display_stars': '5.0', 'star_1': 0, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 2)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(1, 1), (2, 2)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 5)] jia feed [] exact mean 5
+PASS unchanged SQL / detail / stats / rank / personal / feed
+PASS T6 denied writes
+
+CASE T6 11/3
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /works/1/ratings expected 201 got 201 
+yi POST /works/1/ratings expected 201 got 201 
+bing POST /works/1/ratings expected 201 got 201 
+AUDIT 11/3 hand [(1, 5), (2, 5), (3, 1)] committed [(1, Decimal('5')), (2, Decimal('5')), (3, Decimal('1'))]
+jia GET /rankings expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+computed {'work_id': 1, 'star_sum': Decimal('11'), 'rating_count': 3, 'star_1': 1, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 2} detail {'work_id': 1, 'rating_count': 3, 'star_sum': 11, 'avg_stars': '3.6666666666666667', 'display_stars': '3.7', 'star_1': 1, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 2} stats {'work_id': 1, 'rating_count': 3, 'star_sum': 11, 'avg_stars': '3.6666666666666667', 'display_stars': '3.7', 'star_1': 1, 'star_2': 0, 'star_3': 0, 'star_4': 0, 'star_5': 2} ranks [(2, 1), (1, 2)]
+jia GET /works/2 expected 200 got 200 
+jia GET /works/2/stats expected 200 got 200 
+computed {'work_id': 2, 'star_sum': 8, 'rating_count': 2, 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} detail {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} stats {'work_id': 2, 'rating_count': 2, 'star_sum': 8, 'avg_stars': '4.0000000000000000', 'display_stars': '4.0', 'star_1': 0, 'star_2': 0, 'star_3': 1, 'star_4': 0, 'star_5': 1} ranks [(2, 1), (1, 2)]
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+bing GET /me/records expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+personal X [(1, 5), (2, 5), (3, 1)] jia feed [] exact mean 11/3
+PASS 11/3 SQL / detail / stats / rank / personal / feed
+PASS T6 11/3
+
+CASE T7 joined workflows
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /me/following/2 expected 201 got 201 
+jia GET /me/following expected 200 got 200 
+yi GET /me/followers expected 200 got 200 
+yi GET /me/following expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二')]
+jia POST /me/following/2 expected 409 got 409 FOLLOW_EXISTS
+jia POST /me/following/1 expected 422 got 422 SELF_FOLLOW
+yi PUT /works/1/status expected 200 got 200 
+yi POST /works/1/ratings expected 201 got 201 
+yi POST /works/1/reviews expected 201 got 201 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 5), ('review', 7, '第一版')]
+jia DELETE /reviews/4 expected 403 got 403 FORBIDDEN
+yi POST /reviews/4/likes expected 403 got 403 FORBIDDEN
+jia GET /reviews/4/likes expected 200 got 200 
+jia POST /reviews/4/likes expected 201 got 201 
+jia POST /reviews/4/likes expected 409 got 409 LIKE_EXISTS
+jia GET /reviews/4/likes expected 200 got 200 
+jia DELETE /reviews/4/likes/me expected 200 got 200 
+likes [0, 1, 1, 0]
+jia POST /reviews/4/likes expected 201 got 201 
+jia POST /playlists expected 201 got 201 
+jia POST /playlists/2/items expected 201 got 201 
+jia POST /playlists/2/items expected 201 got 201 
+yi GET /playlists/2 expected 200 got 200 
+jia PATCH /playlists/2 expected 200 got 200 
+jia PATCH /playlists/2/items/1 expected 200 got 200 
+jia PATCH /playlists/2/items/1 expected 200 got 200 
+jia PATCH /playlists/2 expected 200 got 200 
+jia POST /playlists/2/items expected 409 got 409 ITEM_EXISTS
+yi DELETE /playlists/2 expected 403 got 403 FORBIDDEN
+yi GET /users/1/playlists expected 200 got 200 
+yi GET /playlists/2 expected 200 got 200 
+jia GET /me/records expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /rankings expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+jia GET /reviews/4/likes expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 5), ('review', 7, '第一版')]
+PASS integrated X 5 rank 1 review 第一版 likes 1
+yi PATCH /works/1/ratings/6 expected 200 got 200 
+yi PATCH /reviews/4 expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+jia GET /rankings expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+jia GET /reviews/4/likes expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 2), ('review', 7, '第二版')]
+PASS integrated X 2 rank 2 review 第二版 likes 1
+yi DELETE /reviews/4 expected 204 got 204 
+jia GET /works/1 expected 200 got 200 
+jia GET /rankings expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+yi GET /me/records expected 200 got 200 
+jia GET /reviews/4/likes expected 404 got 404 NOT_FOUND
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 2)]
+PASS integrated X 2 rank 2 review None likes 0
+jia DELETE /playlists/2/items/1 expected 204 got 204 
+yi GET /playlists/2 expected 200 got 200 
+jia DELETE /playlists/2 expected 204 got 204 
+jia GET /me/records expected 200 got 200 
+jia GET /playlists/1 expected 200 got 200 
+jia GET /works expected 200 got 200 
+jia DELETE /me/following/2 expected 200 got 200 
+yi POST /works/1/reviews expected 201 got 201 
+jia GET /me/feed expected 200 got 200 
+feed jia []
+jia GET /me/following expected 200 got 200 
+yi GET /me/followers expected 200 got 200 
+PASS T7 joined workflows
+
+CASE D07 two readers, edit, gap, page, deletion and repost
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /me/following/2 expected 201 got 201 
+bing POST /me/following/2 expected 201 got 201 
+yi POST /works/1/ratings expected 201 got 201 
+yi POST /works/1/reviews expected 201 got 201 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 5), ('review', 7, '初版')]
+jia DELETE /me/following/2 expected 200 got 200 
+yi PATCH /works/1/ratings/6 expected 200 got 200 
+yi PATCH /reviews/4 expected 200 got 200 
+bing DELETE /me/following/2 expected 200 got 200 
+yi PATCH /works/1/ratings/6 expected 200 got 200 
+yi PATCH /reviews/4 expected 200 got 200 
+yi POST /works/1/reviews expected 201 got 201 
+jia GET /me/feed expected 200 got 200 
+feed jia []
+bing GET /me/feed expected 200 got 200 
+feed bing []
+jia POST /me/following/2 expected 201 got 201 
+bing POST /me/following/2 expected 201 got 201 
+yi POST /works/1/reviews expected 201 got 201 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 3), ('review', 7, '现版'), ('review', 8, '空档'), ('review', 9, '重关后')]
+jia GET /me/feed expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+bing GET /me/feed expected 200 got 200 
+feed bing [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('rating', 6, 3), ('review', 7, '现版'), ('review', 8, '空档'), ('review', 9, '重关后')]
+bing GET /me/feed expected 200 got 200 
+bing GET /me/feed expected 200 got 200 
+jia GET /works/1/stats expected 200 got 200 
+jia GET /works/1 expected 200 got 200 
+yi DELETE /works/1/ratings/6 expected 200 got 200 
+yi DELETE /reviews/4 expected 204 got 204 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('review', 8, '空档'), ('review', 9, '重关后')]
+bing GET /me/feed expected 200 got 200 
+feed bing [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('review', 8, '空档'), ('review', 9, '重关后')]
+jia DELETE /me/following/2 expected 200 got 200 
+yi POST /works/1/ratings expected 201 got 201 
+yi DELETE /works/1/ratings/6 expected 404 got 404 NOT_FOUND
+jia POST /me/following/2 expected 201 got 201 
+jia GET /me/feed expected 200 got 200 
+feed jia [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('review', 8, '空档'), ('review', 9, '重关后'), ('rating', 10, 1)]
+bing GET /me/feed expected 200 got 200 
+feed bing [('rating', 2, 3), ('review', 3, '乙评 X 一'), ('review', 4, '乙评 X 二'), ('review', 8, '空档'), ('review', 9, '重关后'), ('rating', 10, 1)]
+PASS D07 two readers, edit, gap, page, deletion and repost
+
+CASE DR-02 account locking
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia POST /me/following/2 expected 201 got 201 
+PASS observed lock on user 2: follow
+yi POST /works/1/ratings expected 201 got 201 
+PASS observed lock on user 2: publish
+yi PATCH /works/1/ratings/6 expected 200 got 200 
+PASS observed lock on user 2: edit
+jia DELETE /me/following/2 expected 200 got 200 
+PASS observed lock on user 2: unfollow
+yi PATCH /works/1/ratings/6 expected 200 got 200 
+jia GET /me/feed expected 200 got 200 
+feed jia []
+yi DELETE /works/1/ratings/6 expected 200 got 200 
+PASS observed lock on user 2: delete
+jia GET /me/feed expected 200 got 200 
+PASS DR-02 account locking
+
+CASE R2 identity, session revoked on business routes
+Ready douban_m3
+jia POST /sessions expected 201 got 201 
+yi POST /sessions expected 201 got 201 
+bing POST /sessions expected 201 got 201 
+jia GET /me expected 200 got 200 
+jia GET /tags expected 200 got 200 
+jia DELETE /sessions/current expected 204 got 204 
+jia POST /works/1/ratings expected 401 got 401 AUTH_REQUIRED
+jia POST /works/1/ratings expected 401 got 401 AUTH_REQUIRED
+jia POST /me/following/2 expected 401 got 401 AUTH_REQUIRED
+jia POST /reviews/1/likes expected 401 got 401 AUTH_REQUIRED
+jia GET /me/records expected 401 got 401 AUTH_REQUIRED
+Expired fixture, all three business modules
+jia POST /works/1/ratings expected 401 got 401 AUTH_REQUIRED
+jia POST /reviews/1/likes expected 401 got 401 AUTH_REQUIRED
+jia GET /me/feed expected 401 got 401 AUTH_REQUIRED
+jia GET /works/1 expected 200 got 200 
+yi GET /works/1 expected 200 got 200 
+yi GET /me expected 200 got 200 
+jia POST /users expected 201 got 201 
+PASS R2 identity, session revoked on business routes
+PASS all 33 contracted routes exercised successfully [(200, 182), (201, 56), (204, 5), (401, 8), (403, 5), (404, 2), (409, 5), (422, 2)] 265
+Uvicorn stopped
+Ready douban_m3
+PASS douban_m3 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+PASS M3

@@ -1,0 +1,14 @@
+test_broken_preserves_submitted_verdict_and_omits_duration (__main__.ManualImportChecks.test_broken_preserves_submitted_verdict_and_omits_duration) ... ok
+test_legacy_catalog_still_imports (__main__.ManualImportChecks.test_legacy_catalog_still_imports) ... ok
+test_mime_mismatch_rejected (__main__.ManualImportChecks.test_mime_mismatch_rejected) ... ok
+test_missing_or_duplicate_cases_rejected (__main__.ManualImportChecks.test_missing_or_duplicate_cases_rejected) ... ok
+test_nonexistent_review_screenshot_rejected (__main__.ManualImportChecks.test_nonexistent_review_screenshot_rejected) ... ok
+test_old_review_cannot_cover_new_export (__main__.ManualImportChecks.test_old_review_cannot_cover_new_export) ... ok
+test_raw_bytes_and_image_preserved (__main__.ManualImportChecks.test_raw_bytes_and_image_preserved) ... ok
+test_review_cannot_silently_promote_unpassed_submission (__main__.ManualImportChecks.test_review_cannot_silently_promote_unpassed_submission) ... ok
+test_timezone_required (__main__.ManualImportChecks.test_timezone_required) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.061s
+
+OK

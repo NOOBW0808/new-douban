@@ -1,0 +1,65 @@
+Ready douban_m2
+PASS douban_m2 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+Uvicorn app.main:app / douban_m2 / port 57253
+GET /health 200
+GET /api/works 200
+GET /api/works?q=x 200
+GET /api/works?tag_id=1 200
+GET /api/works?q=y&tag_id=1 200
+GET /api/works?q=x&tag_id=1&tag_id=2&tag_id=2&limit=1 200
+GET /api/tags 200
+GET /api/works/1 200
+GET /api/works/2 200
+PASS guest 2 works, filter X once, X 2 tags/3 site reviews/5 examples/0 votes, Y 2 votes/4.0
+GET /api/me 401
+  error AUTH_REQUIRED
+POST /api/users 201
+POST /api/users 409
+  error USERNAME_TAKEN
+GET /api/me 401
+  error AUTH_REQUIRED
+PASS committed session counts []
+POST /api/sessions 201
+GET /api/me 200
+GET /api/works 200
+GET /api/works?q=x 200
+GET /api/works?tag_id=1 200
+GET /api/works?q=y&tag_id=1 200
+GET /api/works?q=x&tag_id=1&tag_id=2&tag_id=2&limit=1 200
+GET /api/tags 200
+GET /api/works/1 200
+GET /api/works/2 200
+PASS authenticated 2 works, filter X once, X 2 tags/3 site reviews/5 examples/0 votes, Y 2 votes/4.0
+POST /api/sessions 201
+GET /api/me 200
+POST /api/sessions 201
+GET /api/me 200
+PASS committed session counts [(1, 1), (4, 2)]
+DELETE /api/sessions/current 403
+  error FORBIDDEN
+GET /api/me 200
+DELETE /api/sessions/current 204
+GET /api/me 401
+  error AUTH_REQUIRED
+DELETE /api/sessions/current 401
+  error AUTH_REQUIRED
+GET /api/works 200
+GET /api/works?q=x 200
+GET /api/works?tag_id=1 200
+GET /api/works?q=y&tag_id=1 200
+GET /api/works?q=x&tag_id=1&tag_id=2&tag_id=2&limit=1 200
+GET /api/tags 200
+GET /api/works/1 200
+GET /api/works/2 200
+PASS logged out 2 works, filter X once, X 2 tags/3 site reviews/5 examples/0 votes, Y 2 votes/4.0
+GET /api/me 200
+GET /api/me 200
+PASS committed session counts [(1, 1), (4, 1)]
+PASS public responses identical, second session and other account independent
+DELETE /api/sessions/current 204
+DELETE /api/sessions/current 204
+PASS committed session counts []
+HTTP server stopped
+Ready douban_m2
+PASS douban_m2 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+PASS M2

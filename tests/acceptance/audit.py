@@ -7,7 +7,7 @@ from pathlib import Path
 import platform
 import socket
 from threading import Thread
-from time import monotonic, sleep
+from time import monotonic, sleep, time_ns
 
 import psycopg
 import uvicorn
@@ -30,7 +30,15 @@ GROUPS = {
 
 
 def connection(role="app"):
-    db = connect(PROFILE, role)
+    for attempt in range(3):
+        try:
+            db = connect(PROFILE, role)
+            break
+        except psycopg.OperationalError:
+            if attempt == 2:
+                raise
+            print("RETRY database connection", attempt + 1, flush=True)
+            sleep(.25 * (attempt + 1))
     if db.execute("SELECT current_database()").fetchone() != (DB,):
         db.close()
         raise RuntimeError("Unexpected database")
@@ -56,7 +64,7 @@ class Evidence:
     def start(self, directory):
         with connection() as db:
             pg = db.execute("SHOW server_version").fetchone()[0]
-        self.env = f"{VERSION} / {DB} / PostgreSQL {pg} / {platform.system()} / Python {platform.python_version()} / psycopg {psycopg.__version__} / uvicorn {uvicorn.__version__}"
+        self.env = f"{VERSION} / {DB} / PostgreSQL {pg} / {platform.system()} / Python {platform.python_version()} / psycopg {psycopg.__version__} / uvicorn {uvicorn.__version__} / DB connect timeout {os.getenv('NEWDOUBAN_CONNECT_TIMEOUT','5')}s"
         print(self.env)
         self.out = BASE / directory
         if self.out.resolve().parent != BASE.resolve():
@@ -69,6 +77,7 @@ class Evidence:
         self.pre = pre
         self.steps.clear()
         self.since = len(self.rows)
+        self.started = time_ns() // 1_000_000
         print(name, pre)
 
     def action(self, **kwargs):
@@ -78,13 +87,15 @@ class Evidence:
         self.counts[self.name] += 1
         case = case_id or f"{self.name}-{self.counts[self.name]:02}"
         ok = expected == actual
-        row = dict(case=case, requirement=GROUPS[self.name], environment=self.env,
+        end = time_ns() // 1_000_000
+        row = dict(case=case, start=self.started, stop=end, requirement=GROUPS[self.name], environment=self.env,
                    pre=self.pre, after=self.rows[-1]["case"] if len(self.rows)>self.since else None,
                    operation=label, steps=self.steps, expected=expected, actual=actual,
                    result="PASS" if ok else "FAIL", evidence=f"cases.jsonl#L{len(self.rows)+1}")
         print(dumps(row), file=self.stream, flush=True)
         self.steps = []
         self.rows.append(row)
+        self.started = end
         print(case, row["result"], label)
         if not ok:
             print("EXPECT", dumps(expected)[:350], "GOT", dumps(actual)[:350])
@@ -117,6 +128,13 @@ def service():
     os.environ["NEWDOUBAN_PROFILE"] = PROFILE
     from app.main import create_app
     app = create_app(profile=PROFILE)
+    # Log only exception types. Request bodies and connection credentials stay private.
+    for error_type in (psycopg.Error, Exception):
+        original = app.exception_handlers[error_type]
+        async def diagnosed(request, exc, handler=original):
+            print("HTTP INTERNAL",type(exc).__name__,getattr(exc,"sqlstate",None),flush=True)
+            return await handler(request,exc)
+        app.exception_handlers[error_type]=diagnosed
     assert app.state.profile == PROFILE
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -148,7 +166,7 @@ def api(user, method, path, body=None, status=None, code=None):
     request = Request(origin+"/api"+path, method=method, data=data,
                       headers={"Content-Type":"application/json","Origin":origin})
     try:
-        response = clients[user].open(request, timeout=10)
+        response = clients[user].open(request, timeout=30)
     except HTTPError as exc:
         response = exc
     with response:

@@ -1,0 +1,14 @@
+test_allure_failure (__main__.ReportChecks.test_allure_failure) ... ok
+test_catalog (__main__.ReportChecks.test_catalog) ... ok
+test_empty_and_null (__main__.ReportChecks.test_empty_and_null) ... ok
+test_html_escape (__main__.ReportChecks.test_html_escape) ... ok
+test_same_star_two_votes (__main__.ReportChecks.test_same_star_two_votes) ... ok
+test_scalar_false (__main__.ReportChecks.test_scalar_false) ... ok
+test_separate_expected_and_actual (__main__.ReportChecks.test_separate_expected_and_actual) ... ok
+test_serialized_decimal (__main__.ReportChecks.test_serialized_decimal) ... ok
+test_source_manifest (__main__.ReportChecks.test_source_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.085s
+
+OK

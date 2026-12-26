@@ -1,0 +1,94 @@
+D:\大学\大三\大三上\大三上专业课\当代数据管理系统\实验课\大作业2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS douban_p09 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+T5 SQL
+INSERT (1, 2, 4) 23505 ratings_pkey unchanged True
+INSERT (3, 1, 0) 23514 ratings_stars_check unchanged True
+INSERT (3, 1, 6) 23514 ratings_stars_check unchanged True
+INSERT (3, 1, None) 23502 stars unchanged True
+INSERT (3, 999, 4) 23503 ratings_work_id_fkey unchanged True
+T4-A anonymous, provenance, target and body checks
+PUT /api/works/1/status {'json': {'status': '在看'}} expected 401 got 401 AUTH_REQUIRED unchanged
+PUT /api/works/1/status {'json': {'status': '在看'}, 'headers': {'Origin': 'https://example.invalid'}} expected 403 got 403 FORBIDDEN unchanged
+PUT /api/works/999/status {'json': {'status': '在看'}} expected 404 got 404 NOT_FOUND unchanged
+PUT /api/works/1/status {'json': {'status': '在看', 'user_id': 2}} expected 422 got 422 INVALID_INPUT unchanged
+PUT /api/works/1/status?user_id=2 {'json': {'status': '在看'}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews {'json': {'body': 'X'}} expected 401 got 401 AUTH_REQUIRED unchanged
+POST /api/works/1/reviews {'json': {'body': 'X'}, 'headers': {'Origin': 'https://example.invalid'}} expected 403 got 403 FORBIDDEN unchanged
+POST /api/works/999/reviews {'json': {'body': 'X'}} expected 404 got 404 NOT_FOUND unchanged
+POST /api/works/1/reviews {'json': {'body': 'X', 'user_id': 2}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews?user_id=2 {'json': {'body': 'X'}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': 4}} expected 401 got 401 AUTH_REQUIRED unchanged
+POST /api/works/1/ratings {'json': {'stars': 4}, 'headers': {'Origin': 'https://example.invalid'}} expected 403 got 403 FORBIDDEN unchanged
+POST /api/works/999/ratings {'json': {'stars': 4}} expected 404 got 404 NOT_FOUND unchanged
+POST /api/works/1/ratings {'json': {'stars': 4, 'user_id': 2}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings?user_id=2 {'json': {'stars': 4}} expected 422 got 422 INVALID_INPUT unchanged
+PUT /api/works/1/status {'json': {'status': '已看'}} expected 422 got 422 INVALID_INPUT unchanged
+PUT /api/works/1/status {'json': {'status': None}} expected 422 got 422 INVALID_INPUT unchanged
+PUT /api/works/1/status {'json': {'status': 1}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews {'json': {'body': ''}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews {'json': {'body': '\u3000\n '}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews {'json': {'body': '\x00'}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews {'json': {'body': 1}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/reviews {'json': {'body': None}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/0/ratings {'json': {'stars': 1}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1.0/ratings {'json': {'stars': 1}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/+1/ratings {'json': {'stars': 1}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/9223372036854775808/ratings {'json': {'stars': 1}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'content': '{"stars":1,"stars":2}', 'headers': {'Content-Type': 'application/json'}} expected 422 got 422 INVALID_INPUT unchanged
+T4-B independent status, vote and comments
+PUT /api/works/1/status 200 {"user_id":1,"work_id":1,"status":"想看","updated_at":"2026-12-23T14:34:57.696233+00:00"}
+PUT /api/works/1/status 200 {"user_id":1,"work_id":1,"status":"在看","updated_at":"2026-12-23T14:34:57.801443+00:00"}
+PUT /api/works/1/status 200 {"user_id":1,"work_id":1,"status":"看过","updated_at":"2026-12-23T14:34:57.905135+00:00"}
+PUT /api/works/1/status 200 {"user_id":1,"work_id":1,"status":"看过","updated_at":"2026-12-23T14:34:57.905135+00:00"}
+DELETE /api/reviews/1 204 
+DELETE /api/reviews/2 204 
+POST /api/works/1/ratings 201 {"rating":{"user_id":2,"work_id":1,"stars":3,"publication_seq":11,"created_at":"2026-12-23T14:34:58.326516+00:00","updated_at":"2026-12-23T14:34:58.326516+00:00"},"stats":{"work_id":1,"rating_count":1,"star_sum":3,"avg_stars":"3.0000000000000000","display_stars":"3.0","star_1":0,"star_2":0,"star_3":1,"star_4":0,"star_5":0}}
+POST /api/works/1/reviews 201 {"review_id":4,"user_id":3,"work_id":1,"body":"只写短评","publication_seq":12,"created_at":"2026-12-23T14:34:58.978954+00:00","updated_at":"2026-12-23T14:34:58.978954+00:00","is_demo":false,"nickname":"丙","like_count":0}
+POST /api/works/1/ratings 201 {"rating":{"user_id":1,"work_id":1,"stars":5,"publication_seq":13,"created_at":"2026-12-23T14:34:59.097444+00:00","updated_at":"2026-12-23T14:34:59.097444+00:00"},"stats":{"work_id":1,"rating_count":2,"star_sum":8,"avg_stars":"4.0000000000000000","display_stars":"4.0","star_1":0,"star_2":0,"star_3":1,"star_4":0,"star_5":1}}
+T5 HTTP strict star type, duplicate, identity and publication
+POST /api/works/1/ratings {'json': {'stars': 1}} expected 409 got 409 RATING_EXISTS unchanged
+POST /api/works/1/ratings {'json': {}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': 0}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': 0}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': 6}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': 6}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': True}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': True}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': '4'}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': '4'}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': None}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': None}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': 3.5}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': 3.5}} expected 422 got 422 INVALID_INPUT unchanged
+POST /api/works/1/ratings {'json': {'stars': 4.0}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': 4.0}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': 1}} expected 403 got 403 FORBIDDEN unchanged
+DELETE /api/works/1/ratings/13 {} expected 403 got 403 FORBIDDEN unchanged
+DELETE /api/works/1/ratings/13 {'json': {}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/2/ratings/13 {'json': {'stars': 1}} expected 404 got 404 NOT_FOUND unchanged
+T4-C multiple comments, edit and archives
+POST /api/works/1/reviews 201 {"review_id":5,"user_id":1,"work_id":1,"body":"第一段\n第二段","publication_seq":15,"created_at":"2026-12-23T14:34:59.702715+00:00","updated_at":"2026-12-23T14:34:59.702715+00:00","is_demo":false,"nickname":"甲","like_count":0}
+POST /api/works/1/reviews 201 {"review_id":6,"user_id":1,"work_id":1,"body":"第一段\n第二段","publication_seq":16,"created_at":"2026-12-23T14:34:59.938871+00:00","updated_at":"2026-12-23T14:34:59.938871+00:00","is_demo":false,"nickname":"甲","like_count":0}
+PASS duplicate vote retained five stars and statistics with two reviews
+PATCH /api/reviews/5 {'json': {'body': '越权'}} expected 403 got 403 FORBIDDEN unchanged
+DELETE /api/reviews/5 {} expected 403 got 403 FORBIDDEN unchanged
+PATCH /api/reviews/5 {'json': {'body': '\u3000'}} expected 422 got 422 INVALID_INPUT unchanged
+PATCH /api/works/1/ratings/13 200 {"old_stars":5,"rating":{"user_id":1,"work_id":1,"stars":5,"publication_seq":13,"created_at":"2026-12-23T14:34:59.097444+00:00","updated_at":"2026-12-23T14:34:59.097444+00:00"},"stats":{"work_id":1,"rating_count":2,"star_sum":8,"avg_stars":"4.0000000000000000","display_stars":"4.0","star_1":0,"star_2":0,"star_3":1,"star_4":0,"star_5":1}}
+PATCH /api/reviews/5 200 {"review_id":5,"user_id":1,"work_id":1,"body":"第一段\n第二段","publication_seq":15,"created_at":"2026-12-23T14:34:59.702715+00:00","updated_at":"2026-12-23T14:34:59.702715+00:00","is_demo":false,"nickname":"甲","like_count":1}
+PATCH /api/works/1/ratings/13 200 {"old_stars":5,"rating":{"user_id":1,"work_id":1,"stars":1,"publication_seq":13,"created_at":"2026-12-23T14:34:59.097444+00:00","updated_at":"2026-12-23T14:35:01.328841+00:00"},"stats":{"work_id":1,"rating_count":2,"star_sum":4,"avg_stars":"2.0000000000000000","display_stars":"2.0","star_1":1,"star_2":0,"star_3":1,"star_4":0,"star_5":0}}
+PATCH /api/reviews/5 200 {"review_id":5,"user_id":1,"work_id":1,"body":"新正文","publication_seq":15,"created_at":"2026-12-23T14:34:59.702715+00:00","updated_at":"2026-12-23T14:35:01.435205+00:00","is_demo":false,"nickname":"甲","like_count":1}
+T4-D exact delete scope, stale IDs after republishing
+DELETE /api/works/1/ratings/13 200 {"work_id":1,"publication_seq":13,"stats":{"work_id":1,"rating_count":1,"star_sum":3,"avg_stars":"3.0000000000000000","display_stars":"3.0","star_1":0,"star_2":0,"star_3":1,"star_4":0,"star_5":0}}
+POST /api/works/1/ratings 201 {"rating":{"user_id":1,"work_id":1,"stars":4,"publication_seq":18,"created_at":"2026-12-23T14:35:01.780941+00:00","updated_at":"2026-12-23T14:35:01.780941+00:00"},"stats":{"work_id":1,"rating_count":2,"star_sum":7,"avg_stars":"3.5000000000000000","display_stars":"3.5","star_1":0,"star_2":0,"star_3":1,"star_4":1,"star_5":0}}
+DELETE /api/works/1/ratings/13 {} expected 404 got 404 NOT_FOUND unchanged
+PATCH /api/works/1/ratings/13 {'json': {'stars': 2}} expected 404 got 404 NOT_FOUND unchanged
+DELETE /api/reviews/5 204 
+DELETE /api/reviews/5 {} expected 404 got 404 NOT_FOUND unchanged
+PATCH /api/reviews/5 {'json': {'body': '无效'}} expected 404 got 404 NOT_FOUND unchanged
+PASS 10 tables checked after each deletion, one other like retained
+PASS T5 concurrent creates 201/409 saved [(Decimal('2'),)]
+Ready douban_p09
+PASS douban_p09 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+PASS P09 T4/T5 ratings

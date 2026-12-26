@@ -1,0 +1,24 @@
+{"module": "upgrade", "start": 1798036338567, "stop": 1798036362673, "result": "PASS"}
+{"module": "import", "start": 1798036364899, "stop": 1798036365378, "result": "PASS"}
+{"module": "batches", "start": 1798036365378, "stop": 1798036382910, "result": "PASS"}
+{"module": "source_check", "start": 1798036382910, "stop": 1798036384507, "result": "PASS", "exit": 0}
+{"module": "import_check", "start": 1798036384508, "stop": 1798036387859, "result": "PASS", "exit": 0}
+{"module": "common_check", "start": 1798036387860, "stop": 1798036389605, "result": "PASS", "exit": 0}
+{"module": "startup_check", "start": 1798036389605, "stop": 1798036391491, "result": "PASS", "exit": 0}
+{"module": "test_seed_demo", "start": 1798036391492, "stop": 1798036409427, "result": "PASS", "exit": 0}
+{"module": "auth", "start": 1798036413437, "stop": 1798036426684, "result": "PASS", "exit": 0}
+{"module": "catalog", "start": 1798036430912, "stop": 1798036444613, "result": "PASS", "exit": 0}
+{"module": "community", "start": 1798036448708, "stop": 1798036467453, "result": "PASS", "exit": 0}
+{"module": "social", "start": 1798036471643, "stop": 1798036487244, "result": "PASS", "exit": 0}
+{"module": "ratings.write", "start": 1798036491095, "stop": 1798036508963, "result": "PASS", "exit": 0}
+{"module": "ratings.ranking", "start": 1798036511458, "stop": 1798036523338, "result": "PASS", "exit": 0}
+{"module": "ratings.reconcile", "start": 1798036525617, "stop": 1798036571194, "result": "PASS", "exit": 0}
+{"module": "m2_check", "start": 1798036571195, "stop": 1798036594667, "result": "PASS", "exit": 0}
+{"module": "m3_check", "start": 1798036594668, "stop": 1798036669893, "result": "PASS", "exit": 0}
+{"module": "acceptance", "start": 1798036675086, "stop": 1798036771744, "result": "PASS", "exit": 0}
+{"module": "sql.run", "start": 1798036771745, "stop": 1798036788395, "result": "PASS", "exit": 0}
+{"module": "report_check", "start": 1798036788396, "stop": 1798036788846, "result": "PASS", "exit": 0}
+{"module": "manual_page_check", "start": 1798036788846, "stop": 1798036794700, "result": "PASS", "exit": 0}
+{"module": "db_experiments", "start": 1798036794701, "stop": 1798036811274, "result": "PASS", "exit": 0}
+{"module": "catalog_plans", "start": 1798036811274, "stop": 1798036842027, "result": "PASS", "exit": 0}
+{"module": "journey", "start": 1798036842027, "stop": 1798036897081, "result": "PASS", "exit": 0}

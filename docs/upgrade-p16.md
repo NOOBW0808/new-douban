@@ -1,26 +1,54 @@
 # P15 → P16 升级
 
-新建库使用 [schema.sql](../db/schema.sql)。已有 P15 项目库使用 [upgrade_p16.sql](../db/upgrade_p16.sql)，按库单独执行。适用于项目默认的 douban_ 库名、nd_ 对应应用角色和原约束名。测试库同样需要升级或在独立目录重新建库。setup 不迁移旧表。
+这一步适用于仍使用 P15 结构的旧库。新库按 [README](../README.md#快速启动)初始化，已有 P16 库直接看 [P16 → P17](upgrade-p17.md)。本页的 SQL 使用原 P15 约束名，目标库须有项目的 `douban_<配置>` 库名及 `nd_<配置>_app` 应用角色。现行 `setup` 只建新库或检查现行库。
 
-1. 暂停应用写入，备份目标数据库和角色并验证可恢复。按本机项目配置核对端口、库名和所有者。评分列转换需要独占锁和额外磁盘空间。升级使用 5 秒锁等待上限，争用时先退出，留到维护窗口重试。
-2. 以库所有者连接指定目标，在执行前检查下列结果，特别是当前库名和违规明细。
+## 升级前
+
+暂停应用及其他写入，用下列命令备份目标库并保留所需角色定义。可按[空库恢复方法](upgrade-p17.md#需要退回旧版时)验证备份。项目自带集群用下面的命令启动数据库并读出端口。请先安装[运行依赖](../README.md#快速启动)，确保 `pg_dump`、`pg_restore` 和 `psql` 可在 PATH 中找到。按实际目标修改数据库名和所有者。自管库用已核对的连接信息替代这些变量。
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -B -X utf8 -m scripts.local_db start
+if ($LASTEXITCODE -ne 0) { throw 'Database start failed' }
+$ndCluster = & $py -B -X utf8 -c 'from app.settings import HOME; print(HOME)'
+if ($LASTEXITCODE -ne 0) { throw 'Could not locate project cluster' }
+$ndPort = [int](Get-Content -LiteralPath (Join-Path $ndCluster 'port'))
+$ndDatabase = 'douban_real'
+$ndOwner = 'nd_owner'
+$ndBackup = Join-Path $HOME ('newdouban-p15-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.dump')
+pg_dump -h 127.0.0.1 -p $ndPort -U $ndOwner -d $ndDatabase -Fc -f $ndBackup
+if ($LASTEXITCODE -ne 0) { throw 'Backup failed' }
+pg_restore --list $ndBackup
+if ($LASTEXITCODE -ne 0) { throw 'Backup listing failed' }
+```
+
+PostgreSQL 客户端按连接配置取密码或提示输入。项目默认所有者的凭据在集群目录的 `nd_owner` 文件中。以库所有者连接，检查数据库名、用户、端口、ICU 排序规则及历史自赞明细。在 PowerShell 执行 `psql -X -h 127.0.0.1 -p $ndPort -U $ndOwner -d $ndDatabase`，进入 `psql` 后运行下面的查询，随后用 `\q` 退出。
 
 ```sql
 SELECT current_database(), current_user, inet_server_port();
+SELECT to_regclass('public.follow_periods'), to_regclass('public.follows'),
+       to_regcollation('"und-x-icu"');
 SELECT l.user_id, l.review_id FROM public.review_likes l
 JOIN public.reviews r USING (review_id, user_id)
 ORDER BY l.review_id, l.user_id;
 ```
 
-3. 在项目根目录用本机已经核对过的连接参数运行。以下命令以 PowerShell 环境中的端口和目标库变量为例。请使用单独的 psql 进程，不要在外部再包事务。
+P15 有旧关注表 `follow_periods`。若 ICU 查询为空，须先在提供该排序规则的 PostgreSQL 实例验证迁移。改评分数据类型需要独占锁和额外空间，留出维护时间。
+
+## 执行与排错
+
+在仓库根目录运行 [upgrade_p16.sql](../db/upgrade_p16.sql)。脚本自带事务，直接从一个独立的 `psql` 进程执行。
 
 ```powershell
-psql -X -h 127.0.0.1 -p $env:PGPORT -U nd_owner -d $env:PGDATABASE -v ON_ERROR_STOP=1 -f db/upgrade_p16.sql
+psql -X -h 127.0.0.1 -p $ndPort -U $ndOwner -d $ndDatabase -v ON_ERROR_STOP=1 -f db/upgrade_p16.sql
+if ($LASTEXITCODE -ne 0) { throw 'P16 upgrade failed' }
 ```
 
-脚本在同一事务内锁定用户、片单、短评和点赞表，统一检查历史自赞、用户名忽略大小写后的冲突、同一主人片单名去首尾空白后的冲突。任一违规就抛出 23514、p16_data_conflicts，DETAIL 按组列出完整的账号 ID 与原名、主人 ID 与片单 ID 和原名、点赞人及短评 ID。由数据所有者核实，脚本不会改名、合并或删记录。依赖 PostgreSQL 中的 ICU 排序规则 `und-x-icu`，预检可运行 `SELECT to_regcollation('"und-x-icu"');`，若为空请先在支持 ICU 的 PostgreSQL 实例验证迁移。锁等待、视图依赖或约束异常均使本次事务失效，连接退出后自动回滚。排除原因后可重跑。若提交后需要退回旧版，应同时恢复升级前备份与对应应用，并另行核对升级后的新增写入。
+脚本统一检查历史自赞、用户名忽略大小写后的冲突、同一主人片单名去首尾空白后的冲突。发现违规时，以 `23514` 和 `p16_data_conflicts` 中止，错误的 `DETAIL` 按组列出账号、片单和点赞的编号及原值。由数据所有者确认如何处理原记录，处理后再重跑。锁等待超过 5 秒、额外视图依赖或约束异常也会使事务失败，连接退出后回滚。
 
-4. 确认两列为无固定小数位的 numeric，演示标记默认为 false，统计视图可用，片单两列可写。已有真实账号保持普通身份。原本已被 smallint 舍入的值无法反推原始小数。
+## 升级后核对
+
+两列 `stars` 都应为无固定小数位的 `numeric`，`users.is_demo` 默认为 `false`，已有用户仍是普通身份。检查统计视图、限制自赞的触发器和两项列授权。原本已被 `smallint` 舍入的星值无法反推原始小数。
 
 ```sql
 SELECT table_name,column_name,data_type,numeric_scale,column_default
@@ -35,8 +63,10 @@ SELECT has_column_privilege('nd_' || substr(current_database(),8) || '_app',
     'public.list_items','recommendation','UPDATE');
 ```
 
-P16 用户名索引 users_username_ci 使用 ICU 小写表达式，注册重名返回 409 USERNAME_TAKEN。片单索引 playlists_owner_name_key 使用主人 ID 和去首尾空白的名称，重名返回 409 PLAYLIST_NAME_TAKEN。
+`users_username_ci` 使用 ICU 小写表达式，`playlists_owner_name_key` 使用主人 ID 和去首尾空白的名称。P16 保留统计视图的对象标识和授权，事务内先解除对评分列的类型依赖，改型后恢复实际查询。P16 验证完成后，继续 [P16 → P17](upgrade-p17.md)。如需退回，参照[单独空库恢复备份](upgrade-p17.md#需要退回旧版时)。
 
-P16 保留统计视图的对象标识和授权。事务内部先用列类型一致的临时定义解除对评分列的依赖，改型后在提交前恢复实际查询。演示数据初始化与升级分开，见 [README](../README.md)。
+从仓库根目录运行下面的命令可在临时集群重走归档 P15 的升级和隔离回归。每次用一个新的运行名。现有[升级日志](testing/evidence/upgrade.txt)记录了自赞、重名、视图依赖失败后的回滚，以及成功迁移后两次核对。
 
-在独立环境复验可执行 `python -B -X utf8 -m tests.p16 replay01`。每次另取新名称。该命令启动全新临时集群，使用本项目 P15 归档和 P16 新建脚本验证，不使用任何已有数据库。
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m tests.p16 replay01
+```

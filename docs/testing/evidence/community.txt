@@ -1,0 +1,79 @@
+D:\大学\大三\大三上\大三上专业课\当代数据管理系统\实验课\大作业2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS douban_p10 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+database douban_p10 server 140024 role nd_p10_app
+REJECT POST /api/playlists 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT POST /api/playlists 403 FORBIDDEN field None 8 tables unchanged
+REJECT POST /api/playlists/1/items 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT POST /api/playlists/1/items 403 FORBIDDEN field None 8 tables unchanged
+REJECT DELETE /api/playlists/1/items/2 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT DELETE /api/playlists/1/items/2 403 FORBIDDEN field None 8 tables unchanged
+REJECT DELETE /api/playlists/1 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT DELETE /api/playlists/1 403 FORBIDDEN field None 8 tables unchanged
+REJECT POST /api/reviews/1/likes 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT POST /api/reviews/1/likes 403 FORBIDDEN field None 8 tables unchanged
+REJECT DELETE /api/reviews/1/likes/me 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT DELETE /api/reviews/1/likes/me 403 FORBIDDEN field None 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field work_id 8 tables unchanged
+REJECT POST /api/playlists 422 INVALID_INPUT field name 8 tables unchanged
+REJECT POST /api/playlists 422 INVALID_INPUT field None 8 tables unchanged
+REJECT POST /api/playlists 422 INVALID_INPUT field name 8 tables unchanged
+REJECT POST /api/playlists 422 INVALID_INPUT field description 8 tables unchanged
+REJECT POST /api/playlists 422 INVALID_INPUT field description 8 tables unchanged
+REJECT POST /api/playlists/1/items 422 INVALID_INPUT field recommendation 8 tables unchanged
+REJECT POST /api/playlists 422 INVALID_INPUT field None 8 tables unchanged
+REJECT POST /api/reviews/1/likes?user_id=2 422 INVALID_INPUT field None 8 tables unchanged
+REJECT DELETE /api/reviews/1/likes/me 422 INVALID_INPUT field None 8 tables unchanged
+REJECT GET /api/playlists/1 422 INVALID_INPUT field None 8 tables unchanged
+REJECT GET /api/playlists/0 422 INVALID_INPUT field playlist_id 8 tables unchanged
+REJECT GET /api/playlists/-1 422 INVALID_INPUT field playlist_id 8 tables unchanged
+REJECT GET /api/playlists/1.0 422 INVALID_INPUT field playlist_id 8 tables unchanged
+REJECT GET /api/playlists/１２ 422 INVALID_INPUT field playlist_id 8 tables unchanged
+REJECT GET /api/playlists/9223372036854775808 422 INVALID_INPUT field playlist_id 8 tables unchanged
+PASS T5 inputs, guest and cross-origin writes
+REJECT GET /api/users/99/playlists 404 NOT_FOUND field None 8 tables unchanged
+REJECT POST /api/playlists 409 PLAYLIST_NAME_TAKEN field name 8 tables unchanged
+PASS T7a-1 empty, UTC, normalized text, same name, different owners, same owner rejected
+REJECT POST /api/playlists/2/items 403 FORBIDDEN field None 8 tables unchanged
+REJECT POST /api/playlists/2/items 404 NOT_FOUND field None 8 tables unchanged
+REJECT POST /api/playlists/2/items 409 ITEM_EXISTS field work_id 8 tables unchanged
+REJECT DELETE /api/playlists/2/items/1 403 FORBIDDEN field None 8 tables unchanged
+REJECT DELETE /api/playlists/2 403 FORBIDDEN field None 8 tables unchanged
+PASS T7a-2 [(2, 1, '适合周末'), (2, 2, '仅本单收录'), (3, 1, '值得重看')] GET sorted cards for guest and both owners
+REJECT DELETE /api/playlists/2/items/1 404 NOT_FOUND field None 8 tables unchanged
+REJECT GET /api/playlists/2 404 NOT_FOUND field None 8 tables unchanged
+REJECT DELETE /api/playlists/2 404 NOT_FOUND field None 8 tables unchanged
+REJECT POST /api/playlists/2/items 404 NOT_FOUND field None 8 tables unchanged
+PASS T7a-3 after remove/re-add/delete [(3, 1, '值得重看')] works=[1,2]
+T7b DB = public counts = catalog {1: 0, 2: 0, 3: 0}
+REJECT POST /api/reviews/1/likes 403 FORBIDDEN field None 8 tables unchanged
+REJECT POST /api/reviews/1/likes 422 INVALID_INPUT field None 8 tables unchanged
+REJECT POST /api/reviews/1:1/likes 422 INVALID_INPUT field review_id 8 tables unchanged
+REJECT POST /api/reviews/5/likes 404 NOT_FOUND field None 8 tables unchanged
+REJECT GET /api/reviews/5/likes 404 NOT_FOUND field None 8 tables unchanged
+REJECT DELETE /api/reviews/5/likes/me 404 NOT_FOUND field None 8 tables unchanged
+T7b DB = public counts = catalog {1: 1, 2: 0, 3: 0}
+REJECT POST /api/reviews/1/likes 409 LIKE_EXISTS field None 8 tables unchanged
+T7b DB = public counts = catalog {1: 1, 2: 0, 3: 0}
+T7b DB = public counts = catalog {1: 0, 2: 0, 3: 0}
+PASS T7b-1 0 -> 1 -> 1 -> 0, repeat unlike=0
+T7b DB = public counts = catalog {1: 2, 2: 1, 3: 0}
+T7b DB = public counts = catalog {1: 1, 2: 1, 3: 0}
+PASS T7b-2 remaining likes [(1, 2), (3, 1)]
+PASS T5 SQL INSERT INTO list_items VALUES (3,1,'改写') 23505 list_items_pkey
+PASS T5 SQL INSERT INTO review_likes VALUES (3,1) 23505 review_likes_pkey
+PASS T5 SQL INSERT INTO list_items VALUES (3,2,'　') 23514 list_items_recommendation_check
+PASS T5 SQL INSERT INTO list_items VALUES (3,99,'缺片') 23503 list_items_work_id_fkey
+PASS T5 SQL INSERT INTO review_likes VALUES (1,5) 23503 review_likes_review_id_fkey
+PASS T5 simultaneous requests /api/playlists/3/items 201 409 ITEM_EXISTS
+PASS T5 simultaneous requests /api/reviews/1/likes 201 409 LIKE_EXISTS
+T7b DB = public counts = catalog {1: 2, 2: 1, 3: 0}
+REJECT POST /api/playlists 401 AUTH_REQUIRED field None 8 tables unchanged
+REJECT DELETE /api/reviews/1/likes/me 401 AUTH_REQUIRED field None 8 tables unchanged
+PASS P10 T7a T7b T5

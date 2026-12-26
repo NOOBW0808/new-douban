@@ -1,0 +1,127 @@
+T1-01M metadata only
+P17 / douban_p13a / PostgreSQL 14.24 / Windows / Python 3.14.7 / psycopg 3.3.4 / uvicorn 0.48.0 / DB connect timeout 15s
+HTTP http://127.0.0.1:63680 p13a
+T1 已有 p13a，独立空 schema，仅用 P02 离线文件
+T1-01M PASS 交付版核对 40 份来源元数据与固定清洗文件，未读取 HTML
+T1-02 PASS 隔离建表，比较前后表数
+T1-03 PASS new，提交后另连逐片读回、核 7 表
+T1-04 PASS reuse，提交后另连逐片读回、核 7 表
+T1 removed isolated schema p13a_be077baa14d54b2a9831cb58b3b39622
+T2 恢复 P06 夹具，两名新用户分别注册、登录
+T2-01 PASS p13ajia 注册，另行登录前无身份
+T2-02 PASS p13ajia 错密拒绝，再以正确密码登录
+T2-03 PASS p13ayi 注册，另行登录前无身份
+T2-04 PASS p13ayi 错密拒绝，再以正确密码登录
+T2-05 PASS 重复注册乙
+T2-06 PASS p13ajia 四类记录仅本人
+T2-07 PASS p13ayi 四类记录仅本人
+T2-08 PASS 甲退出后写入失败，公开读、乙身份有效
+T3 恢复 P06 夹具，游客、甲两种身份，X 有标签 1、2，Y 仅 2
+T3-01 PASS guest 标签
+T3-02 PASS guest 列表
+T3-03 PASS guest 列表?q=x
+T3-04 PASS guest 列表?tag_id=1
+T3-05 PASS guest 列表?tag_id=1&tag_id=2
+T3-06 PASS guest 列表?q=X&tag_id=2
+T3-07 PASS guest 列表?q=Y&tag_id=1
+T3-08 PASS guest 列表?q=none
+T3-09 PASS guest 列表?q=%25
+T3-10 PASS guest 详情、来源分、来源短评和全部站内短评
+T3-11 PASS jia 标签
+T3-12 PASS jia 列表
+T3-13 PASS jia 列表?q=x
+T3-14 PASS jia 列表?tag_id=1
+T3-15 PASS jia 列表?tag_id=1&tag_id=2
+T3-16 PASS jia 列表?q=X&tag_id=2
+T3-17 PASS jia 列表?q=Y&tag_id=1
+T3-18 PASS jia 列表?q=none
+T3-19 PASS jia 列表?q=%25
+T3-20 PASS jia 详情、来源分、来源短评和全部站内短评
+T4 恢复 P06 夹具，甲、乙，X 初始无评分
+T4-01 PASS 甲切换想看，无伴生评分、短评
+T4-02 PASS 甲切换在看，无伴生评分、短评
+T4-03 PASS 甲切换看过，无伴生评分、短评
+T4-04 PASS 甲发表，乙读回
+T4-05 PASS 乙越权 PATCH /works/1/ratings/6
+T4-06 PASS 乙越权 DELETE /works/1/ratings/6
+T4-07 PASS 乙越权 PATCH /reviews/4
+T4-08 PASS 乙越权 DELETE /reviews/4
+T4-09 PASS 作者各改一次，只保留当前值
+T4-10 PASS 删分保留标记、短评和赞
+T4-11 PASS 重评换号，旧号无效，删评清赞，保留新分
+T5 恢复 P06 夹具，仅甲登录，X 无票，Y 有甲乙两票
+T5-01 PASS API 非法输入 {'stars': 0}
+T5-02 PASS API 非法输入 {'stars': 6}
+T5-03 PASS API 非法输入 {'stars': 3.5}
+T5-04 PASS API 非法输入 {'stars': 4.0}
+T5-05 PASS API 非法输入 {'stars': True}
+T5-06 PASS API 非法输入 {'stars': '4'}
+T5-07 PASS API 非法输入 {'stars': None}
+T5-08 PASS API 非法输入 {}
+T5-09 PASS 合法对照，同人换片、同片换人、赞、关注
+T5-10 PASS SQL 用户名唯一 后复查原表
+T5-11 PASS SQL 同人同片重复 后复查原表
+T5-12 PASS SQL 未打分者 0 星 后复查原表
+T5-13 PASS SQL 未打分者 6 星 后复查原表
+T5-14 PASS SQL 非空列 后复查原表
+T5-15 PASS SQL 作品外键 后复查原表
+T5-16 PASS SQL 同单同片组合键 后复查原表
+T5-17 PASS SQL 同人同评组合键 后复查原表
+T5-18 PASS SQL 关注关系单向唯一 后复查原表
+T5-19 PASS SQL 自关注 后复查原表
+T6 恢复 P06 夹具，X 从零票起，Y 两票均分 4，另连逐票核算
+T6-01 PASS 0 初始
+T6-02 PASS 1 甲 5
+T6-03 PASS 1a 甲重复新增 1 星被拒
+T6-04 PASS 1b 乙改甲被拒
+T6-05 PASS 2 乙 3
+T6-06 PASS 3 甲 5 改 1
+T6-07 PASS 4 乙删
+T6-08 PASS 5 甲删至零票
+T6 恢复 P06 夹具，同星组，另建新片 91313 作为低分对照
+T6-09 PASS 同均分 4，Y 两票领先 X 一票
+T6-10 PASS 同星两票，X 两标签三短评，新片 2+5+1，名次 1、1、3
+T6-11 PASS 增一评不改票数
+T6 恢复 P06 夹具，三票 5、5、1，独立初态
+T6-12 PASS 三票总分 11，均分 11/3
+T7a 恢复 P06 夹具，甲已有片单 1，乙无片单
+T7a-01 PASS 甲创建，乙查看空单
+T7a-02 PASS jia 看甲列表、明细，越权和重复未覆盖
+T7a-03 PASS yi 看甲列表、明细，越权和重复未覆盖
+T7a-04 PASS 甲移 X 留 Y
+T7a-05 PASS 删单清明细，原单推荐语及两片仍在
+T7b 恢复 P06 夹具，甲乙丙，短评 1 属乙，初始 0 赞
+T7b-01 PASS guest GET 公开赞数与逐评详情
+T7b-02 PASS jia POST 公开赞数与逐评详情
+T7b-03 PASS jia 重复 公开赞数与逐评详情
+T7b-04 PASS jia DELETE 公开赞数与逐评详情
+T7b-05 PASS jia POST 公开赞数与逐评详情
+T7b-06 PASS bing POST 公开赞数与逐评详情
+T7b-07 PASS jia DELETE 公开赞数与逐评详情
+T7b-08 PASS jia DELETE 公开赞数与逐评详情
+T7b-09 PASS 乙删评后赞清空
+T7c 恢复 P06 夹具，甲乙无关系，乙已有关注前内容
+T7c-01 PASS 甲未关注
+T7c-02 PASS 拒自关、拒重复，关注前评分及短评可见
+T7c-03 PASS 互关，乙先评分后短评
+T7c-04 PASS 段内编辑，原序展示
+T7c-05 PASS 两次取关，反向独立，全部隐藏
+T7c-06 PASS 重关看最新版及空档
+T7c-07 PASS 删除移除旧内容，重评另计
+C 恢复 P06 夹具，两个独立事务同写甲 X，初始无票
+C-01 PASS 双连接并发、第三连接复查
+HTTP stopped
+PASS douban_p13a 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+T1 4 {'PASS': 4}
+T2 8 {'PASS': 8}
+T3 20 {'PASS': 20}
+T4 11 {'PASS': 11}
+T5 19 {'PASS': 19}
+T6 12 {'PASS': 12}
+T7a 5 {'PASS': 5}
+T7b 9 {'PASS': 9}
+T7c 7 {'PASS': 7}
+C 1 {'PASS': 1}
+T1–T7 95 {'PASS': 95}
+INTERRUPTED []
+PASS P13A

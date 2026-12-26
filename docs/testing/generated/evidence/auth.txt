@@ -1,0 +1,11 @@
+D:\大学\大三\大三上\大三上专业课\当代数据管理系统\实验课\大作业2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS douban_p08 3 credentials verified (correct/wrong), stats [(1, 0, None, 0, 0), (2, 2, Decimal('4.0'), 1, 1)] X:2 tags,3 reviews; status,playlist,empty interactions OK
+T2-01 PASS invalid input 422, guest 401, browser origin rejection 403; users=3 sessions=0
+T2-02/T5 PASS 201/409/201, NFC, trim, case-insensitive, nickname, UTC, independent salts
+T2-03 PASS wrong and unknown 401 BAD_CREDENTIALS, exact password 201, me 200, logout 204
+T2-04/T5 PASS parallel registration [201, 409] one account persisted
+T2-05 PASS independent sessions 1/1/2, 24h, DB digest match, host-only Strict HttpOnly /, HTTPS Secure
+T2-06 PASS cross-origin 403, logout 204, missing/revoked 401, other sessions 1/2 valid
+T2-07 PASS expired me/write/logout 401, yi still valid, then logout 204; active sessions=0
+PASS P08 T2-01..07 including T5 username checks

@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新豆瓣人工验收</title>
+<style>body{font:16px/1.7 system-ui;max-width:1000px;margin:30px auto;padding:0 18px;background:#f3f6f8;color:#24313d}header,article{background:white;border:1px solid #dce2e7;border-radius:12px;padding:22px;margin:16px 0}button,a,input,select{font:inherit}button,a{margin:5px;padding:7px}button{cursor:pointer}textarea{display:block;width:96%;min-height:90px;padding:10px}img{max-width:300px;max-height:200px}label{display:block;margin:12px 0}#message{color:#175838}</style>
+<link rel="stylesheet" href="manual.css">
+<header><div class="eyebrow">新豆瓣　/　测试工作台</div><h1>人工验收</h1><p>在普通窗口登录 A，隐私窗口登录 B。请使用新用户名，在实际结果中记录账号和观察到的数值，截图避开密码。独立测试库会保留操作记录。</p>
+<a href="/" target="_blank" rel="noopener">打开测试网站</a><button id="json">导出结果与截图 JSON</button><button id="html">导出只读报告 HTML</button>
+<label>导入上次记录 <input id="import" type="file" accept=".json"></label><label>测试人 <input id="tester"></label><label>环境与版本 <input id="environment" size="55"></label>
+<p>截图后点击对应用例的绿色虚线区域，按 Ctrl+V 即可粘贴，也可从文件夹选择。结果与截图自动保存在当前浏览器，每张图片限 5 MB。请在同一浏览器继续，并导出 JSON 备份或提交。HTML 可离线阅读。</p>
+<button id="folder">保存到本机文件夹</button><span id="location" role="status"></span><button id="baseline">重新检查基线</button><span id="baseline-message" role="status"></span></header>
+<p>新增 <a href="#M15">M15 按编号查找用户与主页</a>，可独立检查，无需更改关注关系。M10 已更新操作步骤，旧版判定和截图仅对应原测试。</p>
+<section class="rail"><div><span id="summary"></span><progress value="0"></progress></div><span id="message" role="status"></span><a href="allure.html" target="_blank" rel="noopener">Allure 测试报告 ↗</a></section>
+<div class="layout"><nav aria-label="选择用例"></nav><main></main></div>
+<script>
+"use strict";
+let db,catalog,data,readiness;const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+let pending=Promise.resolve();
+function message(s){$("#message").textContent=s}
+function summary(){
+ const counts={未测试:0,通过:0,失败:0,阻塞:0};
+ $("nav").innerHTML=catalog.map(c=>{
+   const r=result(c.id),status=r.status;counts[status]++;
+   return '<a href="#'+c.id+'"><span>'+c.id+'　'+esc(c.title)+'</span><small data-state="'+status+'">'+status+'</small></a>';
+ }).join("");
+ $("progress").max=catalog.length;
+ $("progress").value=catalog.length-counts.未测试;
+ $("#summary").textContent=Object.entries(counts).map(([k,v])=>k+" "+v).join("　");
+}
+function result(id){return data.results[id]??={status:"未测试",actual:"",images:[]}}
+function save(){data.updated=new Date().toISOString();const copy=structuredClone(data);
+pending=pending.catch(()=>{}).then(()=>new Promise((ok,no)=>{const t=db.transaction("records","readwrite");t.objectStore("records").put(copy,"current");t.oncomplete=ok;t.onerror=()=>no(t.error)}));
+pending.then(()=>message("已保存 "+copy.updated)).catch(e=>message("保存失败，请立即导出JSON。"+e.message));summary();return pending}
+function render(){$("#tester").value=data.tester||"";$("#environment").value=data.environment||"";
+const banner=readiness?'<div class="baseline '+(readiness.ready?'ok':'warn')+'"><b>自动基线检查</b>　'+esc(readiness.messages.join(' '))+'<br><small>电影 '+readiness.movies+' 部 · 目标片 '+readiness.ratings+' 人 · '+esc(readiness.display||'空')+' · 人工账号 '+readiness.manual_accounts+' 个 · '+esc(readiness.checked)+'</small></div>':'';
+$("main").innerHTML=banner+catalog.map(c=>{const r=result(c.id);const block=["purpose","pre","steps","input","expected","calculation_basis"].map((k,i)=>'<p><b>'+["测试目的","前置条件","操作步骤","测试输入","预期输出","计算与判定依据"][i]+'</b>　'+(Array.isArray(c[k])?'<ol>'+c[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':esc(c[k]))+'</p>').join('');const shots=c.screenshots.map(x=>esc(x.name)+'（'+esc(x.when)+'）。画面要求 '+esc(x.content)).join('；');return '<article id="'+c.id+'"><h2>'+esc(c.id+" "+c.title)+'</h2>'+block+'<p><b>截图检查点</b>　'+shots+'</p><label>实际结果<textarea data-actual="'+c.id+'">'+esc(r.actual)+'</textarea></label><label>判定 <select data-status="'+c.id+'">'+["未测试","通过","失败","阻塞"].map(x=>'<option '+(x===r.status?"selected":"")+'>'+x+'</option>').join("")+'</select></label><div class="paste-zone" tabindex="0" data-paste="'+c.id+'">点击此区域后直接按 Ctrl+V 粘贴截图。也可以使用下方文件选择。</div><label>从文件夹选择截图 <input type="file" accept="image/png,image/jpeg,image/webp" multiple data-files="'+c.id+'"></label>'+r.images.map((im,i)=>'<figure><img alt="'+esc(im.name)+'" src="'+im.url+'"><figcaption>'+esc(im.name)+' <button data-remove="'+c.id+'" data-index="'+i+'">移除</button></figcaption></figure>').join("")+'</article>'}).join("");summary()}
+document.addEventListener("input",e=>{if(e.target.dataset.actual){result(e.target.dataset.actual).actual=e.target.value;save()}if(["tester","environment"].includes(e.target.id)){data[e.target.id]=e.target.value;save()}});
+async function storeImage(id,file,name){if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5242880)throw Error("仅接收5MB以内PNG/JPEG/WebP截图");const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});result(id).images.push({name:name||file.name||("截图-"+Date.now()+".png"),url});await save();render()}
+document.addEventListener("paste",async e=>{const zone=e.target.closest?.("[data-paste]");if(!zone)return;const item=[...(e.clipboardData?.items||[])].find(x=>x.kind==="file"&&x.type.startsWith("image/"));if(!item){message("剪贴板中没有 PNG、JPEG 或 WebP 图片");return}e.preventDefault();try{const file=item.getAsFile();const ext=file.type.split("/")[1].replace("jpeg","jpg");const id=zone.dataset.paste,stamp=new Date().toISOString().replace(/[:.]/g,"-");await storeImage(id,file,id+"-粘贴-"+stamp+"."+ext);document.querySelector('[data-paste="'+id+'"]').focus({preventScroll:true});message("已粘贴并保存截图")}catch(err){message(err.message)}});
+document.addEventListener("change",async e=>{try{
+if(e.target.dataset.status){result(e.target.dataset.status).status=e.target.value;await save()}
+if(e.target.dataset.files){const id=e.target.dataset.files;for(const f of e.target.files)await storeImage(id,f,f.name)}
+if(e.target.id==="import"){const n=JSON.parse(await e.target.files[0].text());if(n.schema!==1||!n.results)throw Error("格式不正确");
+const clean={schema:1,tester:String(n.tester||""),environment:String(n.environment||""),results:{}};
+for(const c of catalog){const r=n.results[c.id];if(!r)continue;if(!["未测试","通过","失败","阻塞"].includes(r.status)||typeof r.actual!=="string"||!Array.isArray(r.images)||r.images.some(im=>typeof im.name!=="string"||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(im.url)))throw Error("记录或图片格式不正确");clean.results[c.id]=r}
+if(confirm("导入将替换本地记录，是否继续？")){data=clean;await save();render()}}
+}catch(err){message(err.message)}});
+document.addEventListener("click",async e=>{if(e.target.dataset.remove){result(e.target.dataset.remove).images.splice(Number(e.target.dataset.index),1);await save();render()}});
+function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$("#baseline").onclick=async()=>{try{const res=await fetch("/testing/readiness",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);readiness=await res.json();await pending;render();$("#baseline-message").textContent="已重新读取，仅检查不修改数据库"}catch(e){$("#baseline-message").textContent="基线读取失败 "+e.message}};
+$("#json").onclick=()=>download("manual-results.json",JSON.stringify({...data,cases:catalog},null,2),"application/json");
+$("#folder").onclick=async()=>{
+ const info=$("#location");
+ if(!window.showDirectoryPicker){info.textContent="当前浏览器请用上方 JSON 或 HTML 导出。";return}
+ try{
+  const base=await window.showDirectoryPicker({mode:"readwrite"});
+  const snapshot=structuredClone({...data,cases:catalog});
+  const name="manual-"+new Date().toISOString().replace(/[:.]/g,"-");
+  const dir=await base.getDirectoryHandle(name,{create:true});
+  async function write(file,bytes){
+   const h=await dir.getFileHandle(file,{create:true});
+   const writer=await h.createWritable();
+   await writer.write(bytes);
+   await writer.close();
+  }
+  await write("manual-results.json",JSON.stringify(snapshot,null,2));
+  for(const c of catalog){
+   for(const [i,im] of snapshot.results[c.id].images.entries()){
+    const blob=await (await fetch(im.url)).blob();
+    await write(c.id+"-"+(i+1)+"."+blob.type.split("/")[1],blob);
+   }
+  }
+  info.textContent="已保存至 "+base.name+" / "+name;
+ }catch(err){info.textContent=err.name==="AbortError"?"已取消":"保存失败，请用 JSON 导出。"+err.message}
+};
+$("#html").onclick=()=>download("manual-report.html",'<!doctype html><meta charset="utf-8"><title>人工结果</title><style>body{max-width:1000px;margin:auto;font:16px/1.7 system-ui}article{border-bottom:1px solid #ccc;padding:15px}img{max-width:95%}p{white-space:pre-wrap}</style><h1>人工验收结果</h1><p>'+esc(data.tester)+"　"+esc(data.environment)+"　"+esc(data.updated)+'</p>'+catalog.map(c=>{const r=result(c.id);return '<article><h2>'+esc(c.id+" "+c.title+" · "+r.status)+'</h2>'+["purpose","pre","steps","input","expected","calculation_basis"].map((k,i)=>'<p>'+["目的","前提","步骤","输入","预期","计算依据"][i]+"　"+esc(Array.isArray(c[k])?c[k].map((x,n)=>(n+1)+". "+x).join("\n"):c[k])+'</p>').join("")+'<p>实际　'+esc(r.actual)+'</p>'+r.images.map(im=>'<p>'+esc(im.name)+'</p><img src="'+im.url+'">').join("")+'</article>'}).join(""),"text/html");
+(async()=>{catalog=await(await fetch("cases.json",{cache:"no-store"})).json(); readiness=await fetch("/testing/readiness").then(r=>r.json()).catch(()=>null);const o=indexedDB.open("newdouban-manual-v1",1);o.onupgradeneeded=()=>o.result.createObjectStore("records");db=await req(o);data=await req(db.transaction("records").objectStore("records").get("current"))||{schema:1,results:{}};render()})().catch(e=>message("初始化失败 "+e.message));
+</script></html>
+

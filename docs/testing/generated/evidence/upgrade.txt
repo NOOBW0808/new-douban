@@ -1,0 +1,58 @@
+Ready douban_m4
+Ready douban_p15
+('14.24',)
+P15 0.6 stored 1
+P15 1.5 stored 2
+P15 4.8 stored 5
+P15 5.4 stored 5
+PASS 23514 p16_data_conflicts Upgrade stopped: 1 conflict(s)
+[{"kind": "self_like", "records": {"user_id": 2, "review_id": 1}}]
+PASS 23514 p16_data_conflicts Upgrade stopped: 2 conflict(s)
+[{"kind": "playlist", "records": [{"name": "甲片单", "owner_id": 1, "playlist_id": 1}, {"name": "　甲片单 ", "owner_id": 1, "playlist_id": 2}]}, {"kind": "username", "records": [{"user_id": 1, "username": "jia"}, {"user_id": 4, "username": "JIA"}]}]
+PASS 0A000 None cannot alter type of a column used by a view or rule
+PASS P15 upgrade 1 preserved current, history, view and playlist data
+PASS P15 upgrade 2 preserved current, history, view and playlist data
+PASS 23502 None column "source_rating" of relation "source_snapshots" contains null values
+Ready douban_p15
+Ready douban_p15
+PASS fresh and twice upgraded search index CREATE INDEX snapshots_chars ON public.source_snapshots USING gin (string_to_array(lower(NORMALIZE(title, NFC)), NULL::text))
+check douban_m4
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS joined rows 12 stats (2, 1, 1, Decimal('3.0000000000000000'), 6)
+PASS 23514 review_likes_no_self cannot like own review 1
+PASS 23514 review_likes_no_self cannot like own review 2
+PASS 23503 review_likes_review_id_fkey insert or update on table "review_likes" violates foreign key constraint "review_likes_review_id_fkey"
+PASS 23503 review_likes_user_id_fkey insert or update on table "review_likes" violates foreign key constraint "review_likes_user_id_fkey"
+PASS 23505 review_likes_pkey duplicate key value violates unique constraint "review_likes_pkey"
+PASS unlike, independent reviews and cascade
+PASS 23505 users_username_ci duplicate key value violates unique constraint "users_username_ci"
+PASS 23505 playlists_owner_name_key duplicate key value violates unique constraint "playlists_owner_name_key"
+check douban_p15
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS 23514 ratings_stars_check new row for relation "ratings" violates check constraint "ratings_stars_check"
+PASS joined rows 12 stats (2, 1, 1, Decimal('3.0000000000000000'), 6)
+PASS 23514 review_likes_no_self cannot like own review 1
+PASS 23514 review_likes_no_self cannot like own review 2
+PASS 23503 review_likes_review_id_fkey insert or update on table "review_likes" violates foreign key constraint "review_likes_review_id_fkey"
+PASS 23503 review_likes_user_id_fkey insert or update on table "review_likes" violates foreign key constraint "review_likes_user_id_fkey"
+PASS 23505 review_likes_pkey duplicate key value violates unique constraint "review_likes_pkey"
+PASS unlike, independent reviews and cascade
+PASS 23505 users_username_ci duplicate key value violates unique constraint "users_username_ci"
+PASS 23505 playlists_owner_name_key duplicate key value violates unique constraint "playlists_owner_name_key"
+Ready douban_m4
+PASS demo login refused, identity, source isolation, rankings, likes 403/409, notes, integer JSON
+Ready douban_p13b
+PASS seed {'users': 2, 'ratings': 80, 'reviews': 80} repeat {'users': 0, 'ratings': 0, 'reviews': 0} 40 details and ranking, 40 source scores + 200 comments preserved

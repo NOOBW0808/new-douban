@@ -1,0 +1,1 @@
+PASS 15 manual cases, numbered steps, baseline display, file and clipboard paste screenshot persistence, JSON/HTML export, legacy 14 results unchanged, M15 untested, zero JS errors; ephemeral context removed

@@ -18,5 +18,6 @@ def connect(profile, role="app"):
     user = "nd_owner" if role == "owner" else f"nd_{profile}_{role}"
     return psycopg.connect(host="127.0.0.1", hostaddr="127.0.0.1",
         port=int((HOME/"port").read_text()), dbname="douban_"+profile, user=user,
-        password=(HOME/user).read_text(encoding="ascii"), connect_timeout=5,
+        password=(HOME/user).read_text(encoding="ascii"),
+        connect_timeout=int(os.getenv("NEWDOUBAN_CONNECT_TIMEOUT", "5")),
         options="-c timezone=UTC -c search_path=pg_catalog,public", autocommit=True)

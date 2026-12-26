@@ -1,0 +1,1 @@
+﻿PASS 14 manual cases, numbered steps, baseline display, file and clipboard paste screenshot persistence, JSON/HTML export, legacy import, zero JS errors; ephemeral context removed

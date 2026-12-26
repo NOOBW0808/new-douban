@@ -1,0 +1,19 @@
+{
+  "run": "routes_final_20261223",
+  "start": "2026-12-23T22:32:18+08:00",
+  "environment": "P17 / douban_p13a / PostgreSQL 14.24 / Windows / Python 3.14.7 / psycopg 3.3.4 / uvicorn 0.48.0 / DB connect timeout 15s",
+  "complete": true,
+  "modules": {
+    "PASS": 24
+  },
+  "cases": {
+    "PASS": 96
+  },
+  "manual": "独立填写，未计入自动测试",
+  "business_scenarios": {
+    "PASS": 36
+  },
+  "stop": "2026-12-23T22:41:37+08:00",
+  "duration_seconds": 558.514,
+  "allure_entries": 59
+}

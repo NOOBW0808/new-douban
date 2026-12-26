@@ -1,0 +1,11 @@
+PASS archive, source metadata, seven fields, NFC, paragraphs and explicit scale
+PASS duplicate archive preserves one complete movie
+PASS direct collect CLI and direct/package clean imports
+PASS modified archive fails digest verification
+PASS rating outside the source scale rejected
+PASS missing source scale is not invented
+PASS incomplete parsed fields rejected
+PASS wrong subject ID rejected
+PASS access-check page rejected
+PASS comment source IDs cannot collide between works
+PASS offline source checks; temporary archives removed

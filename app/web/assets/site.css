@@ -21,6 +21,7 @@ article{border-top:1px solid var(--line);padding:16px 0}
 article:last-child{padding-bottom:0}
 article p,.body{white-space:pre-wrap;margin:8px 0}
 .grid,.split{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.grid.people{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .split{grid-template-columns:minmax(0,2fr) minmax(265px,1fr);align-items:start}
 .card{display:flex;align-items:center;gap:14px;margin:0;color:var(--ink);font-size:18px}
 .card:hover{border-color:var(--green);text-decoration:none;background:#fafffb}

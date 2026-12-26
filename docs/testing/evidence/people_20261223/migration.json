@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-23T21:46:29+08:00",
+  "chromium": "151.0.7922.34",
+  "static_assets_verified": [
+    "/assets/site.js",
+    "/assets/site.css",
+    "/testing/",
+    "/testing/cases.json"
+  ],
+  "source_sha256": "2270d29d0317ec9bed5fdc079ed140c285ed69b0eed6aa88bd33f4921e96b3f7",
+  "saved_results_equal": 14,
+  "image_digests_equal": 35,
+  "added": [
+    "M15"
+  ],
+  "removed": [],
+  "modified": [
+    "M10"
+  ],
+  "M15": "未测试",
+  "context": "temporary Chromium profile, no business writes"
+}

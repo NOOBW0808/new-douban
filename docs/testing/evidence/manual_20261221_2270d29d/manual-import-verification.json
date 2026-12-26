@@ -1,0 +1,33 @@
+{
+  "offline": {
+    "cases": 73,
+    "manual_cases": 14,
+    "m09_pending": true,
+    "screenshot_attachment_loaded": true,
+    "javascript_errors": []
+  },
+  "http": {
+    "cases": 73,
+    "manual_cases": 14,
+    "m09_pending": true,
+    "screenshot_attachment_loaded": true,
+    "javascript_errors": []
+  },
+  "manual_html": {
+    "cases": 14,
+    "images": 35,
+    "all_images_loaded": true,
+    "javascript_errors": []
+  },
+  "artifacts": {
+    "original_bytes_preserved": true,
+    "images_verified": 35,
+    "automatic_results_unchanged": 59,
+    "allure_entries": 73,
+    "statuses": {
+      "passed": 71,
+      "broken": 2
+    },
+    "attachments": 123
+  }
+}

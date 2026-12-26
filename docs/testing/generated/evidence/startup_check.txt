@@ -1,0 +1,3 @@
+PASS persisted 40 complete movies douban_real 140024 (40, 40, 75, 50, 18, 104, 200)
+PASS Uvicorn 52731 GET /health 200 {'status': 'ok', 'database': 'postgresql'}
+PASS HTTP server stopped
